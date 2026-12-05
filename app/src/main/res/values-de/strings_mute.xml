@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Weitere Aktionen</string>
+    <string name="channel_mute">Stummschalten</string>
+    <string name="channel_unmute">Stummschaltung aufheben</string>
+    <string name="channel_mute_title">%1$s stummschalten?</string>
+    <string name="channel_mute_body">Du siehst keine Videos, Shorts oder Kommentare mehr von diesem Kanal. Deine Stummschaltliste wird auf Nostr veröffentlicht, damit auch andere Apps sie beachten.</string>
+    <string name="channel_muted_notice">Du hast diesen Kanal stummgeschaltet. Seine Videos sind in deinen Feeds ausgeblendet.</string>
+    <string name="channel_cancel">Abbrechen</string>
+    <string name="main_muted">Kanal stummgeschaltet</string>
+    <string name="main_unmuted">Stummschaltung aufgehoben</string>
+    <string name="main_mute_failed">Stummschaltliste konnte nicht aktualisiert werden. Versuch es erneut.</string>
+</resources>

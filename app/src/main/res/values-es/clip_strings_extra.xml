@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clip_text_tabFont" formatted="false">Fuente</string>
+    <string name="clip_text_tabColor" formatted="false">Color</string>
+    <string name="clip_text_tabStyle" formatted="false">Estilo</string>
+    <string name="clip_text_tabBlend" formatted="false">Fusión</string>
+    <string name="clip_text_tabMotion" formatted="false">Movimiento</string>
+    <string name="clip_text_bgColor" formatted="false">Fondo</string>
+    <string name="clip_text_opacity" formatted="false">Opacidad</string>
+    <string name="clip_text_highlighter" formatted="false">Marcador</string>
+    <string name="clip_text_neon" formatted="false">Neón</string>
+    <string name="clip_text_frosted" formatted="false">Esmerilado</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Diferencia</string>
+    <string name="clip_blend_exclusion" formatted="false">Exclusión</string>
+    <string name="clip_blend_overlay" formatted="false">Superponer</string>
+    <string name="clip_blend_screen" formatted="false">Trama</string>
+    <string name="clip_blend_multiply" formatted="false">Multiplicar</string>
+    <string name="clip_blend_hint" formatted="false">Diferencia y Exclusión invierten los colores del vídeo detrás del texto.</string>
+    <string name="clip_anim_none" formatted="false">Ninguna</string>
+    <string name="clip_anim_pop" formatted="false">Aparición</string>
+    <string name="clip_anim_fade" formatted="false">Fundido</string>
+    <string name="clip_anim_slide_up" formatted="false">Deslizar hacia arriba</string>
+    <string name="clip_anim_typewriter" formatted="false">Máquina de escribir</string>
+    <string name="clip_overlay_image" formatted="false">Imagen</string>
+    <string name="clip_overlay_imageFailed" formatted="false">No se pudo cargar esta imagen.</string>
+    <string name="clip_overlay_effects" formatted="false">Efectos</string>
+    <string name="clip_keyframe_add" formatted="false">Fotograma clave</string>
+    <string name="clip_keyframe_remove" formatted="false">Eliminar clave</string>
+    <string name="clip_keyframe_prev" formatted="false">Fotograma clave anterior</string>
+    <string name="clip_keyframe_next" formatted="false">Fotograma clave siguiente</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Eliminar todos los fotogramas clave</string>
+    <string name="clip_keyframe_cleared" formatted="false">Fotogramas clave eliminados</string>
+    <string name="clip_layer_forward" formatted="false">Hacia delante</string>
+    <string name="clip_layer_backward" formatted="false">Hacia atrás</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Más acciones</string>
+    <string name="channel_mute">Silenciar</string>
+    <string name="channel_unmute">Dejar de silenciar</string>
+    <string name="channel_mute_title">¿Silenciar a %1$s?</string>
+    <string name="channel_mute_body">No verás sus vídeos, shorts ni comentarios. Tu lista de silenciados se publica en Nostr, así que otras apps también la respetan.</string>
+    <string name="channel_muted_notice">Has silenciado este canal. Sus vídeos están ocultos en tus feeds.</string>
+    <string name="channel_cancel">Cancelar</string>
+    <string name="main_muted">Canal silenciado</string>
+    <string name="main_unmuted">Canal ya no silenciado</string>
+    <string name="main_mute_failed">No se pudo actualizar tu lista de silenciados. Inténtalo de nuevo.</string>
+</resources>

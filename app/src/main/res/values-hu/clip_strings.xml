@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">A kamera nem érhető el</string>
+    <string name="clip_camera_retry" formatted="false">Próbáld újra</string>
+    <string name="clip_camera_denied" formatted="false">Engedélyezd a kamerát és a mikrofont ehhez a webhelyhez a böngésződ beállításaiban. A galériádból továbbra is feltölthetsz videókat.</string>
+    <string name="clip_camera_failed" formatted="false">A kamera nem indítható el. Zárd be a kamerát használó többi alkalmazást, és próbáld újra.</string>
+    <string name="clip_camera_length" formatted="false">Videó hossza</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">Összes felvétel elvetése</string>
+    <string name="clip_camera_flip" formatted="false">Kamera váltása</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Felvétel sebessége</string>
+    <string name="clip_camera_upload" formatted="false">Feltöltés</string>
+    <string name="clip_camera_record" formatted="false">Felvétel</string>
+    <string name="clip_camera_stop" formatted="false">Felvétel leállítása</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Visszaszámlálás megszakítása</string>
+    <string name="clip_camera_deleteLast" formatted="false">Utolsó klip törlése</string>
+    <string name="clip_camera_toEditor" formatted="false">Tovább a szerkesztéshez</string>
+    <string name="clip_camera_hint" formatted="false">Koppints vagy tartsd nyomva · Húzd el a szűrőkhöz</string>
+    <string name="clip_camera_recording" formatted="false">Felvétel folyamatban</string>
+    <string name="clip_camera_saved" formatted="false">{n}. klip mentve</string>
+    <string name="clip_camera_startFailed" formatted="false">A felvétel nem indítható el.</string>
+    <string name="clip_camera_saveFailed" formatted="false">A felvételt nem sikerült menteni.</string>
+    <string name="clip_camera_timerOn" formatted="false">Önkioldó: {n} másodperc</string>
+    <string name="clip_camera_timerOff" formatted="false">Önkioldó kikapcsolva</string>
+    <string name="clip_camera_musicTip" formatted="false">Tipp: használj fülhallgatót, hogy a zene ne hallatszódjon kétszer.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Törlöd az utolsó klipet?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Az utoljára felvett klip ({length}) törlődik.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Újrakezded?</string>
+    <string name="clip_camera_restartText" formatted="false">A videó összes klipje elvész.</string>
+    <string name="clip_camera_exposure" formatted="false">Expozíció</string>
+    <string name="clip_speed" formatted="false">Sebesség</string>
+    <string name="clip_filter" formatted="false">Szűrők</string>
+    <string name="clip_style" formatted="false">Stílus</string>
+    <string name="clip_style_colour" formatted="false">Szín</string>
+    <string name="clip_style_motion" formatted="false">Mozgás</string>
+    <string name="clip_style_template" formatted="false">Sablon</string>
+    <string name="clip_style_templateHint" formatted="false">Szín és mozgás egy érintésre. Utána mindent módosíthatsz.</string>
+    <string name="clip_motion_none" formatted="false">Nincs</string>
+    <string name="clip_motion_zoomin" formatted="false">Nagyítás</string>
+    <string name="clip_motion_zoomout" formatted="false">Kicsinyítés</string>
+    <string name="clip_motion_shake" formatted="false">Rázás</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Villanás</string>
+    <string name="clip_motion_whip" formatted="false">Gyors elfordulás</string>
+    <string name="clip_motion_blur" formatted="false">Elmosás</string>
+    <string name="clip_motion_punch" formatted="false">Hirtelen nagyítás</string>
+    <string name="clip_motion_pulse" formatted="false">Pulzálás</string>
+    <string name="clip_motion_swing" formatted="false">Hintázás</string>
+    <string name="clip_motion_slide" formatted="false">Becsúszás</string>
+    <string name="clip_motion_drop" formatted="false">Beesés</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Króma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pixelesítés</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboszkóp</string>
+    <string name="clip_transition_title" formatted="false">Átmenet</string>
+    <string name="clip_transition_hint" formatted="false">A klipek egy pillanatra átfedik egymást az átmenet során.</string>
+    <string name="clip_transition_none" formatted="false">Vágás</string>
+    <string name="clip_transition_whip" formatted="false">Gyors elfordulás</string>
+    <string name="clip_transition_slide" formatted="false">Csúsztatás</string>
+    <string name="clip_transition_zoom" formatted="false">Nagyítás</string>
+    <string name="clip_transition_dissolve" formatted="false">Áttűnés</string>
+    <string name="clip_transition_flash" formatted="false">Villanás</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Letisztult</string>
+    <string name="clip_template_flash" formatted="false">Villanások</string>
+    <string name="clip_template_whip" formatted="false">Gyors elfordulás</string>
+    <string name="clip_template_shake" formatted="false">Rázás</string>
+    <string name="clip_timer" formatted="false">Időzítő</string>
+    <string name="clip_music" formatted="false">Zene</string>
+    <string name="clip_music_add" formatted="false">Zene hozzáadása</string>
+    <string name="clip_delete" formatted="false">Törlés</string>
+    <string name="clip_discard" formatted="false">Elvetés</string>
+    <string name="clip_cancel" formatted="false">Mégse</string>
+    <string name="clip_done" formatted="false">Kész</string>
+    <string name="clip_import_unreadable" formatted="false">Nem olvasható: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Egy videó legfeljebb {max} másodperc hosszú lehet. A többit levágtuk.</string>
+    <string name="clip_music_unreadable" formatted="false">Ez a hangfájl nem olvasható. Próbálj MP3, M4A vagy WAV fájlt.</string>
+    <string name="clip_editor" formatted="false">Szerkesztés</string>
+    <string name="clip_editor_moreClips" formatted="false">További klipek felvétele</string>
+    <string name="clip_editor_undo" formatted="false">Visszavonás</string>
+    <string name="clip_editor_next" formatted="false">Tovább</string>
+    <string name="clip_annotation_title" formatted="false">Szöveg és hang</string>
+    <string name="clip_annotation_export" formatted="false">Exportálás</string>
+    <string name="clip_annotation_position" formatted="false">Lejátszási pozíció</string>
+    <string name="clip_annotation_elements" formatted="false">Elemek ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Adj hozzá szöveget, matricát vagy narrációt.</string>
+    <string name="clip_annotation_start" formatted="false">Elem kezdete</string>
+    <string name="clip_annotation_end" formatted="false">Elem vége</string>
+    <string name="clip_annotation_tools" formatted="false">Elem szerkesztése</string>
+    <string name="clip_annotation_back" formatted="false">Vissza a szöveghez és hanghoz</string>
+    <string name="clip_editor_play" formatted="false">Lejátszás</string>
+    <string name="clip_editor_pause" formatted="false">Szünet</string>
+    <string name="clip_editor_clips" formatted="false">Klipek</string>
+    <string name="clip_editor_trimStart" formatted="false">Klip kezdete</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klip vége</string>
+    <string name="clip_editor_startAt" formatted="false">Kezdés: {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Befejezés: {time}</string>
+    <string name="clip_editor_tools" formatted="false">Klip szerkesztése</string>
+    <string name="clip_editor_split" formatted="false">Felosztás</string>
+    <string name="clip_editor_earlier" formatted="false">Korábbra</string>
+    <string name="clip_editor_later" formatted="false">Későbbre</string>
+    <string name="clip_editor_clipSpeed" formatted="false">A klip sebessége</string>
+    <string name="clip_editor_clip" formatted="false">{n}. klip, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">{n}. klip / {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Videó hozzáadása a galériából</string>
+    <string name="clip_editor_tooShort" formatted="false">Ez a kijelölés túl rövid.</string>
+    <string name="clip_editor_splitHint" formatted="false">Koppints a klipre a felosztás helyének kiválasztásához.</string>
+    <string name="clip_editor_deleted" formatted="false">{n}. klip törölve</string>
+    <string name="clip_editor_speedTooLong" formatted="false">{speed} sebességnél a videó hosszabb lenne {max} másodpercnél. Előbb vágj rövidebbre egy klipet.</string>
+    <string name="clip_editor_tooLong" formatted="false">Így a videó hosszabb lenne {max} másodpercnél. Előbb vágj rövidebbre egy klipet.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stílus · {n}. klip</string>
+    <string name="clip_editor_styleAll" formatted="false">Stílus alkalmazva az összes klipre</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Zene eltávolítva</string>
+    <string name="clip_editor_redo" formatted="false">Újra</string>
+    <string name="clip_editor_film" formatted="false">Teljes videó</string>
+    <string name="clip_editor_duplicated" formatted="false">Klip megkettőzve</string>
+    <string name="clip_text" formatted="false">Szöveg</string>
+    <string name="clip_text_add" formatted="false">Szöveg hozzáadása</string>
+    <string name="clip_text_edit" formatted="false">Szerkesztés</string>
+    <string name="clip_text_remove" formatted="false">Szöveg törlése</string>
+    <string name="clip_text_placeholder" formatted="false">Írj valamit</string>
+    <string name="clip_text_style" formatted="false">Szövegstílus</string>
+    <string name="clip_text_color" formatted="false">Szövegszín</string>
+    <string name="clip_text_target" formatted="false">Szerkesztendő szín</string>
+    <string name="clip_text_letters" formatted="false">Betűk</string>
+    <string name="clip_text_custom" formatted="false">Egyéni szín</string>
+    <string name="clip_text_plain" formatted="false">Egyszerű</string>
+    <string name="clip_text_box" formatted="false">Háttérrel</string>
+    <string name="clip_text_outline" formatted="false">Körvonallal</string>
+    <string name="clip_sticker" formatted="false">Matrica</string>
+    <string name="clip_overlay_tools" formatted="false">Szöveg vagy matrica szerkesztése</string>
+    <string name="clip_overlay_hint" formatted="false">Húzd az áthelyezéshez · két ujjal méretezd és forgasd · lent állítsd be az időzítést</string>
+    <string name="clip_overlay_removed" formatted="false">Eltávolítva</string>
+    <string name="clip_voice" formatted="false">Hang</string>
+    <string name="clip_voice_recording" formatted="false">Felvétel folyamatban … koppints a leállításhoz</string>
+    <string name="clip_voice_denied" formatted="false">A narráció rögzítéséhez engedélyezd a mikrofont ezen a webhelyen.</string>
+    <string name="clip_voice_failed" formatted="false">Nem sikerült rögzíteni a narrációt.</string>
+    <string name="clip_voice_added" formatted="false">Narráció hozzáadva</string>
+    <string name="clip_voice_remove" formatted="false">Narráció törlése</string>
+    <string name="clip_voice_removed" formatted="false">Narráció eltávolítva</string>
+    <string name="clip_volume" formatted="false">Hangerő</string>
+    <string name="clip_volume_mute" formatted="false">Klip némítása</string>
+    <string name="clip_volume_unmute" formatted="false">Klip némításának feloldása</string>
+    <string name="clip_volume_muted" formatted="false">némítva</string>
+    <string name="clip_volume_all" formatted="false">Hangerő alkalmazva az összes klipre</string>
+    <string name="clip_frame" formatted="false">Képkivágás</string>
+    <string name="clip_frame_zoom" formatted="false">Nagyítás</string>
+    <string name="clip_frame_rotate" formatted="false">Forgatás 90°-kal</string>
+    <string name="clip_frame_reset" formatted="false">Visszaállítás</string>
+    <string name="clip_frame_hint" formatted="false">Húzd a képet az áthelyezéshez · csíptess a nagyításhoz</string>
+    <string name="clip_freeze" formatted="false">Képkocka kimerevítése</string>
+    <string name="clip_freeze_added" formatted="false">Kimerevített képkocka hozzáadva</string>
+    <string name="clip_freeze_failed" formatted="false">Nem sikerült létrehozni a kimerevített képkockát.</string>
+    <string name="clip_duplicate" formatted="false">Duplikálás</string>
+    <string name="clip_music_synced" formatted="false">A vágások az ütemhez igazítva</string>
+    <string name="clip_panel_syncBeats" formatted="false">Vágás az ütemre</string>
+    <string name="clip_export_title" formatted="false">Videó készítése</string>
+    <string name="clip_export_keepOpen" formatted="false">Tartsd nyitva az alkalmazást.</string>
+    <string name="clip_export_cancelled" formatted="false">Exportálás megszakítva.</string>
+    <string name="clip_export_failed" formatted="false">Az exportálás sikertelen. {reason} A klipjeid megmaradtak.</string>
+    <string name="clip_export_empty" formatted="false">Az idővonal üres.</string>
+    <string name="clip_export_missing" formatted="false">Egy felvétel hiányzik vagy üres.</string>
+    <string name="clip_export_noVideo" formatted="false">Ez a böngésző nem tud MP4-videót készíteni.</string>
+    <string name="clip_export_noAudio" formatted="false">Ez a böngésző nem tud hangot MP4-be exportálni.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Ez a böngésző nem tudja beolvasni az egyik klipet.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Ez a böngésző nem tudja beolvasni az egyik klip hangját.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Ez a böngésző nem tudja beolvasni a zenét.</string>
+    <string name="clip_export_emptyResult" formatted="false">Az exportált fájl üres.</string>
+    <string name="clip_result_video" formatted="false">Elkészült videó</string>
+    <string name="clip_result_back" formatted="false">Vissza a szerkesztéshez</string>
+    <string name="clip_result_title" formatted="false">Elkészült a videód</string>
+    <string name="clip_result_share" formatted="false">Megosztás</string>
+    <string name="clip_result_save" formatted="false">Mentés</string>
+    <string name="clip_result_new" formatted="false">Új videó</string>
+    <string name="clip_result_saving" formatted="false">Videó mentése.</string>
+    <string name="clip_result_shareFailed" formatted="false">A megosztás sikertelen.</string>
+    <string name="clip_result_newTitle" formatted="false">Új videót kezdesz?</string>
+    <string name="clip_result_newText" formatted="false">A videó klipjei elvesznek. Ha meg szeretnéd tartani, előbb mentsd el vagy oszd meg.</string>
+    <string name="clip_nostr_action" formatted="false">Videó közzététele</string>
+    <string name="clip_nostr_change" formatted="false">Kapcsolat módosítása</string>
+    <string name="clip_nostr_resume" formatted="false">Folytatás a mentett kapcsolattal</string>
+    <string name="clip_nostr_disconnect" formatted="false">Mentett munkamenet bontása</string>
+    <string name="clip_nostr_disconnected" formatted="false">Kapcsolat eltávolítva. Most újra bejelentkezhetsz.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Böngészőbővítmény</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Jelentkezz be a böngészőbe telepített aláíróval.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Böngészőbővítmény használata</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} nem rendelkezik közzétételi szerverrel. Adj hozzá egy írási relayt a Nostr alkalmazásodban, majd nyisd meg újra ezt az oldalt.</string>
+    <string name="clip_nostr_destinations" formatted="false">Szerveradatok</string>
+    <string name="clip_nostr_outbox" formatted="false">Írási relayek (kimenő)</string>
+    <string name="clip_nostr_inbox" formatted="false">Olvasási relayek (bejövő)</string>
+    <string name="clip_nostr_none" formatted="false">Nincs beállítva</string>
+    <string name="clip_nostr_addTag" formatted="false">Hozzáadás</string>
+    <string name="clip_nostr_removeTag" formatted="false">{tag} címke eltávolítása</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker-hivatkozás</string>
+    <string name="clip_nostr_connect" formatted="false">Bejelentkezés hivatkozással</string>
+    <string name="clip_nostr_advanced" formatted="false">Speciális bejelentkezés</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Bejelentkezés Nostr-fiókkal</string>
+    <string name="clip_nostr_scan" formatted="false">Olvasd be a QR-kódot az aláíró alkalmazásoddal.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect QR-kód</string>
+    <string name="clip_nostr_openSigner" formatted="false">Aláíró alkalmazás megnyitása</string>
+    <string name="clip_nostr_copy" formatted="false">Kapcsolódási hivatkozás másolása</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect-hivatkozás</string>
+    <string name="clip_nostr_copied" formatted="false">Hivatkozás másolva. Nyisd meg az aláíró alkalmazásodban.</string>
+    <string name="clip_nostr_auth" formatted="false">Jóváhagyás megnyitása a böngészőben</string>
+    <string name="clip_nostr_connecting" formatted="false">Kapcsolódás …</string>
+    <string name="clip_nostr_finding" formatted="false">Profilod és feltöltési szervereid keresése …</string>
+    <string name="clip_nostr_account" formatted="false">Bejelentkezve mint {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} nem rendelkezik feltöltési szerverrel. Adj hozzá egy Blossom szervert a Nostr alkalmazásodban, majd nyisd meg újra ezt az oldalt.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Nem sikerült kapcsolódni a böngészőbővítményhez. A QR-kóddal is bejelentkezhetsz.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Nem sikerült bejelentkezni. Olvasd be újra a QR-kódot, vagy ellenőrizd a hivatkozást.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Cím</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Adj címet a videódnak.</string>
+    <string name="clip_nostr_description" formatted="false">Leírás (nem kötelező)</string>
+    <string name="clip_nostr_tags" formatted="false">Címkék (nem kötelező)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">pl. Utazás</string>
+    <string name="clip_nostr_public" formatted="false">A feltöltéssel nyilvánosan megosztod a videódat a Nostr hálózatán.</string>
+    <string name="clip_nostr_submit" formatted="false">Közzététel</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Tartalmi figyelmeztetés hozzáadása</string>
+    <string name="clip_nostr_warningReason" formatted="false">A figyelmeztetés oka (nem kötelező)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Lejárat beállítása a bejegyzéshez</string>
+    <string name="clip_nostr_expiration" formatted="false">Lejárat</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 óra múlva</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 nap múlva</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 nap múlva</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 nap múlva</string>
+    <string name="clip_nostr_expirationNote" formatted="false">A bejegyzés lejár. A videófájl a feltöltési szerveren marad.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Várakozás az aláírásra …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Közzététel …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Feltöltési célok</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} kiválasztva</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Fájl előkészítése …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Várakozás a feltöltés jóváhagyására. Ellenőrizd az aláíró alkalmazásodat vagy böngészőbővítményedet.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Nem sikerült elküldeni a kérést az aláíró alkalmazásodnak. Egyik csatlakoztatott relay sem fogadta el.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">A feltöltés jóváhagyásának ideje lejárt. Nyisd meg az aláíró alkalmazásodat, és próbáld újra.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Nem sikerült aláírni a feltöltés jóváhagyását. Ellenőrizd az engedélyeket az aláíró alkalmazásodban.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Csatlakozás a feltöltési szerverhez …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Előnézeti kép</string>
+    <string name="clip_nostr_videoFile" formatted="false">Videó</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Szerverhiba vagy elutasítás (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Nem sikerült csatlakozni. Lehet, hogy a szerver nem érhető el, vagy blokkolja az ebből a böngészőből indított feltöltéseket.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Az időkorláton belül nem érkezett válasz, és nem történt előrelépés.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">A böngésző megszakította az átvitelt. Tartsd bekapcsolva a képernyőt, maradj ezen az oldalon, majd próbáld újra.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">A feltöltési végpont átirányította a kérést.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">A szerver válaszáról nem sikerült megállapítani, hogy a feltöltés visszaigazolása-e.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Videó feltöltése</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Előnézeti kép feltöltése</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Várakozás a szerver megerősítésére …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Még körülbelül {time} van hátra</string>
+    <string name="clip_nostr_signing" formatted="false">Hagyd jóvá az aláírást az alkalmazásodban vagy a böngészőbővítményedben.</string>
+    <string name="clip_nostr_publishing" formatted="false">Bejegyzés küldése a relayekre …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">A feltöltés sikertelen. Próbáld újra.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Az aláírás jóváhagyására szánt idő lejárt. Nyisd meg az aláíró alkalmazásodat, és próbáld újra. A feltöltött videó megmarad.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Nem sikerült aláírni a bejegyzést. A feltöltött videóval újra próbálkozhatsz.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Nem sikerült közzétenni a bejegyzést. A feltöltött videóval újra próbálkozhatsz.</string>
+    <string name="clip_nostr_published" formatted="false">Videó közzétéve</string>
+    <string name="clip_nostr_publishedNote" formatted="false">A bejegyzésed {count} relayre jutott el, és látható a NosTube-on.</string>
+    <string name="clip_nostr_view" formatted="false">Megnézés a NosTube-on</string>
+    <string name="clip_nostr_done" formatted="false">Kész</string>
+    <string name="clip_nostr_unavailable" formatted="false">Nem sikerült megnyitni a közzétételi oldalt.</string>
+    <string name="clip_panel_all" formatted="false">Alkalmazás mindegyikre</string>
+    <string name="clip_panel_strength" formatted="false">Erősség</string>
+    <string name="clip_panel_exposure" formatted="false">Expozíció</string>
+    <string name="clip_panel_listen" formatted="false">Dal lejátszása</string>
+    <string name="clip_panel_stopListening" formatted="false">Lejátszás leállítása</string>
+    <string name="clip_panel_replace" formatted="false">Csere</string>
+    <string name="clip_panel_removeMusic" formatted="false">Zene eltávolítása</string>
+    <string name="clip_panel_musicStart" formatted="false">Kezdőpont a dalban</string>
+    <string name="clip_panel_startAt" formatted="false">Kezdés: {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">húzd az áthelyezéshez</string>
+    <string name="clip_panel_original" formatted="false">Eredeti hang</string>
+    <string name="clip_panel_pickSong" formatted="false">Dal kiválasztása</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A vagy WAV a fájljaid közül.</string>
+    <string name="clip_look_normal" formatted="false">Normál</string>
+    <string name="clip_look_vivid" formatted="false">Élénk</string>
+    <string name="clip_look_dusk" formatted="false">Alkonyat</string>
+    <string name="clip_look_warm" formatted="false">Meleg</string>
+    <string name="clip_look_cool" formatted="false">Hideg</string>
+    <string name="clip_look_pastel" formatted="false">Pasztell</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retró</string>
+    <string name="clip_look_mono" formatted="false">Fekete-fehér</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB szétválasztás</string>
+    <string name="clip_look_duotone" formatted="false">Kéttónusú</string>
+    <string name="clip_text_tabFont" formatted="false">Betűtípus</string>
+    <string name="clip_text_tabColor" formatted="false">Szín</string>
+    <string name="clip_text_tabStyle" formatted="false">Stílus</string>
+    <string name="clip_text_tabBlend" formatted="false">Keverés</string>
+    <string name="clip_text_tabMotion" formatted="false">Mozgás</string>
+    <string name="clip_text_bgColor" formatted="false">Háttér</string>
+    <string name="clip_text_opacity" formatted="false">Átlátszatlanság</string>
+    <string name="clip_text_highlighter" formatted="false">Szövegkiemelő</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Mattüveg</string>
+    <string name="clip_blend_normal" formatted="false">Normál</string>
+    <string name="clip_blend_difference" formatted="false">Különbség</string>
+    <string name="clip_blend_exclusion" formatted="false">Kizárás</string>
+    <string name="clip_blend_overlay" formatted="false">Átfedés</string>
+    <string name="clip_blend_screen" formatted="false">Világosítás</string>
+    <string name="clip_blend_multiply" formatted="false">Szorzás</string>
+    <string name="clip_blend_hint" formatted="false">A Különbség és a Kizárás a szöveg mögötti videóval invertálja a színeket.</string>
+    <string name="clip_anim_none" formatted="false">Nincs</string>
+    <string name="clip_anim_pop" formatted="false">Felugrás</string>
+    <string name="clip_anim_fade" formatted="false">Halványulás</string>
+    <string name="clip_anim_slide_up" formatted="false">Felcsúszás</string>
+    <string name="clip_anim_typewriter" formatted="false">Írógép</string>
+    <string name="clip_overlay_image" formatted="false">Kép</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Nem sikerült betölteni a képet.</string>
+    <string name="clip_overlay_effects" formatted="false">Effektek</string>
+    <string name="clip_keyframe_add" formatted="false">Kulcskocka</string>
+    <string name="clip_keyframe_remove" formatted="false">Kulcskocka törlése</string>
+    <string name="clip_keyframe_prev" formatted="false">Előző kulcskocka</string>
+    <string name="clip_keyframe_next" formatted="false">Következő kulcskocka</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Összes kulcskocka törlése</string>
+    <string name="clip_keyframe_cleared" formatted="false">Kulcskockák törölve</string>
+    <string name="clip_layer_forward" formatted="false">Előrébb</string>
+    <string name="clip_layer_backward" formatted="false">Hátrébb</string>
+</resources>

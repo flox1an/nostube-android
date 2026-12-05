@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Περισσότερες ενέργειες</string>
+    <string name="channel_mute">Σίγαση</string>
+    <string name="channel_unmute">Κατάργηση σίγασης</string>
+    <string name="channel_mute_title">Σίγαση του %1$s;</string>
+    <string name="channel_mute_body">Δεν θα βλέπεις τα βίντεο, τα shorts ή τα σχόλια αυτού του καναλιού. Η λίστα σίγασης δημοσιεύεται στο Nostr, ώστε να τη σέβονται και άλλες εφαρμογές.</string>
+    <string name="channel_muted_notice">Έχεις θέσει σε σίγαση αυτό το κανάλι. Τα βίντεό του είναι κρυμμένα στις ροές σου.</string>
+    <string name="channel_cancel">Ακύρωση</string>
+    <string name="main_muted">Το κανάλι τέθηκε σε σίγαση</string>
+    <string name="main_unmuted">Η σίγαση καταργήθηκε</string>
+    <string name="main_mute_failed">Δεν ήταν δυνατή η ενημέρωση της λίστας σίγασης. Δοκίμασε ξανά.</string>
+</resources>

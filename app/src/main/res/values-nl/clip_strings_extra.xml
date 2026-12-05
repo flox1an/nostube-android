@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clip_text_tabFont" formatted="false">Lettertype</string>
+    <string name="clip_text_tabColor" formatted="false">Kleur</string>
+    <string name="clip_text_tabStyle" formatted="false">Stijl</string>
+    <string name="clip_text_tabBlend" formatted="false">Overvloeien</string>
+    <string name="clip_text_tabMotion" formatted="false">Beweging</string>
+    <string name="clip_text_bgColor" formatted="false">Achtergrond</string>
+    <string name="clip_text_opacity" formatted="false">Dekking</string>
+    <string name="clip_text_highlighter" formatted="false">Markeerstift</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Matglas</string>
+    <string name="clip_blend_normal" formatted="false">Normaal</string>
+    <string name="clip_blend_difference" formatted="false">Verschil</string>
+    <string name="clip_blend_exclusion" formatted="false">Uitsluiting</string>
+    <string name="clip_blend_overlay" formatted="false">Bedekken</string>
+    <string name="clip_blend_screen" formatted="false">Bleken</string>
+    <string name="clip_blend_multiply" formatted="false">Vermenigvuldigen</string>
+    <string name="clip_blend_hint" formatted="false">Verschil en Uitsluiting keren de kleuren om op basis van de video achter de tekst.</string>
+    <string name="clip_anim_none" formatted="false">Geen</string>
+    <string name="clip_anim_pop" formatted="false">Pop</string>
+    <string name="clip_anim_fade" formatted="false">Vervagen</string>
+    <string name="clip_anim_slide_up" formatted="false">Omhoog schuiven</string>
+    <string name="clip_anim_typewriter" formatted="false">Typemachine</string>
+    <string name="clip_overlay_image" formatted="false">Afbeelding</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Deze afbeelding kon niet worden geladen.</string>
+    <string name="clip_overlay_effects" formatted="false">Effecten</string>
+    <string name="clip_keyframe_add" formatted="false">Keyframe</string>
+    <string name="clip_keyframe_remove" formatted="false">KF verwijderen</string>
+    <string name="clip_keyframe_prev" formatted="false">Vorig keyframe</string>
+    <string name="clip_keyframe_next" formatted="false">Volgend keyframe</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Alle keyframes wissen</string>
+    <string name="clip_keyframe_cleared" formatted="false">Keyframes gewist</string>
+    <string name="clip_layer_forward" formatted="false">Naar voren</string>
+    <string name="clip_layer_backward" formatted="false">Naar achteren</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Fler åtgärder</string>
+    <string name="channel_mute">Tysta</string>
+    <string name="channel_unmute">Sluta tysta</string>
+    <string name="channel_mute_title">Tysta %1$s?</string>
+    <string name="channel_mute_body">Du ser inte längre deras videor, shorts eller kommentarer. Din lista över tystade konton publiceras på Nostr, så andra appar följer den också.</string>
+    <string name="channel_muted_notice">Du har tystat den här kanalen. Dess videor döljs i dina flöden.</string>
+    <string name="channel_cancel">Avbryt</string>
+    <string name="main_muted">Kanalen tystad</string>
+    <string name="main_unmuted">Kanalen visas igen</string>
+    <string name="main_mute_failed">Det gick inte att uppdatera listan över tystade konton. Försök igen.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Altre azioni</string>
+    <string name="channel_mute">Silenzia</string>
+    <string name="channel_unmute">Riattiva</string>
+    <string name="channel_mute_title">Silenziare %1$s?</string>
+    <string name="channel_mute_body">Non vedrai più i suoi video, short e commenti. L’elenco degli account silenziati viene pubblicato su Nostr, così anche le altre app lo rispettano.</string>
+    <string name="channel_muted_notice">Hai silenziato questo canale. I suoi video sono nascosti nei tuoi feed.</string>
+    <string name="channel_cancel">Annulla</string>
+    <string name="main_muted">Canale silenziato</string>
+    <string name="main_unmuted">Canale riattivato</string>
+    <string name="main_mute_failed">Impossibile aggiornare l’elenco degli account silenziati. Riprova.</string>
+</resources>

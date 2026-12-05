@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Flere handlinger</string>
+    <string name="channel_mute">Demp</string>
+    <string name="channel_unmute">Opphev demping</string>
+    <string name="channel_mute_title">Dempe %1$s?</string>
+    <string name="channel_mute_body">Du ser ikke lenger videoene, shortsene eller kommentarene deres. Dempelisten din publiseres på Nostr, så andre apper også respekterer den.</string>
+    <string name="channel_muted_notice">Du har dempet denne kanalen. Videoene er skjult i feedene dine.</string>
+    <string name="channel_cancel">Avbryt</string>
+    <string name="main_muted">Kanalen er dempet</string>
+    <string name="main_unmuted">Demping opphevet</string>
+    <string name="main_mute_failed">Kunne ikke oppdatere dempelisten. Prøv igjen.</string>
+</resources>

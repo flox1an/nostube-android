@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera nav pieejama</string>
+    <string name="clip_camera_retry" formatted="false">Mēģināt vēlreiz</string>
+    <string name="clip_camera_denied" formatted="false">Pārlūka iestatījumos atļauj šai vietnei izmantot kameru un mikrofonu. Videoklipus joprojām vari augšupielādēt no galerijas.</string>
+    <string name="clip_camera_failed" formatted="false">Kameru neizdevās palaist. Aizver citas lietotnes, kas to izmanto, un mēģini vēlreiz.</string>
+    <string name="clip_camera_length" formatted="false">Video garums</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} no {max}</string>
+    <string name="clip_camera_restart" formatted="false">Atmest visus kadrus</string>
+    <string name="clip_camera_flip" formatted="false">Apvērst</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Ierakstīšanas ātrums</string>
+    <string name="clip_camera_upload" formatted="false">Augšupielādēt</string>
+    <string name="clip_camera_record" formatted="false">Ierakstīt</string>
+    <string name="clip_camera_stop" formatted="false">Apturēt ierakstu</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Atcelt atskaiti</string>
+    <string name="clip_camera_deleteLast" formatted="false">Dzēst pēdējo klipu</string>
+    <string name="clip_camera_toEditor" formatted="false">Turpināt uz rediģēšanu</string>
+    <string name="clip_camera_hint" formatted="false">Pieskaries vai turi · Velc, lai mainītu filtrus</string>
+    <string name="clip_camera_recording" formatted="false">Ieraksta</string>
+    <string name="clip_camera_saved" formatted="false">Klips {n} saglabāts</string>
+    <string name="clip_camera_startFailed" formatted="false">Ierakstu neizdevās sākt.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Ierakstu neizdevās saglabāt.</string>
+    <string name="clip_camera_timerOn" formatted="false">Taimeris: {n} sekundes</string>
+    <string name="clip_camera_timerOff" formatted="false">Taimeris izslēgts</string>
+    <string name="clip_camera_musicTip" formatted="false">Padoms: ieraksti ar austiņām, lai mūzika neierakstītos divreiz.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Dzēst pēdējo klipu?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Pēdējais ierakstītais klips ({length}) tiks noņemts.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Sākt no jauna?</string>
+    <string name="clip_camera_restartText" formatted="false">Visi šī video klipi tiks atmesti.</string>
+    <string name="clip_camera_exposure" formatted="false">Ekspozīcija</string>
+    <string name="clip_speed" formatted="false">Ātrums</string>
+    <string name="clip_filter" formatted="false">Filtri</string>
+    <string name="clip_style" formatted="false">Stils</string>
+    <string name="clip_style_colour" formatted="false">Krāsa</string>
+    <string name="clip_style_motion" formatted="false">Kustība</string>
+    <string name="clip_style_template" formatted="false">Sagatave</string>
+    <string name="clip_style_templateHint" formatted="false">Krāsa un kustība ar vienu pieskārienu. Visu var pielāgot.</string>
+    <string name="clip_motion_none" formatted="false">Nav</string>
+    <string name="clip_motion_zoomin" formatted="false">Pietuvināt</string>
+    <string name="clip_motion_zoomout" formatted="false">Attālināt</string>
+    <string name="clip_motion_shake" formatted="false">Trīce</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Uzliesmojums</string>
+    <string name="clip_motion_whip" formatted="false">Rāviens</string>
+    <string name="clip_motion_blur" formatted="false">Izplūdums</string>
+    <string name="clip_motion_punch" formatted="false">Trieciens</string>
+    <string name="clip_motion_pulse" formatted="false">Pulss</string>
+    <string name="clip_motion_swing" formatted="false">Šūpoles</string>
+    <string name="clip_motion_slide" formatted="false">Ieslīdēšana</string>
+    <string name="clip_motion_drop" formatted="false">Nokrišana</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Hroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikseļi</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskops</string>
+    <string name="clip_transition_title" formatted="false">Pāreja</string>
+    <string name="clip_transition_hint" formatted="false">Klipi uz brīdi pārklājas, kamēr notiek pāreja.</string>
+    <string name="clip_transition_none" formatted="false">Griezums</string>
+    <string name="clip_transition_whip" formatted="false">Šaut</string>
+    <string name="clip_transition_slide" formatted="false">Slīdēšana</string>
+    <string name="clip_transition_zoom" formatted="false">Tuvinājums</string>
+    <string name="clip_transition_dissolve" formatted="false">Izšķīšana</string>
+    <string name="clip_transition_flash" formatted="false">Uzliesmojums</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Tīrs</string>
+    <string name="clip_template_flash" formatted="false">Uzliesmojumi</string>
+    <string name="clip_template_whip" formatted="false">Šāviens</string>
+    <string name="clip_template_shake" formatted="false">Kratīšana</string>
+    <string name="clip_timer" formatted="false">Taimeris</string>
+    <string name="clip_music" formatted="false">Mūzika</string>
+    <string name="clip_music_add" formatted="false">Pievienot mūziku</string>
+    <string name="clip_delete" formatted="false">Dzēst</string>
+    <string name="clip_discard" formatted="false">Atmest</string>
+    <string name="clip_cancel" formatted="false">Atcelt</string>
+    <string name="clip_done" formatted="false">Gatavs</string>
+    <string name="clip_import_unreadable" formatted="false">Nevar nolasīt: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Video var būt ne garāks par {max} sekundēm. Pārējais tika nogriezts.</string>
+    <string name="clip_music_unreadable" formatted="false">Šo audio failu nevar nolasīt. Izmēģini MP3, M4A vai WAV.</string>
+    <string name="clip_editor" formatted="false">Rediģēt</string>
+    <string name="clip_editor_moreClips" formatted="false">Ierakstīt vairāk klipu</string>
+    <string name="clip_editor_undo" formatted="false">Atsaukt</string>
+    <string name="clip_editor_next" formatted="false">Tālāk</string>
+    <string name="clip_annotation_title" formatted="false">Teksts un balss</string>
+    <string name="clip_annotation_export" formatted="false">Eksportēt</string>
+    <string name="clip_annotation_position" formatted="false">Atskaņošanas pozīcija</string>
+    <string name="clip_annotation_elements" formatted="false">Elementi ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Pievieno tekstu, uzlīmi vai balss ierakstu.</string>
+    <string name="clip_annotation_start" formatted="false">Elementa sākums</string>
+    <string name="clip_annotation_end" formatted="false">Elementa beigas</string>
+    <string name="clip_annotation_tools" formatted="false">Rediģēt elementu</string>
+    <string name="clip_annotation_back" formatted="false">Atpakaļ uz tekstu un balsi</string>
+    <string name="clip_editor_play" formatted="false">Atskaņot</string>
+    <string name="clip_editor_pause" formatted="false">Pauze</string>
+    <string name="clip_editor_clips" formatted="false">Klipi</string>
+    <string name="clip_editor_trimStart" formatted="false">Klipa sākums</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klipa beigas</string>
+    <string name="clip_editor_startAt" formatted="false">Sākums pie {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Beigas pie {time}</string>
+    <string name="clip_editor_tools" formatted="false">Rediģēt klipu</string>
+    <string name="clip_editor_split" formatted="false">Sadalīt</string>
+    <string name="clip_editor_earlier" formatted="false">Agrāk</string>
+    <string name="clip_editor_later" formatted="false">Vēlāk</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Šī klipa ātrums</string>
+    <string name="clip_editor_clip" formatted="false">Klips {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Klips {n} no {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Pievienot video no galerijas</string>
+    <string name="clip_editor_tooShort" formatted="false">Šī atlase ir par īsu.</string>
+    <string name="clip_editor_splitHint" formatted="false">Pieskaries klipam, lai izvēlētos, kur sadalīt.</string>
+    <string name="clip_editor_deleted" formatted="false">Klips {n} izdzēsts</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Ar ātrumu {speed} video būtu garāks par {max} sekundēm. Vispirms apgriez kādu klipu.</string>
+    <string name="clip_editor_tooLong" formatted="false">Tad video būtu garāks par {max} sekundēm. Vispirms apgriez kādu klipu.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stils · klips {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Stils pielietots visiem klipiem</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Mūzika noņemta</string>
+    <string name="clip_editor_redo" formatted="false">Atcelt atsaukšanu</string>
+    <string name="clip_editor_film" formatted="false">Viss video</string>
+    <string name="clip_editor_duplicated" formatted="false">Klips dublēts</string>
+    <string name="clip_text" formatted="false">Teksts</string>
+    <string name="clip_text_add" formatted="false">Pievienot tekstu</string>
+    <string name="clip_text_edit" formatted="false">Rediģēt</string>
+    <string name="clip_text_remove" formatted="false">Dzēst tekstu</string>
+    <string name="clip_text_placeholder" formatted="false">Ieraksti kaut ko</string>
+    <string name="clip_text_style" formatted="false">Teksta stils</string>
+    <string name="clip_text_color" formatted="false">Teksta krāsa</string>
+    <string name="clip_text_target" formatted="false">Krāsa, ko mainīt</string>
+    <string name="clip_text_letters" formatted="false">Burti</string>
+    <string name="clip_text_custom" formatted="false">Pielāgota krāsa</string>
+    <string name="clip_text_plain" formatted="false">Parasts</string>
+    <string name="clip_text_box" formatted="false">Rāmis</string>
+    <string name="clip_text_outline" formatted="false">Kontūra</string>
+    <string name="clip_sticker" formatted="false">Uzlīme</string>
+    <string name="clip_overlay_tools" formatted="false">Rediģēt tekstu vai uzlīmi</string>
+    <string name="clip_overlay_hint" formatted="false">Velc, lai pārvietotu · savelc pirkstus, lai mainītu izmēru un pagrieztu · laiku iestati zemāk</string>
+    <string name="clip_overlay_removed" formatted="false">Noņemts</string>
+    <string name="clip_voice" formatted="false">Balss</string>
+    <string name="clip_voice_recording" formatted="false">Ieraksta … pieskaries, lai apturētu</string>
+    <string name="clip_voice_denied" formatted="false">Atļauj šai vietnei izmantot mikrofonu, lai ierakstītu balss komentāru.</string>
+    <string name="clip_voice_failed" formatted="false">Balss pārraidi neizdevās ierakstīt.</string>
+    <string name="clip_voice_added" formatted="false">Balss pārraide pievienota</string>
+    <string name="clip_voice_remove" formatted="false">Dzēst balss pārraidi</string>
+    <string name="clip_voice_removed" formatted="false">Balss pārraide noņemta</string>
+    <string name="clip_volume" formatted="false">Skaļums</string>
+    <string name="clip_volume_mute" formatted="false">Izslēgt klipa skaņu</string>
+    <string name="clip_volume_unmute" formatted="false">Ieslēgt klipa skaņu</string>
+    <string name="clip_volume_muted" formatted="false">izslēgta skaņa</string>
+    <string name="clip_volume_all" formatted="false">Skaļums pielietots visiem klipiem</string>
+    <string name="clip_frame" formatted="false">Kadrs</string>
+    <string name="clip_frame_zoom" formatted="false">Tālummaiņa</string>
+    <string name="clip_frame_rotate" formatted="false">Pagriezt par 90°</string>
+    <string name="clip_frame_reset" formatted="false">Atiestatīt</string>
+    <string name="clip_frame_hint" formatted="false">Velc attēlu, lai to pārvietotu · savelc pirkstus, lai mainītu mērogu</string>
+    <string name="clip_freeze" formatted="false">Iesaldēt</string>
+    <string name="clip_freeze_added" formatted="false">Iesaldētais kadrs pievienots</string>
+    <string name="clip_freeze_failed" formatted="false">Neizdevās izveidot iesaldēto kadru.</string>
+    <string name="clip_duplicate" formatted="false">Dublēt</string>
+    <string name="clip_music_synced" formatted="false">Griezumi pārvietoti uz ritmu</string>
+    <string name="clip_panel_syncBeats" formatted="false">Griezt pēc ritma</string>
+    <string name="clip_export_title" formatted="false">Veido video</string>
+    <string name="clip_export_keepOpen" formatted="false">Neaizver lietotni.</string>
+    <string name="clip_export_cancelled" formatted="false">Eksportēšana atcelta.</string>
+    <string name="clip_export_failed" formatted="false">Eksportēšana neizdevās. {reason} Tavi klipi ir saglabāti.</string>
+    <string name="clip_export_empty" formatted="false">Laika skala ir tukša.</string>
+    <string name="clip_export_missing" formatted="false">Ieraksts trūkst vai ir tukšs.</string>
+    <string name="clip_export_noVideo" formatted="false">Šī pārlūkprogramma nevar izveidot MP4 video.</string>
+    <string name="clip_export_noAudio" formatted="false">Šī pārlūkprogramma nevar eksportēt skaņu uz MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Šī pārlūkprogramma nevar nolasīt vienu no klipiem.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Šī pārlūkprogramma nevar nolasīt viena no klipiem skaņu.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Šī pārlūkprogramma nevar nolasīt mūziku.</string>
+    <string name="clip_export_emptyResult" formatted="false">Eksportētais fails ir tukšs.</string>
+    <string name="clip_result_video" formatted="false">Gatavais video</string>
+    <string name="clip_result_back" formatted="false">Atpakaļ pie rediģēšanas</string>
+    <string name="clip_result_title" formatted="false">Tavs video ir gatavs</string>
+    <string name="clip_result_share" formatted="false">Kopīgot</string>
+    <string name="clip_result_save" formatted="false">Saglabāt</string>
+    <string name="clip_result_new" formatted="false">Jauns video</string>
+    <string name="clip_result_saving" formatted="false">Saglabā video.</string>
+    <string name="clip_result_shareFailed" formatted="false">Kopīgošana neizdevās.</string>
+    <string name="clip_result_newTitle" formatted="false">Sākt jaunu video?</string>
+    <string name="clip_result_newText" formatted="false">Šī video klipi tiks izmesti. Ja vēlies tos paturēt, vispirms saglabā vai kopīgo video.</string>
+    <string name="clip_nostr_action" formatted="false">Publicēt video</string>
+    <string name="clip_nostr_change" formatted="false">Mainīt savienojumu</string>
+    <string name="clip_nostr_resume" formatted="false">Turpināt ar saglabāto savienojumu</string>
+    <string name="clip_nostr_disconnect" formatted="false">Atvienot saglabāto sesiju</string>
+    <string name="clip_nostr_disconnected" formatted="false">Savienojums noņemts. Tagad vari pieteikties vēlreiz.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Pārlūka paplašinājums</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Piesakies ar parakstītāju, kas uzstādīts šajā pārlūkā.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Izmantot pārlūka paplašinājumu</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} nav servera publicēšanai. Pievieno rakstīšanas relay savā Nostr lietotnē un atver šo lapu vēlreiz.</string>
+    <string name="clip_nostr_destinations" formatted="false">Servera informācija</string>
+    <string name="clip_nostr_outbox" formatted="false">Rakstīšanas relay (izejošie)</string>
+    <string name="clip_nostr_inbox" formatted="false">Lasīšanas relay (ienākošie)</string>
+    <string name="clip_nostr_none" formatted="false">Nav nokonfigurēts</string>
+    <string name="clip_nostr_addTag" formatted="false">Pievienot</string>
+    <string name="clip_nostr_removeTag" formatted="false">Noņemt tagu {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker saite</string>
+    <string name="clip_nostr_connect" formatted="false">Pieteikties ar saiti</string>
+    <string name="clip_nostr_advanced" formatted="false">Papildu pieteikšanās</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Pieteikties ar Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Noskenē QR kodu ar savu parakstīšanas lietotni.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect QR kods</string>
+    <string name="clip_nostr_openSigner" formatted="false">Atvērt parakstīšanas lietotni</string>
+    <string name="clip_nostr_copy" formatted="false">Kopēt savienojuma saiti</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect saite</string>
+    <string name="clip_nostr_copied" formatted="false">Saite nokopēta. Atver to savā parakstīšanas lietotnē.</string>
+    <string name="clip_nostr_auth" formatted="false">Atvērt apstiprinājumu pārlūkā</string>
+    <string name="clip_nostr_connecting" formatted="false">Savienojas …</string>
+    <string name="clip_nostr_finding" formatted="false">Meklē tavu profilu un augšupielādes serverus …</string>
+    <string name="clip_nostr_account" formatted="false">Pieteicies kā {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} nav augšupielādes servera. Pievieno Blossom serveri savā Nostr lietotnē un atver šo lapu vēlreiz.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Neizdevās izveidot savienojumu ar pārlūka paplašinājumu. Vari pieteikties arī ar QR kodu.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Neizdevās pieteikties. Noskenē QR kodu vēlreiz vai pārbaudi savu saiti.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Nosaukums</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Dod savam videoklipam nosaukumu.</string>
+    <string name="clip_nostr_description" formatted="false">Apraksts (neobligāti)</string>
+    <string name="clip_nostr_tags" formatted="false">Tagi (neobligāti)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">piem., Ceļojumi</string>
+    <string name="clip_nostr_public" formatted="false">Augšupielādējot tavs video tiks publiski kopīgots Nostr tīklā.</string>
+    <string name="clip_nostr_submit" formatted="false">Publicēt</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Pievienot satura brīdinājumu</string>
+    <string name="clip_nostr_warningReason" formatted="false">Brīdinājuma iemesls (neobligāti)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Iestatīt ieraksta derīguma termiņu</string>
+    <string name="clip_nostr_expiration" formatted="false">Beidzas</string>
+    <string name="clip_nostr_oneDay" formatted="false">Pēc 24 stundām</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Pēc 7 dienām</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Pēc 30 dienām</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Pēc 90 dienām</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Ieraksts beidzas. Video fails paliek augšupielādes serverī.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Gaida parakstu …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Publicē …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Augšupielādes vietas</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· izvēlēti: {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Sagatavo failu …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Gaida augšupielādes apstiprinājumu. Pārbaudi parakstīšanas lietotni vai pārlūka paplašinājumu.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Neizdevās nosūtīt pieprasījumu tavai parakstīšanas lietotnei. Neviens no pievienotajiem relay to nepieņēma.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Augšupielādes apstiprinājuma laiks beidzās. Atver parakstīšanas lietotni un mēģini vēlreiz.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Neizdevās parakstīt augšupielādes apstiprinājumu. Pārbaudi atļaujas parakstīšanas lietotnē.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Savienojas ar augšupielādes serveri …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Priekšskatījuma attēls</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Servera kļūda vai noraidījums (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Neizdevās izveidot savienojumu. Serveris var būt nepieejams vai bloķēt augšupielādes no šī pārlūka.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Laika limitā nebija atbildes vai progresa.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Pārlūks pārtrauca pārsūtīšanu. Atstāj ekrānu ieslēgtu un paliec šajā lapā, tad mēģini vēlreiz.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Augšupielādes galapunkts pārvirzīja pieprasījumu.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Servera atbildi neizdevās apstiprināt kā augšupielādes apstiprinājumu.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Video augšupielāde</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Augšupielādē priekšskatījuma attēlu</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Gaida servera apstiprinājumu …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Atlicis apmēram {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Apstiprini parakstu savā lietotnē vai pārlūka paplašinājumā.</string>
+    <string name="clip_nostr_publishing" formatted="false">Sūta tavu ierakstu uz relay …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Augšupielāde neizdevās. Mēģini vēlreiz.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Paraksta apstiprinājuma laiks beidzās. Atver parakstīšanas lietotni un mēģini vēlreiz. Augšupielādētais video ir saglabāts.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Neizdevās parakstīt ierakstu. Vari mēģināt vēlreiz ar augšupielādēto video.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Neizdevās publicēt ierakstu. Vari mēģināt vēlreiz ar augšupielādēto video.</string>
+    <string name="clip_nostr_published" formatted="false">Video publicēts</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Tavs ieraksts sasniedza {count} relay un ir redzams NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Skatīties NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Gatavs</string>
+    <string name="clip_nostr_unavailable" formatted="false">Neizdevās atvērt publicēšanas lapu.</string>
+    <string name="clip_panel_all" formatted="false">Lietot visiem</string>
+    <string name="clip_panel_strength" formatted="false">Intensitāte</string>
+    <string name="clip_panel_exposure" formatted="false">Ekspozīcija</string>
+    <string name="clip_panel_listen" formatted="false">Atskaņot dziesmu</string>
+    <string name="clip_panel_stopListening" formatted="false">Pārtraukt atskaņošanu</string>
+    <string name="clip_panel_replace" formatted="false">Aizstāt</string>
+    <string name="clip_panel_removeMusic" formatted="false">Noņemt mūziku</string>
+    <string name="clip_panel_musicStart" formatted="false">Dziesmas sākuma punkts</string>
+    <string name="clip_panel_startAt" formatted="false">Sākas {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">velc, lai pārvietotu</string>
+    <string name="clip_panel_original" formatted="false">Oriģinālā skaņa</string>
+    <string name="clip_panel_pickSong" formatted="false">Izvēlies dziesmu</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A vai WAV no taviem failiem.</string>
+    <string name="clip_look_normal" formatted="false">Parasts</string>
+    <string name="clip_look_vivid" formatted="false">Košs</string>
+    <string name="clip_look_dusk" formatted="false">Krēsla</string>
+    <string name="clip_look_warm" formatted="false">Silts</string>
+    <string name="clip_look_cool" formatted="false">Vēss</string>
+    <string name="clip_look_pastel" formatted="false">Pastelis</string>
+    <string name="clip_look_film" formatted="false">Filma</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">M&amp;B</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB šķelšana</string>
+    <string name="clip_look_duotone" formatted="false">Divtoņu</string>
+    <string name="clip_text_tabFont" formatted="false">Fonts</string>
+    <string name="clip_text_tabColor" formatted="false">Krāsa</string>
+    <string name="clip_text_tabStyle" formatted="false">Stils</string>
+    <string name="clip_text_tabBlend" formatted="false">Sajaukšana</string>
+    <string name="clip_text_tabMotion" formatted="false">Kustība</string>
+    <string name="clip_text_bgColor" formatted="false">Fons</string>
+    <string name="clip_text_opacity" formatted="false">Necaurspīdīgums</string>
+    <string name="clip_text_highlighter" formatted="false">Marķieris</string>
+    <string name="clip_text_neon" formatted="false">Neons</string>
+    <string name="clip_text_frosted" formatted="false">Matēts</string>
+    <string name="clip_blend_normal" formatted="false">Parasts</string>
+    <string name="clip_blend_difference" formatted="false">Starpība</string>
+    <string name="clip_blend_exclusion" formatted="false">Izslēgšana</string>
+    <string name="clip_blend_overlay" formatted="false">Pārklājums</string>
+    <string name="clip_blend_screen" formatted="false">Ekrāns</string>
+    <string name="clip_blend_multiply" formatted="false">Reizināt</string>
+    <string name="clip_blend_hint" formatted="false">Starpība un izslēgšana invertē krāsas kopā ar video aiz teksta.</string>
+    <string name="clip_anim_none" formatted="false">Nav</string>
+    <string name="clip_anim_pop" formatted="false">Uzlēciens</string>
+    <string name="clip_anim_fade" formatted="false">Izdzišana</string>
+    <string name="clip_anim_slide_up" formatted="false">Slīdēt uz augšu</string>
+    <string name="clip_anim_typewriter" formatted="false">Rakstāmmašīna</string>
+    <string name="clip_overlay_image" formatted="false">Attēls</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Neizdevās ielādēt šo attēlu.</string>
+    <string name="clip_overlay_effects" formatted="false">Efekti</string>
+    <string name="clip_keyframe_add" formatted="false">Atslēgkadrs</string>
+    <string name="clip_keyframe_remove" formatted="false">Dzēst AK</string>
+    <string name="clip_keyframe_prev" formatted="false">Iepriekšējais atslēgkadrs</string>
+    <string name="clip_keyframe_next" formatted="false">Nākamais atslēgkadrs</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Notīrīt visus atslēgkadrus</string>
+    <string name="clip_keyframe_cleared" formatted="false">Atslēgkadri notīrīti</string>
+    <string name="clip_layer_forward" formatted="false">Uz priekšu</string>
+    <string name="clip_layer_backward" formatted="false">Uz aizmuguri</string>
+</resources>

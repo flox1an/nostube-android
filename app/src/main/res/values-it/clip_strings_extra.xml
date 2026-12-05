@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clip_text_tabFont" formatted="false">Carattere</string>
+    <string name="clip_text_tabColor" formatted="false">Colore</string>
+    <string name="clip_text_tabStyle" formatted="false">Stile</string>
+    <string name="clip_text_tabBlend" formatted="false">Fusione</string>
+    <string name="clip_text_tabMotion" formatted="false">Movimento</string>
+    <string name="clip_text_bgColor" formatted="false">Sfondo</string>
+    <string name="clip_text_opacity" formatted="false">Opacità</string>
+    <string name="clip_text_highlighter" formatted="false">Evidenziatore</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Vetro satinato</string>
+    <string name="clip_blend_normal" formatted="false">Normale</string>
+    <string name="clip_blend_difference" formatted="false">Differenza</string>
+    <string name="clip_blend_exclusion" formatted="false">Esclusione</string>
+    <string name="clip_blend_overlay" formatted="false">Sovrapponi</string>
+    <string name="clip_blend_screen" formatted="false">Scolora</string>
+    <string name="clip_blend_multiply" formatted="false">Moltiplica</string>
+    <string name="clip_blend_hint" formatted="false">Differenza ed Esclusione invertono i colori in base al video dietro il testo.</string>
+    <string name="clip_anim_none" formatted="false">Nessuno</string>
+    <string name="clip_anim_pop" formatted="false">Comparsa</string>
+    <string name="clip_anim_fade" formatted="false">Dissolvenza</string>
+    <string name="clip_anim_slide_up" formatted="false">Scorri verso l\'alto</string>
+    <string name="clip_anim_typewriter" formatted="false">Macchina da scrivere</string>
+    <string name="clip_overlay_image" formatted="false">Immagine</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Impossibile caricare questa immagine.</string>
+    <string name="clip_overlay_effects" formatted="false">Effetti</string>
+    <string name="clip_keyframe_add" formatted="false">Keyframe</string>
+    <string name="clip_keyframe_remove" formatted="false">Elimina KF</string>
+    <string name="clip_keyframe_prev" formatted="false">Keyframe precedente</string>
+    <string name="clip_keyframe_next" formatted="false">Keyframe successivo</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Elimina tutti i keyframe</string>
+    <string name="clip_keyframe_cleared" formatted="false">Keyframe eliminati</string>
+    <string name="clip_layer_forward" formatted="false">Avanti</string>
+    <string name="clip_layer_backward" formatted="false">Indietro</string>
+</resources>

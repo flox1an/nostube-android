@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Plus d’actions</string>
+    <string name="channel_mute">Masquer</string>
+    <string name="channel_unmute">Ne plus masquer</string>
+    <string name="channel_mute_title">Masquer %1$s ?</string>
+    <string name="channel_mute_body">Vous ne verrez plus ses vidéos, shorts ni commentaires. Votre liste de comptes masqués est publiée sur Nostr pour que les autres applis la respectent aussi.</string>
+    <string name="channel_muted_notice">Vous avez masqué cette chaîne. Ses vidéos sont cachées dans vos flux.</string>
+    <string name="channel_cancel">Annuler</string>
+    <string name="main_muted">Chaîne masquée</string>
+    <string name="main_unmuted">Chaîne réaffichée</string>
+    <string name="main_mute_failed">Impossible de mettre à jour votre liste de comptes masqués. Réessayez.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">更多操作</string>
+    <string name="channel_mute">屏蔽</string>
+    <string name="channel_unmute">取消屏蔽</string>
+    <string name="channel_mute_title">要屏蔽 %1$s 吗？</string>
+    <string name="channel_mute_body">你将不再看到该频道的视频、短视频和评论。你的屏蔽列表会发布到 Nostr，其他客户端也会遵循。</string>
+    <string name="channel_muted_notice">你已屏蔽此频道。它的视频不会出现在你的信息流中。</string>
+    <string name="channel_cancel">取消</string>
+    <string name="main_muted">已屏蔽频道</string>
+    <string name="main_unmuted">已取消屏蔽</string>
+    <string name="main_mute_failed">无法更新屏蔽列表，请重试。</string>
+</resources>

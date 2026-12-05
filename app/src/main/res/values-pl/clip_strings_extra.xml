@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clip_text_tabFont" formatted="false">Czcionka</string>
+    <string name="clip_text_tabColor" formatted="false">Kolor</string>
+    <string name="clip_text_tabStyle" formatted="false">Styl</string>
+    <string name="clip_text_tabBlend" formatted="false">Mieszanie</string>
+    <string name="clip_text_tabMotion" formatted="false">Ruch</string>
+    <string name="clip_text_bgColor" formatted="false">Tło</string>
+    <string name="clip_text_opacity" formatted="false">Krycie</string>
+    <string name="clip_text_highlighter" formatted="false">Marker</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Matowe szkło</string>
+    <string name="clip_blend_normal" formatted="false">Normalny</string>
+    <string name="clip_blend_difference" formatted="false">Różnica</string>
+    <string name="clip_blend_exclusion" formatted="false">Wykluczenie</string>
+    <string name="clip_blend_overlay" formatted="false">Nakładka</string>
+    <string name="clip_blend_screen" formatted="false">Ekran</string>
+    <string name="clip_blend_multiply" formatted="false">Mnożenie</string>
+    <string name="clip_blend_hint" formatted="false">Różnica i wykluczenie odwracają kolory w zależności od filmu pod tekstem.</string>
+    <string name="clip_anim_none" formatted="false">Brak</string>
+    <string name="clip_anim_pop" formatted="false">Wyskakiwanie</string>
+    <string name="clip_anim_fade" formatted="false">Zanikanie</string>
+    <string name="clip_anim_slide_up" formatted="false">Wjazd w górę</string>
+    <string name="clip_anim_typewriter" formatted="false">Maszyna do pisania</string>
+    <string name="clip_overlay_image" formatted="false">Obraz</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Nie udało się załadować obrazu.</string>
+    <string name="clip_overlay_effects" formatted="false">Efekty</string>
+    <string name="clip_keyframe_add" formatted="false">Klatka kluczowa</string>
+    <string name="clip_keyframe_remove" formatted="false">Usuń klatkę</string>
+    <string name="clip_keyframe_prev" formatted="false">Poprzednia klatka kluczowa</string>
+    <string name="clip_keyframe_next" formatted="false">Następna klatka kluczowa</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Usuń wszystkie klatki kluczowe</string>
+    <string name="clip_keyframe_cleared" formatted="false">Usunięto klatki kluczowe</string>
+    <string name="clip_layer_forward" formatted="false">Na wierzch</string>
+    <string name="clip_layer_backward" formatted="false">Pod spód</string>
+</resources>

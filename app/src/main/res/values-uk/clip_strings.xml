@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Камера</string>
+    <string name="clip_camera_unavailable" formatted="false">Камера недоступна</string>
+    <string name="clip_camera_retry" formatted="false">Спробувати ще раз</string>
+    <string name="clip_camera_denied" formatted="false">Дозвольте цьому сайту доступ до камери й мікрофона в налаштуваннях браузера. Ви також можете завантажити відео з галереї.</string>
+    <string name="clip_camera_failed" formatted="false">Не вдалося запустити камеру. Закрийте інші програми, які її використовують, і спробуйте ще раз.</string>
+    <string name="clip_camera_length" formatted="false">Тривалість відео</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} із {max}</string>
+    <string name="clip_camera_restart" formatted="false">Відкинути всі дублі</string>
+    <string name="clip_camera_flip" formatted="false">Перемкнути камеру</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Швидкість запису</string>
+    <string name="clip_camera_upload" formatted="false">Завантажити</string>
+    <string name="clip_camera_record" formatted="false">Записати</string>
+    <string name="clip_camera_stop" formatted="false">Зупинити запис</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Скасувати зворотний відлік</string>
+    <string name="clip_camera_deleteLast" formatted="false">Видалити останній кліп</string>
+    <string name="clip_camera_toEditor" formatted="false">Перейти до редагування</string>
+    <string name="clip_camera_hint" formatted="false">Торкніться або утримуйте · Проведіть, щоб вибрати фільтр</string>
+    <string name="clip_camera_recording" formatted="false">Запис</string>
+    <string name="clip_camera_saved" formatted="false">Кліп {n} збережено</string>
+    <string name="clip_camera_startFailed" formatted="false">Не вдалося почати запис.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Не вдалося зберегти запис.</string>
+    <string name="clip_camera_timerOn" formatted="false">Таймер автозапуску: {n} с</string>
+    <string name="clip_camera_timerOff" formatted="false">Таймер автозапуску вимкнено</string>
+    <string name="clip_camera_musicTip" formatted="false">Порада: записуйте в навушниках, щоб музика не записалася двічі.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Видалити останній кліп?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Останній записаний кліп ({length}) буде видалено.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Почати спочатку?</string>
+    <string name="clip_camera_restartText" formatted="false">Усі кліпи цього відео буде відкинуто.</string>
+    <string name="clip_camera_exposure" formatted="false">Експозиція</string>
+    <string name="clip_speed" formatted="false">Швидкість</string>
+    <string name="clip_filter" formatted="false">Фільтри</string>
+    <string name="clip_style" formatted="false">Стиль</string>
+    <string name="clip_style_colour" formatted="false">Колір</string>
+    <string name="clip_style_motion" formatted="false">Рух</string>
+    <string name="clip_style_template" formatted="false">Шаблон</string>
+    <string name="clip_style_templateHint" formatted="false">Колір і рух одним дотиком. Усе можна налаштувати.</string>
+    <string name="clip_motion_none" formatted="false">Немає</string>
+    <string name="clip_motion_zoomin" formatted="false">Наближення</string>
+    <string name="clip_motion_zoomout" formatted="false">Віддалення</string>
+    <string name="clip_motion_shake" formatted="false">Тремтіння</string>
+    <string name="clip_motion_glitch" formatted="false">Глітч</string>
+    <string name="clip_motion_flash" formatted="false">Спалах</string>
+    <string name="clip_motion_whip" formatted="false">Різкий поворот</string>
+    <string name="clip_motion_blur" formatted="false">Розмиття</string>
+    <string name="clip_motion_punch" formatted="false">Удар</string>
+    <string name="clip_motion_pulse" formatted="false">Пульсація</string>
+    <string name="clip_motion_swing" formatted="false">Погойдування</string>
+    <string name="clip_motion_slide" formatted="false">Поява ковзанням</string>
+    <string name="clip_motion_drop" formatted="false">Падіння</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Хроматика</string>
+    <string name="clip_motion_pixelate" formatted="false">Пікселізація</string>
+    <string name="clip_motion_strobe" formatted="false">Стробоскоп</string>
+    <string name="clip_transition_title" formatted="false">Перехід</string>
+    <string name="clip_transition_hint" formatted="false">Під час переходу кліпи на мить накладаються один на одного.</string>
+    <string name="clip_transition_none" formatted="false">Склейка</string>
+    <string name="clip_transition_whip" formatted="false">Різкий поворот</string>
+    <string name="clip_transition_slide" formatted="false">Ковзання</string>
+    <string name="clip_transition_zoom" formatted="false">Масштабування</string>
+    <string name="clip_transition_dissolve" formatted="false">Розчинення</string>
+    <string name="clip_transition_flash" formatted="false">Спалах</string>
+    <string name="clip_transition_glitch" formatted="false">Глітч</string>
+    <string name="clip_template_clean" formatted="false">Чистий</string>
+    <string name="clip_template_flash" formatted="false">Спалахи</string>
+    <string name="clip_template_whip" formatted="false">Різкий поворот</string>
+    <string name="clip_template_shake" formatted="false">Тремтіння</string>
+    <string name="clip_timer" formatted="false">Таймер</string>
+    <string name="clip_music" formatted="false">Музика</string>
+    <string name="clip_music_add" formatted="false">Додати музику</string>
+    <string name="clip_delete" formatted="false">Видалити</string>
+    <string name="clip_discard" formatted="false">Відкинути</string>
+    <string name="clip_cancel" formatted="false">Скасувати</string>
+    <string name="clip_done" formatted="false">Готово</string>
+    <string name="clip_import_unreadable" formatted="false">Не вдалося прочитати: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Тривалість відео не може перевищувати {max} с. Решту обрізано.</string>
+    <string name="clip_music_unreadable" formatted="false">Не вдалося прочитати цей аудіофайл. Спробуйте MP3, M4A або WAV.</string>
+    <string name="clip_editor" formatted="false">Редагувати</string>
+    <string name="clip_editor_moreClips" formatted="false">Записати ще кліпи</string>
+    <string name="clip_editor_undo" formatted="false">Скасувати дію</string>
+    <string name="clip_editor_next" formatted="false">Далі</string>
+    <string name="clip_annotation_title" formatted="false">Текст і голос</string>
+    <string name="clip_annotation_export" formatted="false">Експортувати</string>
+    <string name="clip_annotation_position" formatted="false">Позиція відтворення</string>
+    <string name="clip_annotation_elements" formatted="false">Елементи ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Додайте текст, наліпку або озвучення.</string>
+    <string name="clip_annotation_start" formatted="false">Початок елемента</string>
+    <string name="clip_annotation_end" formatted="false">Кінець елемента</string>
+    <string name="clip_annotation_tools" formatted="false">Редагувати елемент</string>
+    <string name="clip_annotation_back" formatted="false">Назад до тексту й голосу</string>
+    <string name="clip_editor_play" formatted="false">Відтворити</string>
+    <string name="clip_editor_pause" formatted="false">Пауза</string>
+    <string name="clip_editor_clips" formatted="false">Кліпи</string>
+    <string name="clip_editor_trimStart" formatted="false">Початок кліпу</string>
+    <string name="clip_editor_trimEnd" formatted="false">Кінець кліпу</string>
+    <string name="clip_editor_startAt" formatted="false">Почати з {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Завершити на {time}</string>
+    <string name="clip_editor_tools" formatted="false">Редагувати кліп</string>
+    <string name="clip_editor_split" formatted="false">Розділити</string>
+    <string name="clip_editor_earlier" formatted="false">Раніше</string>
+    <string name="clip_editor_later" formatted="false">Пізніше</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Швидкість цього кліпу</string>
+    <string name="clip_editor_clip" formatted="false">Кліп {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Кліп {n} із {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Додати відео з галереї</string>
+    <string name="clip_editor_tooShort" formatted="false">Вибраний фрагмент надто короткий.</string>
+    <string name="clip_editor_splitHint" formatted="false">Торкніться кліпу, щоб вибрати місце розділення.</string>
+    <string name="clip_editor_deleted" formatted="false">Кліп {n} видалено</string>
+    <string name="clip_editor_speedTooLong" formatted="false">За швидкості {speed} відео триватиме понад {max} с. Спочатку обріжте кліп.</string>
+    <string name="clip_editor_tooLong" formatted="false">Через це відео триватиме понад {max} с. Спочатку обріжте кліп.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Стиль · кліп {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Стиль застосовано до всіх кліпів</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Музику видалено</string>
+    <string name="clip_editor_redo" formatted="false">Повторити дію</string>
+    <string name="clip_editor_film" formatted="false">Усе відео</string>
+    <string name="clip_editor_duplicated" formatted="false">Кліп продубльовано</string>
+    <string name="clip_text" formatted="false">Текст</string>
+    <string name="clip_text_add" formatted="false">Додати текст</string>
+    <string name="clip_text_edit" formatted="false">Редагувати</string>
+    <string name="clip_text_remove" formatted="false">Видалити текст</string>
+    <string name="clip_text_placeholder" formatted="false">Введіть текст</string>
+    <string name="clip_text_style" formatted="false">Стиль тексту</string>
+    <string name="clip_text_color" formatted="false">Колір тексту</string>
+    <string name="clip_text_target" formatted="false">Колір для редагування</string>
+    <string name="clip_text_letters" formatted="false">Літери</string>
+    <string name="clip_text_custom" formatted="false">Власний колір</string>
+    <string name="clip_text_plain" formatted="false">Звичайний</string>
+    <string name="clip_text_box" formatted="false">Плашка</string>
+    <string name="clip_text_outline" formatted="false">Контур</string>
+    <string name="clip_sticker" formatted="false">Наліпка</string>
+    <string name="clip_overlay_tools" formatted="false">Редагувати текст або наліпку</string>
+    <string name="clip_overlay_hint" formatted="false">Перетягніть, щоб перемістити · зведіть або розведіть пальці, щоб змінити розмір і повернути · задайте час нижче</string>
+    <string name="clip_overlay_removed" formatted="false">Видалено</string>
+    <string name="clip_voice" formatted="false">Голос</string>
+    <string name="clip_voice_recording" formatted="false">Запис … торкніться, щоб зупинити</string>
+    <string name="clip_voice_denied" formatted="false">Дозвольте цьому сайту доступ до мікрофона, щоб записати озвучення.</string>
+    <string name="clip_voice_failed" formatted="false">Не вдалося записати озвучення.</string>
+    <string name="clip_voice_added" formatted="false">Озвучення додано</string>
+    <string name="clip_voice_remove" formatted="false">Видалити озвучення</string>
+    <string name="clip_voice_removed" formatted="false">Озвучення видалено</string>
+    <string name="clip_volume" formatted="false">Гучність</string>
+    <string name="clip_volume_mute" formatted="false">Вимкнути звук кліпу</string>
+    <string name="clip_volume_unmute" formatted="false">Увімкнути звук кліпу</string>
+    <string name="clip_volume_muted" formatted="false">звук вимкнено</string>
+    <string name="clip_volume_all" formatted="false">Гучність застосовано до всіх кліпів</string>
+    <string name="clip_frame" formatted="false">Кадр</string>
+    <string name="clip_frame_zoom" formatted="false">Масштаб</string>
+    <string name="clip_frame_rotate" formatted="false">Повернути на 90°</string>
+    <string name="clip_frame_reset" formatted="false">Скинути</string>
+    <string name="clip_frame_hint" formatted="false">Перетягніть зображення, щоб перемістити · зведіть або розведіть пальці, щоб змінити масштаб</string>
+    <string name="clip_freeze" formatted="false">Стоп-кадр</string>
+    <string name="clip_freeze_added" formatted="false">Стоп-кадр додано</string>
+    <string name="clip_freeze_failed" formatted="false">Не вдалося створити стоп-кадр.</string>
+    <string name="clip_duplicate" formatted="false">Дублювати</string>
+    <string name="clip_music_synced" formatted="false">Склейки зміщено в такт</string>
+    <string name="clip_panel_syncBeats" formatted="false">Монтаж у такт</string>
+    <string name="clip_export_title" formatted="false">Створення відео</string>
+    <string name="clip_export_keepOpen" formatted="false">Не закривайте застосунок.</string>
+    <string name="clip_export_cancelled" formatted="false">Експорт скасовано.</string>
+    <string name="clip_export_failed" formatted="false">Не вдалося експортувати. {reason} Ваші кліпи збережено.</string>
+    <string name="clip_export_empty" formatted="false">Часова шкала порожня.</string>
+    <string name="clip_export_missing" formatted="false">Запис відсутній або порожній.</string>
+    <string name="clip_export_noVideo" formatted="false">Цей браузер не може створювати відео MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Цей браузер не може експортувати звук у MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Цей браузер не може прочитати один із кліпів.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Цей браузер не може прочитати звук одного з кліпів.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Цей браузер не може прочитати музику.</string>
+    <string name="clip_export_emptyResult" formatted="false">Експортований файл порожній.</string>
+    <string name="clip_result_video" formatted="false">Готове відео</string>
+    <string name="clip_result_back" formatted="false">Назад до редагування</string>
+    <string name="clip_result_title" formatted="false">Ваше відео готове</string>
+    <string name="clip_result_share" formatted="false">Поділитися</string>
+    <string name="clip_result_save" formatted="false">Зберегти</string>
+    <string name="clip_result_new" formatted="false">Нове відео</string>
+    <string name="clip_result_saving" formatted="false">Збереження відео.</string>
+    <string name="clip_result_shareFailed" formatted="false">Не вдалося поділитися.</string>
+    <string name="clip_result_newTitle" formatted="false">Створити нове відео?</string>
+    <string name="clip_result_newText" formatted="false">Кліпи цього відео буде відкинуто. Спочатку збережіть відео або поділіться ним, якщо хочете його зберегти.</string>
+    <string name="clip_nostr_action" formatted="false">Опублікувати відео</string>
+    <string name="clip_nostr_change" formatted="false">Змінити підключення</string>
+    <string name="clip_nostr_resume" formatted="false">Продовжити зі збереженим підключенням</string>
+    <string name="clip_nostr_disconnect" formatted="false">Відключити збережений сеанс</string>
+    <string name="clip_nostr_disconnected" formatted="false">Підключення видалено. Тепер ви можете ввійти знову.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Розширення браузера</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Увійдіть за допомогою підписувача, установленого в цьому браузері.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Використати розширення браузера</string>
+    <string name="clip_nostr_noOutbox" formatted="false">У {name} немає сервера для публікації. Додайте релей для запису у своєму застосунку Nostr і знову відкрийте цю сторінку.</string>
+    <string name="clip_nostr_destinations" formatted="false">Відомості про сервери</string>
+    <string name="clip_nostr_outbox" formatted="false">Релеї для запису (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Релеї для читання (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Не налаштовано</string>
+    <string name="clip_nostr_addTag" formatted="false">Додати</string>
+    <string name="clip_nostr_removeTag" formatted="false">Видалити тег {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Посилання Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Увійти за посиланням</string>
+    <string name="clip_nostr_advanced" formatted="false">Додаткові способи входу</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Увійти через Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Відскануйте QR-код у застосунку для підписування.</string>
+    <string name="clip_nostr_qr" formatted="false">QR-код Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Відкрити застосунок для підписування</string>
+    <string name="clip_nostr_copy" formatted="false">Скопіювати посилання для підключення</string>
+    <string name="clip_nostr_pairLink" formatted="false">Посилання Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Посилання скопійовано. Відкрийте його в застосунку для підписування.</string>
+    <string name="clip_nostr_auth" formatted="false">Відкрити підтвердження в браузері</string>
+    <string name="clip_nostr_connecting" formatted="false">Підключення …</string>
+    <string name="clip_nostr_finding" formatted="false">Пошук профілю та серверів завантаження …</string>
+    <string name="clip_nostr_account" formatted="false">Ви ввійшли як {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">У {name} немає сервера завантаження. Додайте сервер Blossom у своєму застосунку Nostr і знову відкрийте цю сторінку.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Не вдалося підключитися до розширення браузера. Ви також можете ввійти за допомогою QR-коду.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Не вдалося ввійти. Відскануйте QR-код ще раз або перевірте посилання.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Назва</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Дайте назву своєму відео.</string>
+    <string name="clip_nostr_description" formatted="false">Опис (необов’язково)</string>
+    <string name="clip_nostr_tags" formatted="false">Теги (необов’язково)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">Наприклад, подорожі</string>
+    <string name="clip_nostr_public" formatted="false">Після завантаження ваше відео буде загальнодоступним у Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Опублікувати</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Додати попередження про вміст</string>
+    <string name="clip_nostr_warningReason" formatted="false">Причина попередження (необов’язково)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Установити термін дії допису</string>
+    <string name="clip_nostr_expiration" formatted="false">Термін дії спливає</string>
+    <string name="clip_nostr_oneDay" formatted="false">Через 24 години</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Через 7 днів</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Через 30 днів</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Через 90 днів</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Термін дії допису спливе. Відеофайл залишиться на сервері завантаження.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Очікування підпису …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Публікація …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Сервери завантаження</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· вибрано: {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Підготовка файлу …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Очікування дозволу на завантаження. Перевірте застосунок для підписування або розширення браузера.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Не вдалося надіслати запит до застосунку для підписування. Жоден із підключених релеїв його не прийняв.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Час очікування дозволу на завантаження минув. Відкрийте застосунок для підписування та спробуйте ще раз.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Не вдалося підписати дозвіл на завантаження. Перевірте дозволи в застосунку для підписування.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Підключення до сервера завантаження …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Зображення попереднього перегляду</string>
+    <string name="clip_nostr_videoFile" formatted="false">Відео</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Помилка сервера або відхилення запиту (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Не вдалося підключитися. Сервер може бути недоступним або блокувати завантаження з цього браузера.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Протягом відведеного часу не отримано відповіді або даних про перебіг.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Браузер перервав передавання. Не вимикайте екран і залишайтеся на цій сторінці, а потім спробуйте ще раз.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Кінцева точка завантаження перенаправила запит.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Не вдалося перевірити відповідь сервера як підтвердження завантаження.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Завантаження відео</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Завантаження зображення попереднього перегляду</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Очікування підтвердження сервера …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Залишилося приблизно {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Підтвердьте підпис у застосунку або розширенні браузера.</string>
+    <string name="clip_nostr_publishing" formatted="false">Надсилання допису на релеї …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Не вдалося завантажити. Спробуйте ще раз.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Час очікування підтвердження підпису минув. Відкрийте застосунок для підписування та спробуйте ще раз. Завантажене відео збережено.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Не вдалося підписати допис. Ви можете повторити спробу із завантаженим відео.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Не вдалося опублікувати допис. Ви можете повторити спробу із завантаженим відео.</string>
+    <string name="clip_nostr_published" formatted="false">Відео опубліковано</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Ваш допис надіслано на релеї ({count}); його видно в NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Переглянути в NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Готово</string>
+    <string name="clip_nostr_unavailable" formatted="false">Не вдалося відкрити сторінку публікації.</string>
+    <string name="clip_panel_all" formatted="false">Застосувати до всіх</string>
+    <string name="clip_panel_strength" formatted="false">Інтенсивність</string>
+    <string name="clip_panel_exposure" formatted="false">Експозиція</string>
+    <string name="clip_panel_listen" formatted="false">Відтворити пісню</string>
+    <string name="clip_panel_stopListening" formatted="false">Зупинити відтворення</string>
+    <string name="clip_panel_replace" formatted="false">Замінити</string>
+    <string name="clip_panel_removeMusic" formatted="false">Видалити музику</string>
+    <string name="clip_panel_musicStart" formatted="false">Початкова точка пісні</string>
+    <string name="clip_panel_startAt" formatted="false">Починається з {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">перетягніть, щоб перемістити</string>
+    <string name="clip_panel_original" formatted="false">Оригінальний звук</string>
+    <string name="clip_panel_pickSong" formatted="false">Вибрати пісню</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A або WAV із ваших файлів.</string>
+    <string name="clip_look_normal" formatted="false">Звичайний</string>
+    <string name="clip_look_vivid" formatted="false">Яскравий</string>
+    <string name="clip_look_dusk" formatted="false">Сутінки</string>
+    <string name="clip_look_warm" formatted="false">Теплий</string>
+    <string name="clip_look_cool" formatted="false">Холодний</string>
+    <string name="clip_look_pastel" formatted="false">Пастельний</string>
+    <string name="clip_look_film" formatted="false">Плівка</string>
+    <string name="clip_look_retro" formatted="false">Ретро</string>
+    <string name="clip_look_mono" formatted="false">Чорно-білий</string>
+    <string name="clip_look_noir" formatted="false">Нуар</string>
+    <string name="clip_look_split" formatted="false">Розділення RGB</string>
+    <string name="clip_look_duotone" formatted="false">Двотоновий</string>
+    <string name="clip_text_tabFont" formatted="false">Шрифт</string>
+    <string name="clip_text_tabColor" formatted="false">Колір</string>
+    <string name="clip_text_tabStyle" formatted="false">Стиль</string>
+    <string name="clip_text_tabBlend" formatted="false">Змішування</string>
+    <string name="clip_text_tabMotion" formatted="false">Рух</string>
+    <string name="clip_text_bgColor" formatted="false">Тло</string>
+    <string name="clip_text_opacity" formatted="false">Непрозорість</string>
+    <string name="clip_text_highlighter" formatted="false">Маркер</string>
+    <string name="clip_text_neon" formatted="false">Неон</string>
+    <string name="clip_text_frosted" formatted="false">Матове скло</string>
+    <string name="clip_blend_normal" formatted="false">Звичайний</string>
+    <string name="clip_blend_difference" formatted="false">Різниця</string>
+    <string name="clip_blend_exclusion" formatted="false">Виключення</string>
+    <string name="clip_blend_overlay" formatted="false">Перекриття</string>
+    <string name="clip_blend_screen" formatted="false">Екран</string>
+    <string name="clip_blend_multiply" formatted="false">Множення</string>
+    <string name="clip_blend_hint" formatted="false">Режими «Різниця» та «Виключення» інвертують кольори з урахуванням відео за текстом.</string>
+    <string name="clip_anim_none" formatted="false">Немає</string>
+    <string name="clip_anim_pop" formatted="false">Вискакування</string>
+    <string name="clip_anim_fade" formatted="false">Плавна поява</string>
+    <string name="clip_anim_slide_up" formatted="false">Ковзання вгору</string>
+    <string name="clip_anim_typewriter" formatted="false">Друкарська машинка</string>
+    <string name="clip_overlay_image" formatted="false">Зображення</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Не вдалося завантажити це зображення.</string>
+    <string name="clip_overlay_effects" formatted="false">Ефекти</string>
+    <string name="clip_keyframe_add" formatted="false">Ключовий кадр</string>
+    <string name="clip_keyframe_remove" formatted="false">Видалити ключ. кадр</string>
+    <string name="clip_keyframe_prev" formatted="false">Попередній ключовий кадр</string>
+    <string name="clip_keyframe_next" formatted="false">Наступний ключовий кадр</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Видалити всі ключові кадри</string>
+    <string name="clip_keyframe_cleared" formatted="false">Ключові кадри видалено</string>
+    <string name="clip_layer_forward" formatted="false">На передній план</string>
+    <string name="clip_layer_backward" formatted="false">На задній план</string>
+</resources>

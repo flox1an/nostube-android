@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera ei ole käytettävissä</string>
+    <string name="clip_camera_retry" formatted="false">Yritä uudelleen</string>
+    <string name="clip_camera_denied" formatted="false">Salli kamera ja mikrofoni tälle sivustolle selaimen asetuksissa. Voit silti ladata videoita galleriasta.</string>
+    <string name="clip_camera_failed" formatted="false">Kamera ei käynnistynyt. Sulje muut sitä käyttävät sovellukset ja yritä uudelleen.</string>
+    <string name="clip_camera_length" formatted="false">Videon pituus</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">Hylkää kaikki otot</string>
+    <string name="clip_camera_flip" formatted="false">Käännä</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Tallennusnopeus</string>
+    <string name="clip_camera_upload" formatted="false">Lataa</string>
+    <string name="clip_camera_record" formatted="false">Tallenna</string>
+    <string name="clip_camera_stop" formatted="false">Lopeta tallennus</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Peruuta ajastus</string>
+    <string name="clip_camera_deleteLast" formatted="false">Poista viimeinen leike</string>
+    <string name="clip_camera_toEditor" formatted="false">Jatka muokkaukseen</string>
+    <string name="clip_camera_hint" formatted="false">Napauta tai pidä painettuna · Pyyhkäise nähdäksesi suodattimet</string>
+    <string name="clip_camera_recording" formatted="false">Tallennetaan</string>
+    <string name="clip_camera_saved" formatted="false">Leike {n} tallennettu</string>
+    <string name="clip_camera_startFailed" formatted="false">Tallennus ei käynnistynyt.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Tallennetta ei voitu tallentaa.</string>
+    <string name="clip_camera_timerOn" formatted="false">Itselaukaisin: {n} sekuntia</string>
+    <string name="clip_camera_timerOff" formatted="false">Itselaukaisin pois</string>
+    <string name="clip_camera_musicTip" formatted="false">Vinkki: käytä kuulokkeita tallentaessasi, jotta musiikki ei tallennu kahdesti.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Poistetaanko viimeinen leike?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Viimeksi tallentamasi leike ({length}) poistetaan.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Aloitetaanko alusta?</string>
+    <string name="clip_camera_restartText" formatted="false">Kaikki tämän videon leikkeet hylätään.</string>
+    <string name="clip_camera_exposure" formatted="false">Valotus</string>
+    <string name="clip_speed" formatted="false">Nopeus</string>
+    <string name="clip_filter" formatted="false">Suodattimet</string>
+    <string name="clip_style" formatted="false">Tyyli</string>
+    <string name="clip_style_colour" formatted="false">Väri</string>
+    <string name="clip_style_motion" formatted="false">Liike</string>
+    <string name="clip_style_template" formatted="false">Malli</string>
+    <string name="clip_style_templateHint" formatted="false">Väri ja liike yhdellä napautuksella. Kaikkea voi edelleen säätää.</string>
+    <string name="clip_motion_none" formatted="false">Ei mitään</string>
+    <string name="clip_motion_zoomin" formatted="false">Lähennä</string>
+    <string name="clip_motion_zoomout" formatted="false">Loitonna</string>
+    <string name="clip_motion_shake" formatted="false">Tärinä</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Välähdys</string>
+    <string name="clip_motion_whip" formatted="false">Pyyhkäisy</string>
+    <string name="clip_motion_blur" formatted="false">Sumennus</string>
+    <string name="clip_motion_punch" formatted="false">Isku</string>
+    <string name="clip_motion_pulse" formatted="false">Pulssi</string>
+    <string name="clip_motion_swing" formatted="false">Heilahdus</string>
+    <string name="clip_motion_slide" formatted="false">Liu’u sisään</string>
+    <string name="clip_motion_drop" formatted="false">Pudotus</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Chroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikselöinti</string>
+    <string name="clip_motion_strobe" formatted="false">Strobovalo</string>
+    <string name="clip_transition_title" formatted="false">Siirtymä</string>
+    <string name="clip_transition_hint" formatted="false">Leikkeet näkyvät hetken päällekkäin siirtymän aikana.</string>
+    <string name="clip_transition_none" formatted="false">Leikkaus</string>
+    <string name="clip_transition_whip" formatted="false">Pyyhkäisy</string>
+    <string name="clip_transition_slide" formatted="false">Liu’utus</string>
+    <string name="clip_transition_zoom" formatted="false">Zoomaus</string>
+    <string name="clip_transition_dissolve" formatted="false">Ristikuva</string>
+    <string name="clip_transition_flash" formatted="false">Välähdys</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Selkeä</string>
+    <string name="clip_template_flash" formatted="false">Välähdykset</string>
+    <string name="clip_template_whip" formatted="false">Pyyhkäisy</string>
+    <string name="clip_template_shake" formatted="false">Tärinä</string>
+    <string name="clip_timer" formatted="false">Ajastin</string>
+    <string name="clip_music" formatted="false">Musiikki</string>
+    <string name="clip_music_add" formatted="false">Lisää musiikkia</string>
+    <string name="clip_delete" formatted="false">Poista</string>
+    <string name="clip_discard" formatted="false">Hylkää</string>
+    <string name="clip_cancel" formatted="false">Peruuta</string>
+    <string name="clip_done" formatted="false">Valmis</string>
+    <string name="clip_import_unreadable" formatted="false">Ei voida lukea: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Video voi olla enintään {max} sekuntia pitkä. Loppu leikattiin pois.</string>
+    <string name="clip_music_unreadable" formatted="false">Äänitiedostoa ei voi lukea. Kokeile MP3-, M4A- tai WAV-tiedostoa.</string>
+    <string name="clip_editor" formatted="false">Muokkaa</string>
+    <string name="clip_editor_moreClips" formatted="false">Tallenna lisää leikkeitä</string>
+    <string name="clip_editor_undo" formatted="false">Kumoa</string>
+    <string name="clip_editor_next" formatted="false">Seuraava</string>
+    <string name="clip_annotation_title" formatted="false">Teksti ja puhe</string>
+    <string name="clip_annotation_export" formatted="false">Vie</string>
+    <string name="clip_annotation_position" formatted="false">Toistokohta</string>
+    <string name="clip_annotation_elements" formatted="false">Elementit ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Lisää tekstiä, tarra tai puheäänite.</string>
+    <string name="clip_annotation_start" formatted="false">Elementin alku</string>
+    <string name="clip_annotation_end" formatted="false">Elementin loppu</string>
+    <string name="clip_annotation_tools" formatted="false">Muokkaa elementtiä</string>
+    <string name="clip_annotation_back" formatted="false">Takaisin tekstiin ja puheeseen</string>
+    <string name="clip_editor_play" formatted="false">Toista</string>
+    <string name="clip_editor_pause" formatted="false">Keskeytä</string>
+    <string name="clip_editor_clips" formatted="false">Leikkeet</string>
+    <string name="clip_editor_trimStart" formatted="false">Leikkeen alku</string>
+    <string name="clip_editor_trimEnd" formatted="false">Leikkeen loppu</string>
+    <string name="clip_editor_startAt" formatted="false">Aloita kohdasta {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Lopeta kohtaan {time}</string>
+    <string name="clip_editor_tools" formatted="false">Muokkaa leikettä</string>
+    <string name="clip_editor_split" formatted="false">Jaa</string>
+    <string name="clip_editor_earlier" formatted="false">Aiemmin</string>
+    <string name="clip_editor_later" formatted="false">Myöhemmin</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Tämän leikkeen nopeus</string>
+    <string name="clip_editor_clip" formatted="false">Leike {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Leike {n} / {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Lisää video galleriasta</string>
+    <string name="clip_editor_tooShort" formatted="false">Valinta on liian lyhyt.</string>
+    <string name="clip_editor_splitHint" formatted="false">Valitse jakokohta napauttamalla leikettä.</string>
+    <string name="clip_editor_deleted" formatted="false">Leike {n} poistettu</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Nopeudella {speed} videosta tulisi yli {max} sekuntia pitkä. Lyhennä ensin leikettä.</string>
+    <string name="clip_editor_tooLong" formatted="false">Videosta tulisi yli {max} sekuntia pitkä. Lyhennä ensin leikettä.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Tyyli · leike {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Tyyli otettu käyttöön kaikissa leikkeissä</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Musiikki poistettu</string>
+    <string name="clip_editor_redo" formatted="false">Tee uudelleen</string>
+    <string name="clip_editor_film" formatted="false">Koko video</string>
+    <string name="clip_editor_duplicated" formatted="false">Leike monistettu</string>
+    <string name="clip_text" formatted="false">Teksti</string>
+    <string name="clip_text_add" formatted="false">Lisää tekstiä</string>
+    <string name="clip_text_edit" formatted="false">Muokkaa</string>
+    <string name="clip_text_remove" formatted="false">Poista teksti</string>
+    <string name="clip_text_placeholder" formatted="false">Kirjoita jotain</string>
+    <string name="clip_text_style" formatted="false">Tekstin tyyli</string>
+    <string name="clip_text_color" formatted="false">Tekstin väri</string>
+    <string name="clip_text_target" formatted="false">Muokattava väri</string>
+    <string name="clip_text_letters" formatted="false">Kirjaimet</string>
+    <string name="clip_text_custom" formatted="false">Oma väri</string>
+    <string name="clip_text_plain" formatted="false">Pelkkä</string>
+    <string name="clip_text_box" formatted="false">Laatikko</string>
+    <string name="clip_text_outline" formatted="false">Ääriviiva</string>
+    <string name="clip_sticker" formatted="false">Tarra</string>
+    <string name="clip_overlay_tools" formatted="false">Muokkaa tekstiä tai tarraa</string>
+    <string name="clip_overlay_hint" formatted="false">Siirrä vetämällä · muuta kokoa ja kierrä nipistämällä · aseta aika alla</string>
+    <string name="clip_overlay_removed" formatted="false">Poistettu</string>
+    <string name="clip_voice" formatted="false">Puhe</string>
+    <string name="clip_voice_recording" formatted="false">Tallennetaan … lopeta napauttamalla</string>
+    <string name="clip_voice_denied" formatted="false">Salli mikrofoni tälle sivustolle puheäänitteen tallentamiseksi.</string>
+    <string name="clip_voice_failed" formatted="false">Puheäänitteen tallennus epäonnistui.</string>
+    <string name="clip_voice_added" formatted="false">Puheäänite lisätty</string>
+    <string name="clip_voice_remove" formatted="false">Poista puheäänite</string>
+    <string name="clip_voice_removed" formatted="false">Puheäänite poistettu</string>
+    <string name="clip_volume" formatted="false">Äänenvoimakkuus</string>
+    <string name="clip_volume_mute" formatted="false">Mykistä leike</string>
+    <string name="clip_volume_unmute" formatted="false">Palauta leikkeen ääni</string>
+    <string name="clip_volume_muted" formatted="false">mykistetty</string>
+    <string name="clip_volume_all" formatted="false">Äänenvoimakkuus asetettu kaikille leikkeille</string>
+    <string name="clip_frame" formatted="false">Rajaus</string>
+    <string name="clip_frame_zoom" formatted="false">Zoomaus</string>
+    <string name="clip_frame_rotate" formatted="false">Kierrä 90°</string>
+    <string name="clip_frame_reset" formatted="false">Palauta</string>
+    <string name="clip_frame_hint" formatted="false">Siirrä kuvaa vetämällä · zoomaa nipistämällä</string>
+    <string name="clip_freeze" formatted="false">Pysäytyskuva</string>
+    <string name="clip_freeze_added" formatted="false">Pysäytyskuva lisätty</string>
+    <string name="clip_freeze_failed" formatted="false">Pysäytyskuvaa ei voitu luoda.</string>
+    <string name="clip_duplicate" formatted="false">Monista</string>
+    <string name="clip_music_synced" formatted="false">Leikkaukset siirretty tahtiin</string>
+    <string name="clip_panel_syncBeats" formatted="false">Leikkaa tahtiin</string>
+    <string name="clip_export_title" formatted="false">Luodaan videota</string>
+    <string name="clip_export_keepOpen" formatted="false">Pidä sovellus auki.</string>
+    <string name="clip_export_cancelled" formatted="false">Vienti peruttu.</string>
+    <string name="clip_export_failed" formatted="false">Vienti epäonnistui. {reason} Leikkeesi säilyvät.</string>
+    <string name="clip_export_empty" formatted="false">Aikajana on tyhjä.</string>
+    <string name="clip_export_missing" formatted="false">Tallenne puuttuu tai on tyhjä.</string>
+    <string name="clip_export_noVideo" formatted="false">Tämä selain ei voi luoda MP4-videota.</string>
+    <string name="clip_export_noAudio" formatted="false">Tämä selain ei voi viedä ääntä MP4-tiedostoon.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Tämä selain ei voi lukea yhtä leikkeistä.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Tämä selain ei voi lukea yhden leikkeen ääntä.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Tämä selain ei voi lukea musiikkia.</string>
+    <string name="clip_export_emptyResult" formatted="false">Viety tiedosto on tyhjä.</string>
+    <string name="clip_result_video" formatted="false">Valmis video</string>
+    <string name="clip_result_back" formatted="false">Takaisin muokkaukseen</string>
+    <string name="clip_result_title" formatted="false">Videosi on valmis</string>
+    <string name="clip_result_share" formatted="false">Jaa</string>
+    <string name="clip_result_save" formatted="false">Tallenna</string>
+    <string name="clip_result_new" formatted="false">Uusi video</string>
+    <string name="clip_result_saving" formatted="false">Tallennetaan videota.</string>
+    <string name="clip_result_shareFailed" formatted="false">Jakaminen epäonnistui.</string>
+    <string name="clip_result_newTitle" formatted="false">Aloitetaanko uusi video?</string>
+    <string name="clip_result_newText" formatted="false">Tämän videon leikkeet hylätään. Tallenna tai jaa video ensin, jos haluat säilyttää sen.</string>
+    <string name="clip_nostr_action" formatted="false">Julkaise video</string>
+    <string name="clip_nostr_change" formatted="false">Vaihda yhteyttä</string>
+    <string name="clip_nostr_resume" formatted="false">Jatka tallennetulla yhteydellä</string>
+    <string name="clip_nostr_disconnect" formatted="false">Katkaise tallennettu istunto</string>
+    <string name="clip_nostr_disconnected" formatted="false">Yhteys poistettu. Voit nyt kirjautua uudelleen.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Selainlaajennus</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Kirjaudu tähän selaimeen asennetulla allekirjoitussovelluksella.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Käytä selainlaajennusta</string>
+    <string name="clip_nostr_noOutbox" formatted="false">Käyttäjällä {name} ei ole julkaisupalvelinta. Lisää kirjoitusrelay Nostr-sovellukseesi ja avaa tämä sivu uudelleen.</string>
+    <string name="clip_nostr_destinations" formatted="false">Palvelimen tiedot</string>
+    <string name="clip_nostr_outbox" formatted="false">Kirjoitusrelayt (lähtevät)</string>
+    <string name="clip_nostr_inbox" formatted="false">Lukurelayt (saapuvat)</string>
+    <string name="clip_nostr_none" formatted="false">Ei määritetty</string>
+    <string name="clip_nostr_addTag" formatted="false">Lisää</string>
+    <string name="clip_nostr_removeTag" formatted="false">Poista tunniste {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker-linkki</string>
+    <string name="clip_nostr_connect" formatted="false">Kirjaudu linkillä</string>
+    <string name="clip_nostr_advanced" formatted="false">Kirjautumisen lisäasetukset</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Kirjaudu Nostrilla</string>
+    <string name="clip_nostr_scan" formatted="false">Skannaa QR-koodi allekirjoitussovelluksellasi.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect -QR-koodi</string>
+    <string name="clip_nostr_openSigner" formatted="false">Avaa allekirjoitussovellus</string>
+    <string name="clip_nostr_copy" formatted="false">Kopioi yhteyslinkki</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect -linkki</string>
+    <string name="clip_nostr_copied" formatted="false">Linkki kopioitu. Avaa se allekirjoitussovelluksessasi.</string>
+    <string name="clip_nostr_auth" formatted="false">Avaa hyväksyntä selaimessa</string>
+    <string name="clip_nostr_connecting" formatted="false">Yhdistetään …</string>
+    <string name="clip_nostr_finding" formatted="false">Haetaan profiiliasi ja latauspalvelimiasi …</string>
+    <string name="clip_nostr_account" formatted="false">Kirjautuneena käyttäjänä {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">Käyttäjällä {name} ei ole latauspalvelinta. Lisää Blossom-palvelin Nostr-sovellukseesi ja avaa tämä sivu uudelleen.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Selainlaajennukseen ei saatu yhteyttä. Voit kirjautua myös QR-koodilla.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Kirjautuminen epäonnistui. Skannaa QR-koodi uudelleen tai tarkista linkkisi.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Otsikko</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Anna videollesi otsikko.</string>
+    <string name="clip_nostr_description" formatted="false">Kuvaus (valinnainen)</string>
+    <string name="clip_nostr_tags" formatted="false">Tunnisteet (valinnainen)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">esim. Matkailu</string>
+    <string name="clip_nostr_public" formatted="false">Lataaminen jakaa videosi julkisesti Nostrissa.</string>
+    <string name="clip_nostr_submit" formatted="false">Julkaise</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Lisää sisältövaroitus</string>
+    <string name="clip_nostr_warningReason" formatted="false">Varoituksen syy (valinnainen)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Aseta julkaisulle vanhenemisaika</string>
+    <string name="clip_nostr_expiration" formatted="false">Vanhenee</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 tunnin kuluttua</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 päivän kuluttua</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 päivän kuluttua</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 päivän kuluttua</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Julkaisu vanhenee. Videotiedosto säilyy latauspalvelimella.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Odotetaan allekirjoitusta …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Julkaistaan …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Latauskohteet</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} valittu</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Valmistellaan tiedostoa …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Odotetaan latauksen hyväksyntää. Tarkista allekirjoitussovelluksesi tai selainlaajennuksesi.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Pyyntöä ei voitu lähettää allekirjoitussovellukseesi. Mikään yhdistetyistä relay-palvelimista ei hyväksynyt sitä.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Latauksen hyväksyntä aikakatkaistiin. Avaa allekirjoitussovellus ja yritä uudelleen.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Latauksen hyväksyntää ei voitu allekirjoittaa. Tarkista allekirjoitussovelluksen käyttöoikeudet.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Yhdistetään latauspalvelimeen …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Esikatselukuva</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Palvelinvirhe tai hylkäys (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Yhteyden muodostaminen epäonnistui. Palvelin ei ehkä ole tavoitettavissa tai estää lataukset tästä selaimesta.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Vastausta tai edistymistä ei saatu määräajassa.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Selain keskeytti siirron. Pidä näyttö päällä ja pysy tällä sivulla, ja yritä sitten uudelleen.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Latauksen päätepiste uudelleenohjasi pyynnön.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Palvelimen vastausta ei voitu vahvistaa latausvahvistukseksi.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Videon lataus</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Ladataan esikatselukuvaa</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Odotetaan palvelimen vahvistusta …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Noin {time} jäljellä</string>
+    <string name="clip_nostr_signing" formatted="false">Hyväksy allekirjoitus sovelluksessasi tai selainlaajennuksessasi.</string>
+    <string name="clip_nostr_publishing" formatted="false">Lähetetään julkaisua relayhin …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Lataus epäonnistui. Yritä uudelleen.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Allekirjoituksen hyväksyntä aikakatkaistiin. Avaa allekirjoitussovellus ja yritä uudelleen. Ladattu video säilyy.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Julkaisua ei voitu allekirjoittaa. Voit yrittää uudelleen ladatulla videolla.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Julkaisua ei voitu julkaista. Voit yrittää uudelleen ladatulla videolla.</string>
+    <string name="clip_nostr_published" formatted="false">Video julkaistu</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Julkaisusi saavutti {count} relayta ja näkyy NosTubessa.</string>
+    <string name="clip_nostr_view" formatted="false">Katso NosTubessa</string>
+    <string name="clip_nostr_done" formatted="false">Valmis</string>
+    <string name="clip_nostr_unavailable" formatted="false">Julkaisusivua ei voitu avata.</string>
+    <string name="clip_panel_all" formatted="false">Käytä kaikissa</string>
+    <string name="clip_panel_strength" formatted="false">Voimakkuus</string>
+    <string name="clip_panel_exposure" formatted="false">Valotus</string>
+    <string name="clip_panel_listen" formatted="false">Toista kappale</string>
+    <string name="clip_panel_stopListening" formatted="false">Lopeta toisto</string>
+    <string name="clip_panel_replace" formatted="false">Korvaa</string>
+    <string name="clip_panel_removeMusic" formatted="false">Poista musiikki</string>
+    <string name="clip_panel_musicStart" formatted="false">Kappaleen aloituskohta</string>
+    <string name="clip_panel_startAt" formatted="false">Alkaa kohdasta {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">siirrä vetämällä</string>
+    <string name="clip_panel_original" formatted="false">Alkuperäinen ääni</string>
+    <string name="clip_panel_pickSong" formatted="false">Valitse kappale</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A tai WAV tiedostoistasi.</string>
+    <string name="clip_look_normal" formatted="false">Normaali</string>
+    <string name="clip_look_vivid" formatted="false">Kirkas</string>
+    <string name="clip_look_dusk" formatted="false">Hämärä</string>
+    <string name="clip_look_warm" formatted="false">Lämmin</string>
+    <string name="clip_look_cool" formatted="false">Viileä</string>
+    <string name="clip_look_pastel" formatted="false">Pastelli</string>
+    <string name="clip_look_film" formatted="false">Filmi</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Mustavalkoinen</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB-jako</string>
+    <string name="clip_look_duotone" formatted="false">Kaksisävy</string>
+    <string name="clip_text_tabFont" formatted="false">Fontti</string>
+    <string name="clip_text_tabColor" formatted="false">Väri</string>
+    <string name="clip_text_tabStyle" formatted="false">Tyyli</string>
+    <string name="clip_text_tabBlend" formatted="false">Sekoitus</string>
+    <string name="clip_text_tabMotion" formatted="false">Liike</string>
+    <string name="clip_text_bgColor" formatted="false">Tausta</string>
+    <string name="clip_text_opacity" formatted="false">Peittävyys</string>
+    <string name="clip_text_highlighter" formatted="false">Korostuskynä</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Huurrettu</string>
+    <string name="clip_blend_normal" formatted="false">Normaali</string>
+    <string name="clip_blend_difference" formatted="false">Erotus</string>
+    <string name="clip_blend_exclusion" formatted="false">Poissulku</string>
+    <string name="clip_blend_overlay" formatted="false">Peittokuva</string>
+    <string name="clip_blend_screen" formatted="false">Rasteri</string>
+    <string name="clip_blend_multiply" formatted="false">Kerro</string>
+    <string name="clip_blend_hint" formatted="false">Erotus ja poissulku kääntävät värit tekstin takana olevan videon mukaan.</string>
+    <string name="clip_anim_none" formatted="false">Ei mitään</string>
+    <string name="clip_anim_pop" formatted="false">Ponnahdus</string>
+    <string name="clip_anim_fade" formatted="false">Häivytys</string>
+    <string name="clip_anim_slide_up" formatted="false">Liu’uta ylös</string>
+    <string name="clip_anim_typewriter" formatted="false">Kirjoituskone</string>
+    <string name="clip_overlay_image" formatted="false">Kuva</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Kuvaa ei voitu ladata.</string>
+    <string name="clip_overlay_effects" formatted="false">Tehosteet</string>
+    <string name="clip_keyframe_add" formatted="false">Avainruutu</string>
+    <string name="clip_keyframe_remove" formatted="false">Poista avainruutu</string>
+    <string name="clip_keyframe_prev" formatted="false">Edellinen avainruutu</string>
+    <string name="clip_keyframe_next" formatted="false">Seuraava avainruutu</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Poista kaikki avainruudut</string>
+    <string name="clip_keyframe_cleared" formatted="false">Avainruudut poistettu</string>
+    <string name="clip_layer_forward" formatted="false">Eteenpäin</string>
+    <string name="clip_layer_backward" formatted="false">Taaksepäin</string>
+</resources>

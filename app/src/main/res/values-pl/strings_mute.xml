@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Więcej działań</string>
+    <string name="channel_mute">Wycisz</string>
+    <string name="channel_unmute">Cofnij wyciszenie</string>
+    <string name="channel_mute_title">Wyciszyć %1$s?</string>
+    <string name="channel_mute_body">Nie zobaczysz jego filmów, shortów ani komentarzy. Twoja lista wyciszonych jest publikowana w Nostr, więc inne aplikacje też ją uwzględniają.</string>
+    <string name="channel_muted_notice">Ten kanał jest wyciszony. Jego filmy są ukryte w Twoich kanałach.</string>
+    <string name="channel_cancel">Anuluj</string>
+    <string name="main_muted">Kanał wyciszony</string>
+    <string name="main_unmuted">Cofnięto wyciszenie</string>
+    <string name="main_mute_failed">Nie udało się zaktualizować listy wyciszonych. Spróbuj ponownie.</string>
+</resources>

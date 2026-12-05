@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Diğer işlemler</string>
+    <string name="channel_mute">Sessize al</string>
+    <string name="channel_unmute">Sesi aç</string>
+    <string name="channel_mute_title">%1$s sessize alınsın mı?</string>
+    <string name="channel_mute_body">Bu kanalın videolarını, shorts içeriklerini ve yorumlarını artık görmeyeceksiniz. Sessize alınanlar listeniz Nostr’da yayınlanır, bu yüzden diğer uygulamalar da buna uyar.</string>
+    <string name="channel_muted_notice">Bu kanalı sessize aldınız. Videoları akışlarınızda gizlenir.</string>
+    <string name="channel_cancel">İptal</string>
+    <string name="main_muted">Kanal sessize alındı</string>
+    <string name="main_unmuted">Kanalın sesi açıldı</string>
+    <string name="main_mute_failed">Sessize alınanlar listesi güncellenemedi. Tekrar deneyin.</string>
+</resources>

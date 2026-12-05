@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Rohkem toiminguid</string>
+    <string name="channel_mute">Vaigista</string>
+    <string name="channel_unmute">Tühista vaigistus</string>
+    <string name="channel_mute_title">Kas vaigistada %1$s?</string>
+    <string name="channel_mute_body">Sa ei näe enam selle kanali videoid, lühivideoid ega kommentaare. Sinu vaigistusloend avaldatakse Nostris, nii et ka teised rakendused arvestavad sellega.</string>
+    <string name="channel_muted_notice">Oled selle kanali vaigistanud. Selle videod on sinu voogudes peidetud.</string>
+    <string name="channel_cancel">Tühista</string>
+    <string name="main_muted">Kanal vaigistatud</string>
+    <string name="main_unmuted">Vaigistus tühistatud</string>
+    <string name="main_mute_failed">Vaigistusloendit ei õnnestunud uuendada. Proovi uuesti.</string>
+</resources>

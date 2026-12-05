@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Meer acties</string>
+    <string name="channel_mute">Dempen</string>
+    <string name="channel_unmute">Dempen opheffen</string>
+    <string name="channel_mute_title">%1$s dempen?</string>
+    <string name="channel_mute_body">Je ziet hun video’s, shorts en reacties niet meer. Je demplijst wordt op Nostr gepubliceerd, zodat andere apps hem ook volgen.</string>
+    <string name="channel_muted_notice">Je hebt dit kanaal gedempt. De video’s zijn verborgen in je feeds.</string>
+    <string name="channel_cancel">Annuleren</string>
+    <string name="main_muted">Kanaal gedempt</string>
+    <string name="main_unmuted">Dempen opgeheven</string>
+    <string name="main_mute_failed">Je demplijst kon niet worden bijgewerkt. Probeer het opnieuw.</string>
+</resources>

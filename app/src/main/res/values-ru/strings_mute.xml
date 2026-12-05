@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Другие действия</string>
+    <string name="channel_mute">Скрыть</string>
+    <string name="channel_unmute">Не скрывать</string>
+    <string name="channel_mute_title">Скрыть %1$s?</string>
+    <string name="channel_mute_body">Вы больше не увидите видео, shorts и комментарии этого канала. Ваш список скрытых публикуется в Nostr, поэтому его учитывают и другие приложения.</string>
+    <string name="channel_muted_notice">Вы скрыли этот канал. Его видео не показываются в ваших лентах.</string>
+    <string name="channel_cancel">Отмена</string>
+    <string name="main_muted">Канал скрыт</string>
+    <string name="main_unmuted">Канал снова виден</string>
+    <string name="main_mute_failed">Не удалось обновить список скрытых. Попробуйте ещё раз.</string>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_up_next">次の動画</string>
+    <string name="watch_comments">コメント</string>
+    <string name="watch_comments_count">コメント（%1$d）</string>
+    <string name="watch_chapters">チャプター</string>
+    <string name="watch_info">情報</string>
+    <string name="watch_playback_quality">再生画質</string>
+    <string name="watch_adaptive_hls">%1$s（アダプティブHLS）</string>
+    <string name="watch_playback_speed">再生速度</string>
+    <string name="watch_following">フォロー中</string>
+    <string name="watch_follow">フォロー</string>
+    <string name="watch_zap">Zap</string>
+    <string name="watch_share">共有</string>
+    <string name="watch_saved">保存済み</string>
+    <string name="watch_save">保存</string>
+    <string name="watch_offline">オフライン</string>
+    <string name="watch_download">ダウンロード</string>
+    <string name="watch_timeline_zaps">タイムラインのzap（%1$d）</string>
+    <string name="shorts_back">戻る</string>
+    <plurals name="shorts_hidden"><item quantity="other">信頼フィルターにより%1$d件のShortsを非表示</item></plurals>
+    <string name="shorts_none_on_source">%1$sにShortsが見つかりません</string>
+    <string name="shorts_none">Shortsが見つかりません</string>
+    <string name="shorts_show_all">すべてのShortsを表示</string>
+    <string name="shorts_back_to_feed">マイフィードに戻る</string>
+    <string name="shorts_loading">Nostr Shortsを読み込み中…</string>
+    <string name="shorts_paused">一時停止中</string>
+    <string name="shorts_unmute">ミュート解除</string>
+    <string name="shorts_mute">ミュート</string>
+    <string name="player_seek_back_feedback">-10s</string>
+    <string name="player_seek_forward_feedback">+10s</string>
+    <string name="player_back_to_feed">フィードに戻る</string>
+    <string name="player_retry">再試行</string>
+    <string name="player_back_to_feed_button">フィードに戻る</string>
+    <string name="player_minimize">最小化</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_picture_in_picture">ピクチャーインピクチャー</string>
+    <string name="player_quality_and_speed">画質と速度</string>
+    <string name="player_back_10_seconds">10秒戻る</string>
+    <string name="player_forward_10_seconds">10秒進む</string>
+    <string name="player_pause">一時停止</string>
+    <string name="player_play">再生</string>
+    <string name="player_toggle_fullscreen">全画面表示を切り替え</string>
+    <string name="player_mirror_failover">ミラーに切り替え：%1$s</string>
+    <string name="player_no_media_url">この動画イベントに再生可能なメディアURLがありません。</string>
+    <string name="player_mirror">ミラー</string>
+    <string name="player_switched_mirror">ミラーに切り替えました：%1$s</string>
+    <string name="player_all_mirrors_failed">すべてのミラーで再生に失敗しました（%1$s）。再試行をタップしてください。</string>
+    <string name="player_quality">画質：%1$s</string>
+    <string name="comments_empty">コメントはまだありません。最初のコメントを投稿しましょう。</string>
+    <string name="comments_replying_to">@%1$sに返信中</string>
+    <string name="comments_cancel_reply">返信をキャンセル</string>
+    <string name="comments_reply_to">@%1$sに返信…</string>
+    <string name="comments_write">コメントを書く…</string>
+    <string name="comments_send">コメントを送信</string>
+    <string name="comments_sign_in">コメントするにはログインしてください</string>
+    <string name="comments_reply">返信</string>
+    <string name="zap_recipient">%1$sにzap</string>
+    <string name="zap_creator">クリエイター</string>
+    <plurals name="zap_sats"><item quantity="other">%1$d sats</item></plurals>
+    <plurals name="zap_send_sats"><item quantity="other">%1$d satsをzap</item></plurals>
+    <plurals name="zap_received_sats"><item quantity="other">+%1$d sats ⚡</item></plurals>
+    <string name="zap_note">zapにメモを追加（任意）</string>
+    <string name="zap_pin_timeline">%1$sのタイムラインにzapを固定</string>
+    <string name="zap_pending_payment">支払い保留中 — Lightningの受領確認を待機中</string>
+    <string name="zap_copied">コピーしました！</string>
+    <string name="zap_copy_invoice">請求書をコピー</string>
+    <string name="zap_open_wallet">ウォレットを開く</string>
+    <string name="zap_no_address">クリエイターのプロフィールにLightningアドレス（lud16）がありません。</string>
+    <string name="zap_failed">Zapに失敗しました</string>
+    <string name="zap_pending">保留中…</string>
+    <string name="zap_confirmed">Zapを確認しました</string>
+    <string name="like_label">いいね</string>
+    <string name="richtext_nostr_video">▶ Nostr動画</string>
+    <string name="player_close">プレーヤーを閉じる</string>
+</resources>

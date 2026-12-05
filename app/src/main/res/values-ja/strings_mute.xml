@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">その他の操作</string>
+    <string name="channel_mute">ミュート</string>
+    <string name="channel_unmute">ミュートを解除</string>
+    <string name="channel_mute_title">%1$s をミュートしますか？</string>
+    <string name="channel_mute_body">このチャンネルの動画、ショート、コメントは表示されなくなります。ミュートリストは Nostr に公開されるため、他のアプリでも反映されます。</string>
+    <string name="channel_muted_notice">このチャンネルをミュートしています。フィードでは動画が非表示になります。</string>
+    <string name="channel_cancel">キャンセル</string>
+    <string name="main_muted">チャンネルをミュートしました</string>
+    <string name="main_unmuted">ミュートを解除しました</string>
+    <string name="main_mute_failed">ミュートリストを更新できませんでした。もう一度お試しください。</string>
+</resources>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Κάμερα</string>
+    <string name="clip_camera_unavailable" formatted="false">Η κάμερα δεν είναι διαθέσιμη</string>
+    <string name="clip_camera_retry" formatted="false">Δοκίμασε ξανά</string>
+    <string name="clip_camera_denied" formatted="false">Επίτρεψε τη χρήση κάμερας και μικροφώνου για αυτόν τον ιστότοπο στις ρυθμίσεις του browser σου. Μπορείς ακόμα να ανεβάσεις βίντεο από τη συλλογή σου.</string>
+    <string name="clip_camera_failed" formatted="false">Η κάμερα δεν ξεκίνησε. Κλείσε άλλες εφαρμογές που τη χρησιμοποιούν και δοκίμασε ξανά.</string>
+    <string name="clip_camera_length" formatted="false">Διάρκεια βίντεο</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} από {max}</string>
+    <string name="clip_camera_restart" formatted="false">Απόρριψη όλων των λήψεων</string>
+    <string name="clip_camera_flip" formatted="false">Αλλαγή κάμερας</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Ταχύτητα εγγραφής</string>
+    <string name="clip_camera_upload" formatted="false">Ανέβασμα</string>
+    <string name="clip_camera_record" formatted="false">Εγγραφή</string>
+    <string name="clip_camera_stop" formatted="false">Διακοπή εγγραφής</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Ακύρωση αντίστροφης μέτρησης</string>
+    <string name="clip_camera_deleteLast" formatted="false">Διαγραφή τελευταίου κλιπ</string>
+    <string name="clip_camera_toEditor" formatted="false">Συνέχεια στην επεξεργασία</string>
+    <string name="clip_camera_hint" formatted="false">Πάτησε ή κράτα πατημένο · Σύρε για φίλτρα</string>
+    <string name="clip_camera_recording" formatted="false">Εγγραφή σε εξέλιξη</string>
+    <string name="clip_camera_saved" formatted="false">Το κλιπ {n} αποθηκεύτηκε</string>
+    <string name="clip_camera_startFailed" formatted="false">Η εγγραφή δεν ξεκίνησε.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Η εγγραφή δεν αποθηκεύτηκε.</string>
+    <string name="clip_camera_timerOn" formatted="false">Χρονοδιακόπτης: {n} δευτερόλεπτα</string>
+    <string name="clip_camera_timerOff" formatted="false">Χρονοδιακόπτης κλειστός</string>
+    <string name="clip_camera_musicTip" formatted="false">Συμβουλή: κάνε εγγραφή με ακουστικά για να μην καταγραφεί η μουσική δύο φορές.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Διαγραφή τελευταίου κλιπ;</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Το τελευταίο κλιπ που τράβηξες ({length}) θα διαγραφεί.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Να ξεκινήσεις από την αρχή;</string>
+    <string name="clip_camera_restartText" formatted="false">Όλα τα κλιπ αυτού του βίντεο θα απορριφθούν.</string>
+    <string name="clip_camera_exposure" formatted="false">Έκθεση</string>
+    <string name="clip_speed" formatted="false">Ταχύτητα</string>
+    <string name="clip_filter" formatted="false">Φίλτρα</string>
+    <string name="clip_style" formatted="false">Στιλ</string>
+    <string name="clip_style_colour" formatted="false">Χρώμα</string>
+    <string name="clip_style_motion" formatted="false">Κίνηση</string>
+    <string name="clip_style_template" formatted="false">Πρότυπο</string>
+    <string name="clip_style_templateHint" formatted="false">Χρώμα και κίνηση με ένα πάτημα. Όλα παραμένουν ρυθμιζόμενα.</string>
+    <string name="clip_motion_none" formatted="false">Κανένα</string>
+    <string name="clip_motion_zoomin" formatted="false">Μεγέθυνση</string>
+    <string name="clip_motion_zoomout" formatted="false">Σμίκρυνση</string>
+    <string name="clip_motion_shake" formatted="false">Τράνταγμα</string>
+    <string name="clip_motion_glitch" formatted="false">Ψηφιακή αλλοίωση</string>
+    <string name="clip_motion_flash" formatted="false">Λάμψη</string>
+    <string name="clip_motion_whip" formatted="false">Γρήγορο πέρασμα</string>
+    <string name="clip_motion_blur" formatted="false">Θόλωση</string>
+    <string name="clip_motion_punch" formatted="false">Απότομο ζουμ</string>
+    <string name="clip_motion_pulse" formatted="false">Παλμός</string>
+    <string name="clip_motion_swing" formatted="false">Ταλάντευση</string>
+    <string name="clip_motion_slide" formatted="false">Είσοδος με ολίσθηση</string>
+    <string name="clip_motion_drop" formatted="false">Είσοδος με πτώση</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Χρωματική εκτροπή</string>
+    <string name="clip_motion_pixelate" formatted="false">Πιξελοποίηση</string>
+    <string name="clip_motion_strobe" formatted="false">Στροβοσκόπιο</string>
+    <string name="clip_transition_title" formatted="false">Μετάβαση</string>
+    <string name="clip_transition_hint" formatted="false">Τα κλιπ επικαλύπτονται για λίγο κατά την αλλαγή.</string>
+    <string name="clip_transition_none" formatted="false">Κόψιμο</string>
+    <string name="clip_transition_whip" formatted="false">Γρήγορο πέρασμα</string>
+    <string name="clip_transition_slide" formatted="false">Ολίσθηση</string>
+    <string name="clip_transition_zoom" formatted="false">Ζουμ</string>
+    <string name="clip_transition_dissolve" formatted="false">Σταδιακή μετάβαση</string>
+    <string name="clip_transition_flash" formatted="false">Λάμψη</string>
+    <string name="clip_transition_glitch" formatted="false">Ψηφιακή αλλοίωση</string>
+    <string name="clip_template_clean" formatted="false">Καθαρό</string>
+    <string name="clip_template_flash" formatted="false">Λάμψεις</string>
+    <string name="clip_template_whip" formatted="false">Γρήγορο πέρασμα</string>
+    <string name="clip_template_shake" formatted="false">Δόνηση</string>
+    <string name="clip_timer" formatted="false">Χρονόμετρο</string>
+    <string name="clip_music" formatted="false">Μουσική</string>
+    <string name="clip_music_add" formatted="false">Προσθήκη μουσικής</string>
+    <string name="clip_delete" formatted="false">Διαγραφή</string>
+    <string name="clip_discard" formatted="false">Απόρριψη</string>
+    <string name="clip_cancel" formatted="false">Ακύρωση</string>
+    <string name="clip_done" formatted="false">Έτοιμο</string>
+    <string name="clip_import_unreadable" formatted="false">Δεν είναι δυνατή η ανάγνωση: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Ένα βίντεο μπορεί να διαρκεί έως {max} δευτερόλεπτα. Το υπόλοιπο κόπηκε.</string>
+    <string name="clip_music_unreadable" formatted="false">Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου ήχου. Δοκίμασε MP3, M4A ή WAV.</string>
+    <string name="clip_editor" formatted="false">Επεξεργασία</string>
+    <string name="clip_editor_moreClips" formatted="false">Εγγραφή περισσότερων κλιπ</string>
+    <string name="clip_editor_undo" formatted="false">Αναίρεση</string>
+    <string name="clip_editor_next" formatted="false">Επόμενο</string>
+    <string name="clip_annotation_title" formatted="false">Κείμενο και φωνή</string>
+    <string name="clip_annotation_export" formatted="false">Εξαγωγή</string>
+    <string name="clip_annotation_position" formatted="false">Θέση αναπαραγωγής</string>
+    <string name="clip_annotation_elements" formatted="false">Στοιχεία ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Πρόσθεσε κείμενο, ένα αυτοκόλλητο ή μια αφήγηση.</string>
+    <string name="clip_annotation_start" formatted="false">Αρχή στοιχείου</string>
+    <string name="clip_annotation_end" formatted="false">Τέλος στοιχείου</string>
+    <string name="clip_annotation_tools" formatted="false">Επεξεργασία στοιχείου</string>
+    <string name="clip_annotation_back" formatted="false">Πίσω στο κείμενο και τη φωνή</string>
+    <string name="clip_editor_play" formatted="false">Αναπαραγωγή</string>
+    <string name="clip_editor_pause" formatted="false">Παύση</string>
+    <string name="clip_editor_clips" formatted="false">Κλιπ</string>
+    <string name="clip_editor_trimStart" formatted="false">Αρχή κλιπ</string>
+    <string name="clip_editor_trimEnd" formatted="false">Τέλος κλιπ</string>
+    <string name="clip_editor_startAt" formatted="false">Έναρξη στο {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Λήξη στο {time}</string>
+    <string name="clip_editor_tools" formatted="false">Επεξεργασία κλιπ</string>
+    <string name="clip_editor_split" formatted="false">Διαχωρισμός</string>
+    <string name="clip_editor_earlier" formatted="false">Νωρίτερα</string>
+    <string name="clip_editor_later" formatted="false">Αργότερα</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Ταχύτητα αυτού του κλιπ</string>
+    <string name="clip_editor_clip" formatted="false">Κλιπ {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Κλιπ {n} από {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Προσθήκη βίντεο από τη συλλογή</string>
+    <string name="clip_editor_tooShort" formatted="false">Η επιλογή είναι πολύ σύντομη.</string>
+    <string name="clip_editor_splitHint" formatted="false">Πάτησε μέσα στο κλιπ για να επιλέξεις πού θα το διαχωρίσεις.</string>
+    <string name="clip_editor_deleted" formatted="false">Το κλιπ {n} διαγράφηκε</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Με ταχύτητα {speed}, το βίντεο θα ξεπερνούσε τα {max} δευτερόλεπτα. Περικόψε πρώτα ένα κλιπ.</string>
+    <string name="clip_editor_tooLong" formatted="false">Έτσι το βίντεο θα ξεπερνούσε τα {max} δευτερόλεπτα. Περικόψε πρώτα ένα κλιπ.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Στυλ · κλιπ {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Το στυλ εφαρμόστηκε σε όλα τα κλιπ</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Η μουσική αφαιρέθηκε</string>
+    <string name="clip_editor_redo" formatted="false">Επανάληψη</string>
+    <string name="clip_editor_film" formatted="false">Ολόκληρο το βίντεο</string>
+    <string name="clip_editor_duplicated" formatted="false">Το κλιπ αντιγράφηκε</string>
+    <string name="clip_text" formatted="false">Κείμενο</string>
+    <string name="clip_text_add" formatted="false">Προσθήκη κειμένου</string>
+    <string name="clip_text_edit" formatted="false">Επεξεργασία</string>
+    <string name="clip_text_remove" formatted="false">Διαγραφή κειμένου</string>
+    <string name="clip_text_placeholder" formatted="false">Πληκτρολόγησε κάτι</string>
+    <string name="clip_text_style" formatted="false">Στυλ κειμένου</string>
+    <string name="clip_text_color" formatted="false">Χρώμα κειμένου</string>
+    <string name="clip_text_target" formatted="false">Χρώμα για επεξεργασία</string>
+    <string name="clip_text_letters" formatted="false">Γράμματα</string>
+    <string name="clip_text_custom" formatted="false">Προσαρμοσμένο χρώμα</string>
+    <string name="clip_text_plain" formatted="false">Απλό</string>
+    <string name="clip_text_box" formatted="false">Πλαίσιο</string>
+    <string name="clip_text_outline" formatted="false">Περίγραμμα</string>
+    <string name="clip_sticker" formatted="false">Αυτοκόλλητο</string>
+    <string name="clip_overlay_tools" formatted="false">Επεξεργασία κειμένου ή αυτοκόλλητου</string>
+    <string name="clip_overlay_hint" formatted="false">Σύρε για μετακίνηση · χρησιμοποίησε δύο δάχτυλα για αλλαγή μεγέθους και περιστροφή · ρύθμισε τη διάρκεια παρακάτω</string>
+    <string name="clip_overlay_removed" formatted="false">Αφαιρέθηκε</string>
+    <string name="clip_voice" formatted="false">Φωνή</string>
+    <string name="clip_voice_recording" formatted="false">Εγγραφή… πάτα για διακοπή</string>
+    <string name="clip_voice_denied" formatted="false">Επίτρεψε τη χρήση μικροφώνου σε αυτόν τον ιστότοπο για να ηχογραφήσεις αφήγηση.</string>
+    <string name="clip_voice_failed" formatted="false">Δεν ήταν δυνατή η ηχογράφηση της αφήγησης.</string>
+    <string name="clip_voice_added" formatted="false">Η αφήγηση προστέθηκε</string>
+    <string name="clip_voice_remove" formatted="false">Διαγραφή αφήγησης</string>
+    <string name="clip_voice_removed" formatted="false">Η αφήγηση αφαιρέθηκε</string>
+    <string name="clip_volume" formatted="false">Ένταση</string>
+    <string name="clip_volume_mute" formatted="false">Σίγαση κλιπ</string>
+    <string name="clip_volume_unmute" formatted="false">Άρση σίγασης κλιπ</string>
+    <string name="clip_volume_muted" formatted="false">σε σίγαση</string>
+    <string name="clip_volume_all" formatted="false">Η ένταση εφαρμόστηκε σε όλα τα κλιπ</string>
+    <string name="clip_frame" formatted="false">Καρέ</string>
+    <string name="clip_frame_zoom" formatted="false">Ζουμ</string>
+    <string name="clip_frame_rotate" formatted="false">Περιστροφή 90°</string>
+    <string name="clip_frame_reset" formatted="false">Επαναφορά</string>
+    <string name="clip_frame_hint" formatted="false">Σύρε την εικόνα για μετακίνηση · χρησιμοποίησε δύο δάχτυλα για ζουμ</string>
+    <string name="clip_freeze" formatted="false">Πάγωμα</string>
+    <string name="clip_freeze_added" formatted="false">Το παγωμένο καρέ προστέθηκε</string>
+    <string name="clip_freeze_failed" formatted="false">Δεν ήταν δυνατή η δημιουργία παγωμένου καρέ.</string>
+    <string name="clip_duplicate" formatted="false">Δημιουργία αντιγράφου</string>
+    <string name="clip_music_synced" formatted="false">Οι αλλαγές πλάνων προσαρμόστηκαν στον ρυθμό</string>
+    <string name="clip_panel_syncBeats" formatted="false">Αλλαγές πλάνων στον ρυθμό</string>
+    <string name="clip_export_title" formatted="false">Δημιουργία βίντεο</string>
+    <string name="clip_export_keepOpen" formatted="false">Κράτησε την εφαρμογή ανοιχτή.</string>
+    <string name="clip_export_cancelled" formatted="false">Η εξαγωγή ακυρώθηκε.</string>
+    <string name="clip_export_failed" formatted="false">Η εξαγωγή απέτυχε. {reason} Τα κλιπ σου διατηρούνται.</string>
+    <string name="clip_export_empty" formatted="false">Η γραμμή χρόνου είναι κενή.</string>
+    <string name="clip_export_missing" formatted="false">Μια εγγραφή λείπει ή είναι κενή.</string>
+    <string name="clip_export_noVideo" formatted="false">Αυτό το πρόγραμμα περιήγησης δεν μπορεί να δημιουργήσει βίντεο MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εξαγάγει ήχο σε MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Αυτό το πρόγραμμα περιήγησης δεν μπορεί να διαβάσει ένα από τα κλιπ.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Αυτό το πρόγραμμα περιήγησης δεν μπορεί να διαβάσει τον ήχο ενός από τα κλιπ.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Αυτό το πρόγραμμα περιήγησης δεν μπορεί να διαβάσει τη μουσική.</string>
+    <string name="clip_export_emptyResult" formatted="false">Το εξαγόμενο αρχείο είναι κενό.</string>
+    <string name="clip_result_video" formatted="false">Ολοκληρωμένο βίντεο</string>
+    <string name="clip_result_back" formatted="false">Επιστροφή στην επεξεργασία</string>
+    <string name="clip_result_title" formatted="false">Το βίντεό σου είναι έτοιμο</string>
+    <string name="clip_result_share" formatted="false">Κοινοποίηση</string>
+    <string name="clip_result_save" formatted="false">Αποθήκευση</string>
+    <string name="clip_result_new" formatted="false">Νέο βίντεο</string>
+    <string name="clip_result_saving" formatted="false">Αποθήκευση βίντεο.</string>
+    <string name="clip_result_shareFailed" formatted="false">Η κοινοποίηση απέτυχε.</string>
+    <string name="clip_result_newTitle" formatted="false">Να ξεκινήσεις νέο βίντεο;</string>
+    <string name="clip_result_newText" formatted="false">Τα κλιπ αυτού του βίντεο θα διαγραφούν. Αποθήκευσε ή κοινοποίησέ το πρώτα αν θέλεις να το κρατήσεις.</string>
+    <string name="clip_nostr_action" formatted="false">Δημοσίευση βίντεο</string>
+    <string name="clip_nostr_change" formatted="false">Αλλαγή σύνδεσης</string>
+    <string name="clip_nostr_resume" formatted="false">Συνέχεια με την αποθηκευμένη σύνδεση</string>
+    <string name="clip_nostr_disconnect" formatted="false">Αποσύνδεση αποθηκευμένης συνεδρίας</string>
+    <string name="clip_nostr_disconnected" formatted="false">Η σύνδεση καταργήθηκε. Μπορείς τώρα να συνδεθείς ξανά.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Επέκταση προγράμματος περιήγησης</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Συνδέσου με την εφαρμογή υπογραφής που είναι εγκατεστημένη σε αυτό το πρόγραμμα περιήγησης.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Χρήση επέκτασης προγράμματος περιήγησης</string>
+    <string name="clip_nostr_noOutbox" formatted="false">Το {name} δεν έχει διακομιστή για δημοσίευση. Πρόσθεσε ένα relay εγγραφής στην εφαρμογή Nostr και άνοιξε ξανά αυτή τη σελίδα.</string>
+    <string name="clip_nostr_destinations" formatted="false">Στοιχεία διακομιστή</string>
+    <string name="clip_nostr_outbox" formatted="false">Relay εγγραφής (εξερχόμενα)</string>
+    <string name="clip_nostr_inbox" formatted="false">Relay ανάγνωσης (εισερχόμενα)</string>
+    <string name="clip_nostr_none" formatted="false">Δεν έχει ρυθμιστεί κανένα</string>
+    <string name="clip_nostr_addTag" formatted="false">Προσθήκη</string>
+    <string name="clip_nostr_removeTag" formatted="false">Αφαίρεση ετικέτας {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Σύνδεσμος Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Σύνδεση με σύνδεσμο</string>
+    <string name="clip_nostr_advanced" formatted="false">Σύνδεση για προχωρημένους</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Σύνδεση με Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Σάρωσε τον κωδικό QR με την εφαρμογή υπογραφής σου.</string>
+    <string name="clip_nostr_qr" formatted="false">Κωδικός QR Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Άνοιγμα εφαρμογής υπογραφής</string>
+    <string name="clip_nostr_copy" formatted="false">Αντιγραφή συνδέσμου σύνδεσης</string>
+    <string name="clip_nostr_pairLink" formatted="false">Σύνδεσμος Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Ο σύνδεσμος αντιγράφηκε. Άνοιξέ τον στην εφαρμογή υπογραφής σου.</string>
+    <string name="clip_nostr_auth" formatted="false">Άνοιγμα έγκρισης στο πρόγραμμα περιήγησης</string>
+    <string name="clip_nostr_connecting" formatted="false">Σύνδεση …</string>
+    <string name="clip_nostr_finding" formatted="false">Αναζήτηση του προφίλ και των διακομιστών μεταφόρτωσής σου …</string>
+    <string name="clip_nostr_account" formatted="false">Συνδέθηκες ως {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">Ο χρήστης {name} δεν έχει διακομιστή μεταφόρτωσης. Πρόσθεσε έναν διακομιστή Blossom στην εφαρμογή Nostr και άνοιξε ξανά αυτή τη σελίδα.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Δεν ήταν δυνατή η σύνδεση με την επέκταση του προγράμματος περιήγησης. Μπορείς επίσης να συνδεθείς με τον κωδικό QR.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Δεν ήταν δυνατή η σύνδεση. Σάρωσε ξανά τον κωδικό QR ή έλεγξε τον σύνδεσμό σου.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Τίτλος</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Δώσε έναν τίτλο στο βίντεό σου.</string>
+    <string name="clip_nostr_description" formatted="false">Περιγραφή (προαιρετικό)</string>
+    <string name="clip_nostr_tags" formatted="false">Ετικέτες (προαιρετικό)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">π.χ. Ταξίδια</string>
+    <string name="clip_nostr_public" formatted="false">Με τη μεταφόρτωση, το βίντεό σου κοινοποιείται δημόσια στο Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Δημοσίευση</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Προσθήκη προειδοποίησης περιεχομένου</string>
+    <string name="clip_nostr_warningReason" formatted="false">Λόγος προειδοποίησης (προαιρετικό)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Ορισμός λήξης για τη δημοσίευση</string>
+    <string name="clip_nostr_expiration" formatted="false">Λήγει</string>
+    <string name="clip_nostr_oneDay" formatted="false">Μετά από 24 ώρες</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Μετά από 7 ημέρες</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Μετά από 30 ημέρες</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Μετά από 90 ημέρες</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Η δημοσίευση λήγει. Το αρχείο βίντεο παραμένει στον διακομιστή μεταφόρτωσης.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Αναμονή για υπογραφή …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Δημοσίευση …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Προορισμοί μεταφόρτωσης</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} επιλεγμένα</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Προετοιμασία του αρχείου …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Αναμονή για έγκριση μεταφόρτωσης. Έλεγξε την εφαρμογή υπογραφής ή την επέκταση του προγράμματος περιήγησής σου.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Δεν ήταν δυνατή η αποστολή του αιτήματος στην εφαρμογή υπογραφής σου. Κανένα από τα συνδεδεμένα relay δεν το αποδέχτηκε.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Το χρονικό όριο για την έγκριση μεταφόρτωσης έληξε. Άνοιξε την εφαρμογή υπογραφής σου και δοκίμασε ξανά.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Δεν ήταν δυνατή η υπογραφή της έγκρισης μεταφόρτωσης. Έλεγξε τα δικαιώματα στην εφαρμογή υπογραφής σου.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Σύνδεση με τον διακομιστή μεταφόρτωσης …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Εικόνα προεπισκόπησης</string>
+    <string name="clip_nostr_videoFile" formatted="false">Βίντεο</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Σφάλμα διακομιστή ή απόρριψη (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Δεν ήταν δυνατή η σύνδεση. Ο διακομιστής ίσως δεν είναι διαθέσιμος ή μπλοκάρει τις μεταφορτώσεις από αυτό το πρόγραμμα περιήγησης.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Δεν υπήρξε απόκριση ή πρόοδος εντός του χρονικού ορίου.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Το πρόγραμμα περιήγησης διέκοψε τη μεταφορά. Κράτησε την οθόνη ανοιχτή και μείνε σε αυτή τη σελίδα και μετά προσπάθησε ξανά.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Το endpoint μεταφόρτωσης ανακατεύθυνε το αίτημα.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Δεν ήταν δυνατή η επαλήθευση της απόκρισης του διακομιστή ως επιβεβαίωση μεταφόρτωσης.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Μεταφόρτωση βίντεο</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Μεταφόρτωση εικόνας προεπισκόπησης</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Αναμονή επιβεβαίωσης από τον διακομιστή …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Απομένουν περίπου {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Ενέκρινε την υπογραφή στην εφαρμογή ή στην επέκταση του προγράμματος περιήγησής σου.</string>
+    <string name="clip_nostr_publishing" formatted="false">Αποστολή της δημοσίευσής σου στα relays …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Η μεταφόρτωση απέτυχε. Προσπάθησε ξανά.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Η έγκριση της υπογραφής έληξε. Άνοιξε την εφαρμογή υπογραφής σου και προσπάθησε ξανά. Το μεταφορτωμένο βίντεο διατηρείται.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Δεν ήταν δυνατή η υπογραφή της δημοσίευσης. Μπορείς να δοκιμάσεις ξανά με το μεταφορτωμένο βίντεο.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Δεν ήταν δυνατή η δημοσίευση. Μπορείς να δοκιμάσεις ξανά με το μεταφορτωμένο βίντεο.</string>
+    <string name="clip_nostr_published" formatted="false">Το βίντεο δημοσιεύτηκε</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Η δημοσίευσή σου έφτασε σε {count} relays και είναι ορατή στο NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Προβολή στο NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Τέλος</string>
+    <string name="clip_nostr_unavailable" formatted="false">Δεν ήταν δυνατό το άνοιγμα της σελίδας δημοσίευσης.</string>
+    <string name="clip_panel_all" formatted="false">Εφαρμογή σε όλα</string>
+    <string name="clip_panel_strength" formatted="false">Ένταση</string>
+    <string name="clip_panel_exposure" formatted="false">Έκθεση</string>
+    <string name="clip_panel_listen" formatted="false">Αναπαραγωγή τραγουδιού</string>
+    <string name="clip_panel_stopListening" formatted="false">Διακοπή αναπαραγωγής</string>
+    <string name="clip_panel_replace" formatted="false">Αντικατάσταση</string>
+    <string name="clip_panel_removeMusic" formatted="false">Αφαίρεση μουσικής</string>
+    <string name="clip_panel_musicStart" formatted="false">Σημείο έναρξης στο τραγούδι</string>
+    <string name="clip_panel_startAt" formatted="false">Ξεκινά στο {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">σύρε για μετακίνηση</string>
+    <string name="clip_panel_original" formatted="false">Αρχικός ήχος</string>
+    <string name="clip_panel_pickSong" formatted="false">Επιλογή τραγουδιού</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A ή WAV από τα αρχεία σου.</string>
+    <string name="clip_look_normal" formatted="false">Κανονικό</string>
+    <string name="clip_look_vivid" formatted="false">Ζωντανό</string>
+    <string name="clip_look_dusk" formatted="false">Σούρουπο</string>
+    <string name="clip_look_warm" formatted="false">Ζεστό</string>
+    <string name="clip_look_cool" formatted="false">Ψυχρό</string>
+    <string name="clip_look_pastel" formatted="false">Παστέλ</string>
+    <string name="clip_look_film" formatted="false">Φιλμ</string>
+    <string name="clip_look_retro" formatted="false">Ρετρό</string>
+    <string name="clip_look_mono" formatted="false">Ασπρόμαυρο</string>
+    <string name="clip_look_noir" formatted="false">Νουάρ</string>
+    <string name="clip_look_split" formatted="false">Διαχωρισμός RGB</string>
+    <string name="clip_look_duotone" formatted="false">Διχρωμία</string>
+    <string name="clip_text_tabFont" formatted="false">Γραμματοσειρά</string>
+    <string name="clip_text_tabColor" formatted="false">Χρώμα</string>
+    <string name="clip_text_tabStyle" formatted="false">Στιλ</string>
+    <string name="clip_text_tabBlend" formatted="false">Ανάμειξη</string>
+    <string name="clip_text_tabMotion" formatted="false">Κίνηση</string>
+    <string name="clip_text_bgColor" formatted="false">Φόντο</string>
+    <string name="clip_text_opacity" formatted="false">Αδιαφάνεια</string>
+    <string name="clip_text_highlighter" formatted="false">Μαρκαδόρος</string>
+    <string name="clip_text_neon" formatted="false">Νέον</string>
+    <string name="clip_text_frosted" formatted="false">Θαμπό</string>
+    <string name="clip_blend_normal" formatted="false">Κανονικό</string>
+    <string name="clip_blend_difference" formatted="false">Διαφορά</string>
+    <string name="clip_blend_exclusion" formatted="false">Εξαίρεση</string>
+    <string name="clip_blend_overlay" formatted="false">Επικάλυψη</string>
+    <string name="clip_blend_screen" formatted="false">Οθόνη</string>
+    <string name="clip_blend_multiply" formatted="false">Πολλαπλασιασμός</string>
+    <string name="clip_blend_hint" formatted="false">Η Διαφορά και η Εξαίρεση αντιστρέφουν τα χρώματα με βάση το βίντεο πίσω από το κείμενο.</string>
+    <string name="clip_anim_none" formatted="false">Κανένα</string>
+    <string name="clip_anim_pop" formatted="false">Αναπήδηση</string>
+    <string name="clip_anim_fade" formatted="false">Σταδιακή εμφάνιση</string>
+    <string name="clip_anim_slide_up" formatted="false">Ολίσθηση προς τα πάνω</string>
+    <string name="clip_anim_typewriter" formatted="false">Γραφομηχανή</string>
+    <string name="clip_overlay_image" formatted="false">Εικόνα</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Δεν ήταν δυνατή η φόρτωση της εικόνας.</string>
+    <string name="clip_overlay_effects" formatted="false">Εφέ</string>
+    <string name="clip_keyframe_add" formatted="false">Καρέ-κλειδί</string>
+    <string name="clip_keyframe_remove" formatted="false">Διαγρ. καρέ</string>
+    <string name="clip_keyframe_prev" formatted="false">Προηγούμενο καρέ-κλειδί</string>
+    <string name="clip_keyframe_next" formatted="false">Επόμενο καρέ-κλειδί</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Διαγραφή όλων των καρέ-κλειδιών</string>
+    <string name="clip_keyframe_cleared" formatted="false">Τα καρέ-κλειδιά διαγράφηκαν</string>
+    <string name="clip_layer_forward" formatted="false">Μπροστά</string>
+    <string name="clip_layer_backward" formatted="false">Πίσω</string>
+</resources>

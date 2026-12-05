@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">More actions</string>
+    <string name="channel_mute">Mute</string>
+    <string name="channel_unmute">Unmute</string>
+    <string name="channel_mute_title">Mute %1$s?</string>
+    <string name="channel_mute_body">You won’t see their videos, shorts or comments. Your mute list is published to Nostr, so other clients honour it too.</string>
+    <string name="channel_muted_notice">You muted this channel. Its videos are hidden in your feeds.</string>
+    <string name="channel_cancel">Cancel</string>
+    <string name="main_muted">Channel muted</string>
+    <string name="main_unmuted">Channel unmuted</string>
+    <string name="main_mute_failed">Couldn’t update your mute list. Try again.</string>
+</resources>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kameraet er ikke tilgængeligt</string>
+    <string name="clip_camera_retry" formatted="false">Prøv igen</string>
+    <string name="clip_camera_denied" formatted="false">Tillad kamera og mikrofon for dette websted i browserens indstillinger. Du kan stadig uploade videoer fra galleriet.</string>
+    <string name="clip_camera_failed" formatted="false">Kameraet kunne ikke starte. Luk andre apps, der bruger det, og prøv igen.</string>
+    <string name="clip_camera_length" formatted="false">Videolængde</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} af {max}</string>
+    <string name="clip_camera_restart" formatted="false">Kassér alle optagelser</string>
+    <string name="clip_camera_flip" formatted="false">Vend</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Optagehastighed</string>
+    <string name="clip_camera_upload" formatted="false">Upload</string>
+    <string name="clip_camera_record" formatted="false">Optag</string>
+    <string name="clip_camera_stop" formatted="false">Stop optagelse</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Annuller nedtælling</string>
+    <string name="clip_camera_deleteLast" formatted="false">Slet sidste klip</string>
+    <string name="clip_camera_toEditor" formatted="false">Fortsæt til redigering</string>
+    <string name="clip_camera_hint" formatted="false">Tryk eller hold nede · Stryg for filtre</string>
+    <string name="clip_camera_recording" formatted="false">Optager</string>
+    <string name="clip_camera_saved" formatted="false">Klip {n} gemt</string>
+    <string name="clip_camera_startFailed" formatted="false">Optagelsen kunne ikke starte.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Optagelsen kunne ikke gemmes.</string>
+    <string name="clip_camera_timerOn" formatted="false">Selvudløser: {n} sekunder</string>
+    <string name="clip_camera_timerOff" formatted="false">Selvudløser fra</string>
+    <string name="clip_camera_musicTip" formatted="false">Tip: Optag med høretelefoner, så musikken ikke kommer med to gange.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Slet sidste klip?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Dit senest optagede klip ({length}) fjernes.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Start forfra?</string>
+    <string name="clip_camera_restartText" formatted="false">Alle klip i denne video kasseres.</string>
+    <string name="clip_camera_exposure" formatted="false">Eksponering</string>
+    <string name="clip_speed" formatted="false">Hastighed</string>
+    <string name="clip_filter" formatted="false">Filtre</string>
+    <string name="clip_style" formatted="false">Stil</string>
+    <string name="clip_style_colour" formatted="false">Farve</string>
+    <string name="clip_style_motion" formatted="false">Bevægelse</string>
+    <string name="clip_style_template" formatted="false">Skabelon</string>
+    <string name="clip_style_templateHint" formatted="false">Farve og bevægelse med ét tryk. Alt kan justeres.</string>
+    <string name="clip_motion_none" formatted="false">Ingen</string>
+    <string name="clip_motion_zoomin" formatted="false">Zoom ind</string>
+    <string name="clip_motion_zoomout" formatted="false">Zoom ud</string>
+    <string name="clip_motion_shake" formatted="false">Ryst</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Lyn</string>
+    <string name="clip_motion_whip" formatted="false">Stryg</string>
+    <string name="clip_motion_blur" formatted="false">Sløring</string>
+    <string name="clip_motion_punch" formatted="false">Punch</string>
+    <string name="clip_motion_pulse" formatted="false">Puls</string>
+    <string name="clip_motion_swing" formatted="false">Sving</string>
+    <string name="clip_motion_slide" formatted="false">Glid ind</string>
+    <string name="clip_motion_drop" formatted="false">Fald ind</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Chroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pixelér</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskop</string>
+    <string name="clip_transition_title" formatted="false">Overgang</string>
+    <string name="clip_transition_hint" formatted="false">Klippene overlapper et øjeblik under overgangen.</string>
+    <string name="clip_transition_none" formatted="false">Klip</string>
+    <string name="clip_transition_whip" formatted="false">Stryg</string>
+    <string name="clip_transition_slide" formatted="false">Glid</string>
+    <string name="clip_transition_zoom" formatted="false">Zoom</string>
+    <string name="clip_transition_dissolve" formatted="false">Overtoning</string>
+    <string name="clip_transition_flash" formatted="false">Lyn</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Ren</string>
+    <string name="clip_template_flash" formatted="false">Lyn</string>
+    <string name="clip_template_whip" formatted="false">Stryg</string>
+    <string name="clip_template_shake" formatted="false">Rystelse</string>
+    <string name="clip_timer" formatted="false">Timer</string>
+    <string name="clip_music" formatted="false">Musik</string>
+    <string name="clip_music_add" formatted="false">Tilføj musik</string>
+    <string name="clip_delete" formatted="false">Slet</string>
+    <string name="clip_discard" formatted="false">Kassér</string>
+    <string name="clip_cancel" formatted="false">Annuller</string>
+    <string name="clip_done" formatted="false">Færdig</string>
+    <string name="clip_import_unreadable" formatted="false">Kan ikke læse: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">En video må højst være {max} sekunder lang. Resten blev klippet fra.</string>
+    <string name="clip_music_unreadable" formatted="false">Lydfilen kan ikke læses. Prøv MP3, M4A eller WAV.</string>
+    <string name="clip_editor" formatted="false">Rediger</string>
+    <string name="clip_editor_moreClips" formatted="false">Optag flere klip</string>
+    <string name="clip_editor_undo" formatted="false">Fortryd</string>
+    <string name="clip_editor_next" formatted="false">Næste</string>
+    <string name="clip_annotation_title" formatted="false">Tekst og stemme</string>
+    <string name="clip_annotation_export" formatted="false">Eksporter</string>
+    <string name="clip_annotation_position" formatted="false">Afspilningsposition</string>
+    <string name="clip_annotation_elements" formatted="false">Elementer ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Tilføj tekst, et klistermærke eller en speak.</string>
+    <string name="clip_annotation_start" formatted="false">Elementets start</string>
+    <string name="clip_annotation_end" formatted="false">Elementets slutning</string>
+    <string name="clip_annotation_tools" formatted="false">Rediger element</string>
+    <string name="clip_annotation_back" formatted="false">Tilbage til tekst og stemme</string>
+    <string name="clip_editor_play" formatted="false">Afspil</string>
+    <string name="clip_editor_pause" formatted="false">Pause</string>
+    <string name="clip_editor_clips" formatted="false">Klip</string>
+    <string name="clip_editor_trimStart" formatted="false">Klippets start</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klippets slutning</string>
+    <string name="clip_editor_startAt" formatted="false">Start ved {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Slut ved {time}</string>
+    <string name="clip_editor_tools" formatted="false">Rediger klip</string>
+    <string name="clip_editor_split" formatted="false">Opdel</string>
+    <string name="clip_editor_earlier" formatted="false">Tidligere</string>
+    <string name="clip_editor_later" formatted="false">Senere</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Klippets hastighed</string>
+    <string name="clip_editor_clip" formatted="false">Klip {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Klip {n} af {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Tilføj video fra galleriet</string>
+    <string name="clip_editor_tooShort" formatted="false">Markeringen er for kort.</string>
+    <string name="clip_editor_splitHint" formatted="false">Tryk i klippet for at vælge, hvor det skal deles.</string>
+    <string name="clip_editor_deleted" formatted="false">Klip {n} slettet</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Med {speed} bliver videoen længere end {max} sekunder. Forkort først et klip.</string>
+    <string name="clip_editor_tooLong" formatted="false">Videoen ville blive længere end {max} sekunder. Forkort først et klip.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stil · klip {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Stilen er anvendt på alle klip</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Musik fjernet</string>
+    <string name="clip_editor_redo" formatted="false">Annuller fortryd</string>
+    <string name="clip_editor_film" formatted="false">Hele videoen</string>
+    <string name="clip_editor_duplicated" formatted="false">Klip duplikeret</string>
+    <string name="clip_text" formatted="false">Tekst</string>
+    <string name="clip_text_add" formatted="false">Tilføj tekst</string>
+    <string name="clip_text_edit" formatted="false">Rediger</string>
+    <string name="clip_text_remove" formatted="false">Slet tekst</string>
+    <string name="clip_text_placeholder" formatted="false">Skriv noget</string>
+    <string name="clip_text_style" formatted="false">Tekststil</string>
+    <string name="clip_text_color" formatted="false">Tekstfarve</string>
+    <string name="clip_text_target" formatted="false">Farve, der skal ændres</string>
+    <string name="clip_text_letters" formatted="false">Bogstaver</string>
+    <string name="clip_text_custom" formatted="false">Tilpasset farve</string>
+    <string name="clip_text_plain" formatted="false">Enkel</string>
+    <string name="clip_text_box" formatted="false">Boks</string>
+    <string name="clip_text_outline" formatted="false">Kontur</string>
+    <string name="clip_sticker" formatted="false">Klistermærke</string>
+    <string name="clip_overlay_tools" formatted="false">Rediger tekst eller klistermærke</string>
+    <string name="clip_overlay_hint" formatted="false">Træk for at flytte · knib for at ændre størrelse og dreje · indstil tiden nedenfor</string>
+    <string name="clip_overlay_removed" formatted="false">Fjernet</string>
+    <string name="clip_voice" formatted="false">Stemme</string>
+    <string name="clip_voice_recording" formatted="false">Optager … tryk for at stoppe</string>
+    <string name="clip_voice_denied" formatted="false">Tillad mikrofonen for dette websted for at optage en speak.</string>
+    <string name="clip_voice_failed" formatted="false">Speaken kunne ikke optages.</string>
+    <string name="clip_voice_added" formatted="false">Speak tilføjet</string>
+    <string name="clip_voice_remove" formatted="false">Slet speak</string>
+    <string name="clip_voice_removed" formatted="false">Speak fjernet</string>
+    <string name="clip_volume" formatted="false">Lydstyrke</string>
+    <string name="clip_volume_mute" formatted="false">Slå klippets lyd fra</string>
+    <string name="clip_volume_unmute" formatted="false">Slå klippets lyd til</string>
+    <string name="clip_volume_muted" formatted="false">lyd fra</string>
+    <string name="clip_volume_all" formatted="false">Lydstyrken er anvendt på alle klip</string>
+    <string name="clip_frame" formatted="false">Billedudsnit</string>
+    <string name="clip_frame_zoom" formatted="false">Zoom</string>
+    <string name="clip_frame_rotate" formatted="false">Drej 90°</string>
+    <string name="clip_frame_reset" formatted="false">Nulstil</string>
+    <string name="clip_frame_hint" formatted="false">Træk billedet for at flytte det · knib for at zoome</string>
+    <string name="clip_freeze" formatted="false">Frys billede</string>
+    <string name="clip_freeze_added" formatted="false">Stillbillede tilføjet</string>
+    <string name="clip_freeze_failed" formatted="false">Stillbilledet kunne ikke oprettes.</string>
+    <string name="clip_duplicate" formatted="false">Dupliker</string>
+    <string name="clip_music_synced" formatted="false">Klip flyttet til takten</string>
+    <string name="clip_panel_syncBeats" formatted="false">Klip til takten</string>
+    <string name="clip_export_title" formatted="false">Opretter video</string>
+    <string name="clip_export_keepOpen" formatted="false">Hold appen åben.</string>
+    <string name="clip_export_cancelled" formatted="false">Eksport annulleret.</string>
+    <string name="clip_export_failed" formatted="false">Eksport mislykkedes. {reason} Dine klip er bevaret.</string>
+    <string name="clip_export_empty" formatted="false">Tidslinjen er tom.</string>
+    <string name="clip_export_missing" formatted="false">En optagelse mangler eller er tom.</string>
+    <string name="clip_export_noVideo" formatted="false">Browseren kan ikke oprette MP4-video.</string>
+    <string name="clip_export_noAudio" formatted="false">Browseren kan ikke eksportere lyd til MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Browseren kan ikke læse et af klippene.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Browseren kan ikke læse lyden i et af klippene.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Browseren kan ikke læse musikken.</string>
+    <string name="clip_export_emptyResult" formatted="false">Eksporten er tom.</string>
+    <string name="clip_result_video" formatted="false">Færdig video</string>
+    <string name="clip_result_back" formatted="false">Tilbage til redigering</string>
+    <string name="clip_result_title" formatted="false">Din video er klar</string>
+    <string name="clip_result_share" formatted="false">Del</string>
+    <string name="clip_result_save" formatted="false">Gem</string>
+    <string name="clip_result_new" formatted="false">Ny video</string>
+    <string name="clip_result_saving" formatted="false">Gemmer video.</string>
+    <string name="clip_result_shareFailed" formatted="false">Deling mislykkedes.</string>
+    <string name="clip_result_newTitle" formatted="false">Start en ny video?</string>
+    <string name="clip_result_newText" formatted="false">Videoens klip kasseres. Gem eller del den først, hvis du vil beholde den.</string>
+    <string name="clip_nostr_action" formatted="false">Udgiv video</string>
+    <string name="clip_nostr_change" formatted="false">Skift forbindelse</string>
+    <string name="clip_nostr_resume" formatted="false">Fortsæt med gemt forbindelse</string>
+    <string name="clip_nostr_disconnect" formatted="false">Afbryd gemt session</string>
+    <string name="clip_nostr_disconnected" formatted="false">Forbindelsen er fjernet. Du kan nu logge ind igen.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Browserudvidelse</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Log ind med signeringsværktøjet i denne browser.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Brug browserudvidelse</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} har ingen server til udgivelse. Tilføj et skriverelay i din Nostr-app, og åbn siden igen.</string>
+    <string name="clip_nostr_destinations" formatted="false">Serveroplysninger</string>
+    <string name="clip_nostr_outbox" formatted="false">Skriverelays (udbakke)</string>
+    <string name="clip_nostr_inbox" formatted="false">Læserelays (indbakke)</string>
+    <string name="clip_nostr_none" formatted="false">Ingen konfigureret</string>
+    <string name="clip_nostr_addTag" formatted="false">Tilføj</string>
+    <string name="clip_nostr_removeTag" formatted="false">Fjern tagget {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker-link</string>
+    <string name="clip_nostr_connect" formatted="false">Log ind med link</string>
+    <string name="clip_nostr_advanced" formatted="false">Avanceret login</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Log ind med Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Scan QR-koden med din signeringsapp.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect-QR-kode</string>
+    <string name="clip_nostr_openSigner" formatted="false">Åbn signeringsapp</string>
+    <string name="clip_nostr_copy" formatted="false">Kopier forbindelseslink</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect-link</string>
+    <string name="clip_nostr_copied" formatted="false">Link kopieret. Åbn det i din signeringsapp.</string>
+    <string name="clip_nostr_auth" formatted="false">Åbn godkendelse i browseren</string>
+    <string name="clip_nostr_connecting" formatted="false">Forbinder …</string>
+    <string name="clip_nostr_finding" formatted="false">Finder din profil og dine uploadservere …</string>
+    <string name="clip_nostr_account" formatted="false">Logget ind som {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} har ingen uploadserver. Tilføj en Blossom-server i din Nostr-app, og åbn siden igen.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Kunne ikke forbinde til browserudvidelsen. Du kan også logge ind med QR-koden.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Kunne ikke logge ind. Scan QR-koden igen, eller tjek dit link.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Titel</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Giv din video en titel.</string>
+    <string name="clip_nostr_description" formatted="false">Beskrivelse (valgfrit)</string>
+    <string name="clip_nostr_tags" formatted="false">Tags (valgfrit)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">f.eks. Rejse</string>
+    <string name="clip_nostr_public" formatted="false">Upload deler din video offentligt på Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Udgiv</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Tilføj indholdsadvarsel</string>
+    <string name="clip_nostr_warningReason" formatted="false">Årsag til advarsel (valgfrit)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Angiv udløb for opslaget</string>
+    <string name="clip_nostr_expiration" formatted="false">Udløber</string>
+    <string name="clip_nostr_oneDay" formatted="false">Efter 24 timer</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Efter 7 dage</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Efter 30 dage</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Efter 90 dage</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Opslaget udløber. Videofilen bliver på uploadserveren.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Venter på signatur …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Udgiver …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Uploadmål</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} valgt</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Klargør filen …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Venter på godkendelse af upload. Tjek din signeringsapp eller browserudvidelse.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Kunne ikke sende anmodningen til din signeringsapp. Ingen forbundne relays accepterede den.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Tidsfristen for uploadgodkendelse udløb. Åbn din signeringsapp, og prøv igen.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Kunne ikke signere uploadgodkendelsen. Tjek tilladelserne i din signeringsapp.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Forbinder til uploadserveren …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Forhåndsbillede</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Serverfejl eller afvisning (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Kunne ikke forbinde. Serveren er muligvis utilgængelig eller blokerer uploads fra denne browser.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Intet svar eller fremskridt inden for tidsfristen.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Browseren afbrød overførslen. Hold skærmen tændt, og bliv på siden, og prøv så igen.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Uploadadressen omdirigerede anmodningen.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Serversvaret kunne ikke bekræftes som en uploadbekræftelse.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Videoupload</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Uploader forhåndsbillede</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Venter på bekræftelse fra serveren …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Cirka {time} tilbage</string>
+    <string name="clip_nostr_signing" formatted="false">Godkend signaturen i din app eller browserudvidelse.</string>
+    <string name="clip_nostr_publishing" formatted="false">Sender dit opslag til relays …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Upload mislykkedes. Prøv igen.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Tidsfristen for signeringsgodkendelse udløb. Åbn din signeringsapp, og prøv igen. Den uploadede video er bevaret.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Kunne ikke signere opslaget. Du kan prøve igen med den uploadede video.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Kunne ikke udgive opslaget. Du kan prøve igen med den uploadede video.</string>
+    <string name="clip_nostr_published" formatted="false">Video udgivet</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Dit opslag nåede {count} relays og er synligt i NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Se i NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Færdig</string>
+    <string name="clip_nostr_unavailable" formatted="false">Kunne ikke åbne udgivelsessiden.</string>
+    <string name="clip_panel_all" formatted="false">Anvend på alle</string>
+    <string name="clip_panel_strength" formatted="false">Intensitet</string>
+    <string name="clip_panel_exposure" formatted="false">Eksponering</string>
+    <string name="clip_panel_listen" formatted="false">Afspil sang</string>
+    <string name="clip_panel_stopListening" formatted="false">Stop afspilning</string>
+    <string name="clip_panel_replace" formatted="false">Erstat</string>
+    <string name="clip_panel_removeMusic" formatted="false">Fjern musik</string>
+    <string name="clip_panel_musicStart" formatted="false">Startpunkt i sangen</string>
+    <string name="clip_panel_startAt" formatted="false">Starter ved {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">træk for at flytte</string>
+    <string name="clip_panel_original" formatted="false">Original lyd</string>
+    <string name="clip_panel_pickSong" formatted="false">Vælg sang</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A eller WAV fra dine filer.</string>
+    <string name="clip_look_normal" formatted="false">Normal</string>
+    <string name="clip_look_vivid" formatted="false">Levende</string>
+    <string name="clip_look_dusk" formatted="false">Skumring</string>
+    <string name="clip_look_warm" formatted="false">Varm</string>
+    <string name="clip_look_cool" formatted="false">Kold</string>
+    <string name="clip_look_pastel" formatted="false">Pastel</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Sort-hvid</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB-opdeling</string>
+    <string name="clip_look_duotone" formatted="false">Duotone</string>
+    <string name="clip_text_tabFont" formatted="false">Skrifttype</string>
+    <string name="clip_text_tabColor" formatted="false">Farve</string>
+    <string name="clip_text_tabStyle" formatted="false">Stil</string>
+    <string name="clip_text_tabBlend" formatted="false">Blanding</string>
+    <string name="clip_text_tabMotion" formatted="false">Bevægelse</string>
+    <string name="clip_text_bgColor" formatted="false">Baggrund</string>
+    <string name="clip_text_opacity" formatted="false">Uigennemsigtighed</string>
+    <string name="clip_text_highlighter" formatted="false">Markør</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Matglas</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Difference</string>
+    <string name="clip_blend_exclusion" formatted="false">Eksklusion</string>
+    <string name="clip_blend_overlay" formatted="false">Overlay</string>
+    <string name="clip_blend_screen" formatted="false">Skærm</string>
+    <string name="clip_blend_multiply" formatted="false">Multiplicer</string>
+    <string name="clip_blend_hint" formatted="false">Difference og Eksklusion inverterer mod videoen bag teksten.</string>
+    <string name="clip_anim_none" formatted="false">Ingen</string>
+    <string name="clip_anim_pop" formatted="false">Pop</string>
+    <string name="clip_anim_fade" formatted="false">Udtoning</string>
+    <string name="clip_anim_slide_up" formatted="false">Glid op</string>
+    <string name="clip_anim_typewriter" formatted="false">Skrivemaskine</string>
+    <string name="clip_overlay_image" formatted="false">Billede</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Billedet kunne ikke indlæses.</string>
+    <string name="clip_overlay_effects" formatted="false">Effekter</string>
+    <string name="clip_keyframe_add" formatted="false">Nøgleramme</string>
+    <string name="clip_keyframe_remove" formatted="false">Slet ramme</string>
+    <string name="clip_keyframe_prev" formatted="false">Forrige nøgleramme</string>
+    <string name="clip_keyframe_next" formatted="false">Næste nøgleramme</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Slet alle nøglerammer</string>
+    <string name="clip_keyframe_cleared" formatted="false">Nøglerammer slettet</string>
+    <string name="clip_layer_forward" formatted="false">Fremad</string>
+    <string name="clip_layer_backward" formatted="false">Bagud</string>
+</resources>

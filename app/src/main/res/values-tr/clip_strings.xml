@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera kullanılamıyor</string>
+    <string name="clip_camera_retry" formatted="false">Tekrar dene</string>
+    <string name="clip_camera_denied" formatted="false">Tarayıcı ayarlarınızda bu site için kamera ve mikrofona izin verin. Galerinizden yine video yükleyebilirsiniz.</string>
+    <string name="clip_camera_failed" formatted="false">Kamera başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatıp tekrar deneyin.</string>
+    <string name="clip_camera_length" formatted="false">Video süresi</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">Tüm çekimleri at</string>
+    <string name="clip_camera_flip" formatted="false">Kamerayı çevir</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Kayıt hızı</string>
+    <string name="clip_camera_upload" formatted="false">Yükle</string>
+    <string name="clip_camera_record" formatted="false">Kaydet</string>
+    <string name="clip_camera_stop" formatted="false">Kaydı durdur</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Geri sayımı iptal et</string>
+    <string name="clip_camera_deleteLast" formatted="false">Son klibi sil</string>
+    <string name="clip_camera_toEditor" formatted="false">Düzenlemeye devam et</string>
+    <string name="clip_camera_hint" formatted="false">Dokunun veya basılı tutun · Filtreler için kaydırın</string>
+    <string name="clip_camera_recording" formatted="false">Kaydediliyor</string>
+    <string name="clip_camera_saved" formatted="false">Klip {n} kaydedildi</string>
+    <string name="clip_camera_startFailed" formatted="false">Kayıt başlatılamadı.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Kayıt kaydedilemedi.</string>
+    <string name="clip_camera_timerOn" formatted="false">Zamanlayıcı: {n} saniye</string>
+    <string name="clip_camera_timerOff" formatted="false">Zamanlayıcı kapalı</string>
+    <string name="clip_camera_musicTip" formatted="false">İpucu: Müziğin iki kez kaydedilmemesi için kulaklıkla kayıt yapın.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Son klip silinsin mi?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Son kaydettiğiniz klip ({length}) kaldırılacak.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Yeniden başlansın mı?</string>
+    <string name="clip_camera_restartText" formatted="false">Bu videonun tüm klipleri atılacak.</string>
+    <string name="clip_camera_exposure" formatted="false">Pozlama</string>
+    <string name="clip_speed" formatted="false">Hız</string>
+    <string name="clip_filter" formatted="false">Filtreler</string>
+    <string name="clip_style" formatted="false">Stil</string>
+    <string name="clip_style_colour" formatted="false">Renk</string>
+    <string name="clip_style_motion" formatted="false">Hareket</string>
+    <string name="clip_style_template" formatted="false">Şablon</string>
+    <string name="clip_style_templateHint" formatted="false">Tek dokunuşla renk ve hareket. Her şey sonradan ayarlanabilir.</string>
+    <string name="clip_motion_none" formatted="false">Yok</string>
+    <string name="clip_motion_zoomin" formatted="false">Yakınlaştır</string>
+    <string name="clip_motion_zoomout" formatted="false">Uzaklaştır</string>
+    <string name="clip_motion_shake" formatted="false">Sarsıntı</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Flaş</string>
+    <string name="clip_motion_whip" formatted="false">Kamçı</string>
+    <string name="clip_motion_blur" formatted="false">Bulanıklık</string>
+    <string name="clip_motion_punch" formatted="false">Vuruş</string>
+    <string name="clip_motion_pulse" formatted="false">Nabız</string>
+    <string name="clip_motion_swing" formatted="false">Salınım</string>
+    <string name="clip_motion_slide" formatted="false">Kayarak giriş</string>
+    <string name="clip_motion_drop" formatted="false">Düşerek giriş</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Kroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikselleştir</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskop</string>
+    <string name="clip_transition_title" formatted="false">Geçiş</string>
+    <string name="clip_transition_hint" formatted="false">Kesme sırasında klipler kısa bir süre üst üste biner.</string>
+    <string name="clip_transition_none" formatted="false">Kesme</string>
+    <string name="clip_transition_whip" formatted="false">Kamçı</string>
+    <string name="clip_transition_slide" formatted="false">Kaydır</string>
+    <string name="clip_transition_zoom" formatted="false">Yakınlaştır</string>
+    <string name="clip_transition_dissolve" formatted="false">Soldur</string>
+    <string name="clip_transition_flash" formatted="false">Flaş</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Sade</string>
+    <string name="clip_template_flash" formatted="false">Flaşlar</string>
+    <string name="clip_template_whip" formatted="false">Kamçı</string>
+    <string name="clip_template_shake" formatted="false">Sarsıntı</string>
+    <string name="clip_timer" formatted="false">Zamanlayıcı</string>
+    <string name="clip_music" formatted="false">Müzik</string>
+    <string name="clip_music_add" formatted="false">Müzik ekle</string>
+    <string name="clip_delete" formatted="false">Sil</string>
+    <string name="clip_discard" formatted="false">Vazgeç</string>
+    <string name="clip_cancel" formatted="false">İptal</string>
+    <string name="clip_done" formatted="false">Bitti</string>
+    <string name="clip_import_unreadable" formatted="false">Okunamıyor: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Bir video en fazla {max} saniye olabilir. Kalan kısım kesildi.</string>
+    <string name="clip_music_unreadable" formatted="false">Bu ses dosyası okunamıyor. MP3, M4A veya WAV deneyin.</string>
+    <string name="clip_editor" formatted="false">Düzenle</string>
+    <string name="clip_editor_moreClips" formatted="false">Daha fazla klip kaydet</string>
+    <string name="clip_editor_undo" formatted="false">Geri al</string>
+    <string name="clip_editor_next" formatted="false">İleri</string>
+    <string name="clip_annotation_title" formatted="false">Metin ve ses</string>
+    <string name="clip_annotation_export" formatted="false">Dışa aktar</string>
+    <string name="clip_annotation_position" formatted="false">Oynatma konumu</string>
+    <string name="clip_annotation_elements" formatted="false">Öğeler ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Metin, çıkartma veya seslendirme ekleyin.</string>
+    <string name="clip_annotation_start" formatted="false">Öğe başlangıcı</string>
+    <string name="clip_annotation_end" formatted="false">Öğe sonu</string>
+    <string name="clip_annotation_tools" formatted="false">Öğeyi düzenle</string>
+    <string name="clip_annotation_back" formatted="false">Metin ve sese dön</string>
+    <string name="clip_editor_play" formatted="false">Oynat</string>
+    <string name="clip_editor_pause" formatted="false">Duraklat</string>
+    <string name="clip_editor_clips" formatted="false">Klipler</string>
+    <string name="clip_editor_trimStart" formatted="false">Klip başlangıcı</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klip sonu</string>
+    <string name="clip_editor_startAt" formatted="false">{time} konumunda başla</string>
+    <string name="clip_editor_endAt" formatted="false">{time} konumunda bitir</string>
+    <string name="clip_editor_tools" formatted="false">Klibi düzenle</string>
+    <string name="clip_editor_split" formatted="false">Böl</string>
+    <string name="clip_editor_earlier" formatted="false">Öne al</string>
+    <string name="clip_editor_later" formatted="false">Sonraya al</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Bu klibin hızı</string>
+    <string name="clip_editor_clip" formatted="false">Klip {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">{count} klipten {n}. klip</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Galeriden video ekle</string>
+    <string name="clip_editor_tooShort" formatted="false">Bu seçim çok kısa.</string>
+    <string name="clip_editor_splitHint" formatted="false">Bölünecek yeri seçmek için klibin içine dokunun.</string>
+    <string name="clip_editor_deleted" formatted="false">Klip {n} silindi</string>
+    <string name="clip_editor_speedTooLong" formatted="false">{speed} hızında video {max} saniyeden uzun olur. Önce bir klibi kırpın.</string>
+    <string name="clip_editor_tooLong" formatted="false">Bu işlem videoyu {max} saniyeden uzun yapar. Önce bir klibi kırpın.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stil · klip {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Stil tüm kliplere uygulandı</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Müzik kaldırıldı</string>
+    <string name="clip_editor_redo" formatted="false">Yinele</string>
+    <string name="clip_editor_film" formatted="false">Tüm video</string>
+    <string name="clip_editor_duplicated" formatted="false">Klip çoğaltıldı</string>
+    <string name="clip_text" formatted="false">Metin</string>
+    <string name="clip_text_add" formatted="false">Metin ekle</string>
+    <string name="clip_text_edit" formatted="false">Düzenle</string>
+    <string name="clip_text_remove" formatted="false">Metni sil</string>
+    <string name="clip_text_placeholder" formatted="false">Bir şeyler yazın</string>
+    <string name="clip_text_style" formatted="false">Metin stili</string>
+    <string name="clip_text_color" formatted="false">Metin rengi</string>
+    <string name="clip_text_target" formatted="false">Düzenlenecek renk</string>
+    <string name="clip_text_letters" formatted="false">Harfler</string>
+    <string name="clip_text_custom" formatted="false">Özel renk</string>
+    <string name="clip_text_plain" formatted="false">Düz</string>
+    <string name="clip_text_box" formatted="false">Kutu</string>
+    <string name="clip_text_outline" formatted="false">Ana hat</string>
+    <string name="clip_sticker" formatted="false">Çıkartma</string>
+    <string name="clip_overlay_tools" formatted="false">Metni veya çıkartmayı düzenle</string>
+    <string name="clip_overlay_hint" formatted="false">Taşımak için sürükleyin · boyutlandırmak ve döndürmek için iki parmağınızı kullanın · süresini aşağıda ayarlayın</string>
+    <string name="clip_overlay_removed" formatted="false">Kaldırıldı</string>
+    <string name="clip_voice" formatted="false">Ses</string>
+    <string name="clip_voice_recording" formatted="false">Kaydediliyor … durdurmak için dokunun</string>
+    <string name="clip_voice_denied" formatted="false">Seslendirme kaydetmek için bu siteye mikrofon izni verin.</string>
+    <string name="clip_voice_failed" formatted="false">Seslendirme kaydedilemedi.</string>
+    <string name="clip_voice_added" formatted="false">Seslendirme eklendi</string>
+    <string name="clip_voice_remove" formatted="false">Seslendirmeyi sil</string>
+    <string name="clip_voice_removed" formatted="false">Seslendirme kaldırıldı</string>
+    <string name="clip_volume" formatted="false">Ses düzeyi</string>
+    <string name="clip_volume_mute" formatted="false">Klibin sesini kapat</string>
+    <string name="clip_volume_unmute" formatted="false">Klibin sesini aç</string>
+    <string name="clip_volume_muted" formatted="false">sessiz</string>
+    <string name="clip_volume_all" formatted="false">Ses düzeyi tüm kliplere uygulandı</string>
+    <string name="clip_frame" formatted="false">Kare</string>
+    <string name="clip_frame_zoom" formatted="false">Yakınlaştır</string>
+    <string name="clip_frame_rotate" formatted="false">90° döndür</string>
+    <string name="clip_frame_reset" formatted="false">Sıfırla</string>
+    <string name="clip_frame_hint" formatted="false">Taşımak için görüntüyü sürükleyin · yakınlaştırmak için iki parmağınızı kullanın</string>
+    <string name="clip_freeze" formatted="false">Dondur</string>
+    <string name="clip_freeze_added" formatted="false">Dondurulmuş kare eklendi</string>
+    <string name="clip_freeze_failed" formatted="false">Dondurulmuş kare oluşturulamadı.</string>
+    <string name="clip_duplicate" formatted="false">Çoğalt</string>
+    <string name="clip_music_synced" formatted="false">Kesimler ritme göre ayarlandı</string>
+    <string name="clip_panel_syncBeats" formatted="false">Ritme göre kes</string>
+    <string name="clip_export_title" formatted="false">Video oluşturuluyor</string>
+    <string name="clip_export_keepOpen" formatted="false">Uygulamayı açık tutun.</string>
+    <string name="clip_export_cancelled" formatted="false">Dışa aktarma iptal edildi.</string>
+    <string name="clip_export_failed" formatted="false">Dışa aktarma başarısız. {reason} Klipleriniz korundu.</string>
+    <string name="clip_export_empty" formatted="false">Zaman çizelgesi boş.</string>
+    <string name="clip_export_missing" formatted="false">Bir kayıt eksik veya boş.</string>
+    <string name="clip_export_noVideo" formatted="false">Bu tarayıcı MP4 video oluşturamıyor.</string>
+    <string name="clip_export_noAudio" formatted="false">Bu tarayıcı sesi MP4 olarak dışa aktaramıyor.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Bu tarayıcı kliplerden birini okuyamıyor.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Bu tarayıcı kliplerden birinin sesini okuyamıyor.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Bu tarayıcı müziği okuyamıyor.</string>
+    <string name="clip_export_emptyResult" formatted="false">Dışa aktarılan dosya boş.</string>
+    <string name="clip_result_video" formatted="false">Tamamlanan video</string>
+    <string name="clip_result_back" formatted="false">Düzenlemeye dön</string>
+    <string name="clip_result_title" formatted="false">Videonuz hazır</string>
+    <string name="clip_result_share" formatted="false">Paylaş</string>
+    <string name="clip_result_save" formatted="false">Kaydet</string>
+    <string name="clip_result_new" formatted="false">Yeni video</string>
+    <string name="clip_result_saving" formatted="false">Video kaydediliyor.</string>
+    <string name="clip_result_shareFailed" formatted="false">Paylaşım başarısız oldu.</string>
+    <string name="clip_result_newTitle" formatted="false">Yeni bir video başlatılsın mı?</string>
+    <string name="clip_result_newText" formatted="false">Bu videonun klipleri atılacak. Saklamak istiyorsanız önce kaydedin veya paylaşın.</string>
+    <string name="clip_nostr_action" formatted="false">Video yayınla</string>
+    <string name="clip_nostr_change" formatted="false">Bağlantıyı değiştir</string>
+    <string name="clip_nostr_resume" formatted="false">Kayıtlı bağlantıyla devam et</string>
+    <string name="clip_nostr_disconnect" formatted="false">Kayıtlı oturumun bağlantısını kes</string>
+    <string name="clip_nostr_disconnected" formatted="false">Bağlantı kaldırıldı. Artık yeniden oturum açabilirsiniz.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Tarayıcı uzantısı</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Bu tarayıcıda yüklü imzalayıcıyla oturum açın.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Tarayıcı uzantısını kullan</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} için yayın sunucusu yok. Nostr uygulamanıza bir yazma relayi ekleyip bu sayfayı yeniden açın.</string>
+    <string name="clip_nostr_destinations" formatted="false">Sunucu ayrıntıları</string>
+    <string name="clip_nostr_outbox" formatted="false">Yazma relayleri (giden kutusu)</string>
+    <string name="clip_nostr_inbox" formatted="false">Okuma relayleri (gelen kutusu)</string>
+    <string name="clip_nostr_none" formatted="false">Yapılandırılmamış</string>
+    <string name="clip_nostr_addTag" formatted="false">Ekle</string>
+    <string name="clip_nostr_removeTag" formatted="false">{tag} etiketini kaldır</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker bağlantısı</string>
+    <string name="clip_nostr_connect" formatted="false">Bağlantıyla oturum aç</string>
+    <string name="clip_nostr_advanced" formatted="false">Gelişmiş oturum açma</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Nostr ile oturum aç</string>
+    <string name="clip_nostr_scan" formatted="false">QR kodunu imzalama uygulamanızla tarayın.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect QR kodu</string>
+    <string name="clip_nostr_openSigner" formatted="false">İmzalama uygulamasını aç</string>
+    <string name="clip_nostr_copy" formatted="false">Bağlantı adresini kopyala</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect bağlantısı</string>
+    <string name="clip_nostr_copied" formatted="false">Bağlantı kopyalandı. İmzalama uygulamanızda açın.</string>
+    <string name="clip_nostr_auth" formatted="false">Onayı tarayıcıda aç</string>
+    <string name="clip_nostr_connecting" formatted="false">Bağlanıyor …</string>
+    <string name="clip_nostr_finding" formatted="false">Profiliniz ve yükleme sunucularınız aranıyor …</string>
+    <string name="clip_nostr_account" formatted="false">{name} olarak oturum açıldı</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} için yükleme sunucusu yok. Nostr uygulamanıza bir Blossom sunucusu ekleyip bu sayfayı yeniden açın.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Tarayıcı uzantısına bağlanılamadı. QR koduyla da oturum açabilirsiniz.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Oturum açılamadı. QR kodunu tekrar tarayın veya bağlantınızı kontrol edin.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Başlık</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Videonuza bir başlık verin.</string>
+    <string name="clip_nostr_description" formatted="false">Açıklama (isteğe bağlı)</string>
+    <string name="clip_nostr_tags" formatted="false">Etiketler (isteğe bağlı)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">ör. Seyahat</string>
+    <string name="clip_nostr_public" formatted="false">Yükleme, videonuzu Nostr üzerinde herkese açık paylaşır.</string>
+    <string name="clip_nostr_submit" formatted="false">Yayınla</string>
+    <string name="clip_nostr_contentWarning" formatted="false">İçerik uyarısı ekle</string>
+    <string name="clip_nostr_warningReason" formatted="false">Uyarı nedeni (isteğe bağlı)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Gönderiye son kullanma tarihi ayarla</string>
+    <string name="clip_nostr_expiration" formatted="false">Sona erme</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 saat sonra</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 gün sonra</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 gün sonra</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 gün sonra</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Gönderinin süresi dolar. Video dosyası yükleme sunucusunda kalır.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">İmza bekleniyor …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Yayınlanıyor …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Yükleme hedefleri</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} seçildi</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Dosya hazırlanıyor …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Yükleme onayı bekleniyor. İmzalama uygulamanızı veya tarayıcı uzantınızı kontrol edin.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">İstek imzalama uygulamanıza gönderilemedi. Bağlı relaylerden hiçbiri isteği kabul etmedi.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Yükleme onayının süresi doldu. İmzalama uygulamanızı açıp tekrar deneyin.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Yükleme onayı imzalanamadı. İmzalama uygulamanızdaki izinleri kontrol edin.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Yükleme sunucusuna bağlanılıyor …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Önizleme resmi</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Sunucu hatası veya ret (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Bağlanılamadı. Sunucuya ulaşılamıyor veya sunucu bu tarayıcıdan yüklemeleri engelliyor olabilir.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Süre sınırı içinde yanıt veya ilerleme olmadı.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Tarayıcı aktarımı durdurdu. Ekranı açık tutup bu sayfada kalın ve tekrar deneyin.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Yükleme uç noktası isteği yönlendirdi.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Sunucu yanıtı yükleme onayı olarak doğrulanamadı.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Video yükleme</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Önizleme resmi yükleniyor</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Sunucu onayı bekleniyor …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Yaklaşık {time} kaldı</string>
+    <string name="clip_nostr_signing" formatted="false">Uygulamanızda veya tarayıcı uzantınızda imzayı onaylayın.</string>
+    <string name="clip_nostr_publishing" formatted="false">Gönderiniz relaylere iletiliyor …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Yükleme başarısız oldu. Tekrar deneyin.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">İmza onayının süresi doldu. İmzalama uygulamanızı açıp tekrar deneyin. Yüklenen video korunur.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Gönderi imzalanamadı. Yüklenen videoyu kullanarak tekrar deneyebilirsiniz.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Gönderi yayınlanamadı. Yüklenen videoyu kullanarak tekrar deneyebilirsiniz.</string>
+    <string name="clip_nostr_published" formatted="false">Video yayınlandı</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Gönderiniz {count} relaye ulaştı ve NosTube üzerinde görünüyor.</string>
+    <string name="clip_nostr_view" formatted="false">NosTube’da izle</string>
+    <string name="clip_nostr_done" formatted="false">Bitti</string>
+    <string name="clip_nostr_unavailable" formatted="false">Yayınlama sayfası açılamadı.</string>
+    <string name="clip_panel_all" formatted="false">Tümüne uygula</string>
+    <string name="clip_panel_strength" formatted="false">Yoğunluk</string>
+    <string name="clip_panel_exposure" formatted="false">Pozlama</string>
+    <string name="clip_panel_listen" formatted="false">Şarkıyı çal</string>
+    <string name="clip_panel_stopListening" formatted="false">Çalmayı durdur</string>
+    <string name="clip_panel_replace" formatted="false">Değiştir</string>
+    <string name="clip_panel_removeMusic" formatted="false">Müziği kaldır</string>
+    <string name="clip_panel_musicStart" formatted="false">Şarkıda başlangıç noktası</string>
+    <string name="clip_panel_startAt" formatted="false">{time} konumunda başlar</string>
+    <string name="clip_panel_moveSection" formatted="false">taşımak için sürükleyin</string>
+    <string name="clip_panel_original" formatted="false">Orijinal ses</string>
+    <string name="clip_panel_pickSong" formatted="false">Şarkı seç</string>
+    <string name="clip_panel_formats" formatted="false">Dosyalarınızdan MP3, M4A veya WAV.</string>
+    <string name="clip_look_normal" formatted="false">Normal</string>
+    <string name="clip_look_vivid" formatted="false">Canlı</string>
+    <string name="clip_look_dusk" formatted="false">Alacakaranlık</string>
+    <string name="clip_look_warm" formatted="false">Sıcak</string>
+    <string name="clip_look_cool" formatted="false">Soğuk</string>
+    <string name="clip_look_pastel" formatted="false">Pastel</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Siyah beyaz</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB ayırma</string>
+    <string name="clip_look_duotone" formatted="false">Çift ton</string>
+    <string name="clip_text_tabFont" formatted="false">Yazı tipi</string>
+    <string name="clip_text_tabColor" formatted="false">Renk</string>
+    <string name="clip_text_tabStyle" formatted="false">Stil</string>
+    <string name="clip_text_tabBlend" formatted="false">Karışım</string>
+    <string name="clip_text_tabMotion" formatted="false">Hareket</string>
+    <string name="clip_text_bgColor" formatted="false">Arka plan</string>
+    <string name="clip_text_opacity" formatted="false">Opaklık</string>
+    <string name="clip_text_highlighter" formatted="false">İşaretleyici</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Buzlu cam</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Fark</string>
+    <string name="clip_blend_exclusion" formatted="false">Dışlama</string>
+    <string name="clip_blend_overlay" formatted="false">Kaplama</string>
+    <string name="clip_blend_screen" formatted="false">Ekran</string>
+    <string name="clip_blend_multiply" formatted="false">Çarpma</string>
+    <string name="clip_blend_hint" formatted="false">Fark ve Dışlama, metnin arkasındaki videoya göre renkleri ters çevirir.</string>
+    <string name="clip_anim_none" formatted="false">Yok</string>
+    <string name="clip_anim_pop" formatted="false">Belir</string>
+    <string name="clip_anim_fade" formatted="false">Soldur</string>
+    <string name="clip_anim_slide_up" formatted="false">Yukarı kaydır</string>
+    <string name="clip_anim_typewriter" formatted="false">Daktilo</string>
+    <string name="clip_overlay_image" formatted="false">Görüntü</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Bu görüntü yüklenemedi.</string>
+    <string name="clip_overlay_effects" formatted="false">Efektler</string>
+    <string name="clip_keyframe_add" formatted="false">Anahtar kare</string>
+    <string name="clip_keyframe_remove" formatted="false">Kareyi sil</string>
+    <string name="clip_keyframe_prev" formatted="false">Önceki anahtar kare</string>
+    <string name="clip_keyframe_next" formatted="false">Sonraki anahtar kare</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Tüm anahtar kareleri temizle</string>
+    <string name="clip_keyframe_cleared" formatted="false">Anahtar kareler temizlendi</string>
+    <string name="clip_layer_forward" formatted="false">Öne getir</string>
+    <string name="clip_layer_backward" formatted="false">Arkaya gönder</string>
+</resources>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Cameră</string>
+    <string name="clip_camera_unavailable" formatted="false">Cameră indisponibilă</string>
+    <string name="clip_camera_retry" formatted="false">Încearcă din nou</string>
+    <string name="clip_camera_denied" formatted="false">Permite accesul la cameră și microfon pentru acest site în setările browserului. Poți încărca în continuare videoclipuri din galerie.</string>
+    <string name="clip_camera_failed" formatted="false">Camera nu a putut porni. Închide celelalte aplicații care o folosesc și încearcă din nou.</string>
+    <string name="clip_camera_length" formatted="false">Durata videoclipului</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} din {max}</string>
+    <string name="clip_camera_restart" formatted="false">Renunță la toate dublele</string>
+    <string name="clip_camera_flip" formatted="false">Inversează</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Viteza de înregistrare</string>
+    <string name="clip_camera_upload" formatted="false">Încarcă</string>
+    <string name="clip_camera_record" formatted="false">Înregistrează</string>
+    <string name="clip_camera_stop" formatted="false">Oprește înregistrarea</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Anulează numărătoarea inversă</string>
+    <string name="clip_camera_deleteLast" formatted="false">Șterge ultimul clip</string>
+    <string name="clip_camera_toEditor" formatted="false">Continuă la editare</string>
+    <string name="clip_camera_hint" formatted="false">Apasă sau ține apăsat · Glisează pentru filtre</string>
+    <string name="clip_camera_recording" formatted="false">Înregistrare</string>
+    <string name="clip_camera_saved" formatted="false">Clipul {n} a fost salvat</string>
+    <string name="clip_camera_startFailed" formatted="false">Înregistrarea nu a putut porni.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Înregistrarea nu a putut fi salvată.</string>
+    <string name="clip_camera_timerOn" formatted="false">Temporizator: {n} secunde</string>
+    <string name="clip_camera_timerOff" formatted="false">Temporizator dezactivat</string>
+    <string name="clip_camera_musicTip" formatted="false">Sfat: înregistrează cu căști pentru ca muzica să nu fie captată de două ori.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Ștergi ultimul clip?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Ultimul clip înregistrat ({length}) va fi eliminat.</string>
+    <string name="clip_camera_restartTitle" formatted="false">O iei de la capăt?</string>
+    <string name="clip_camera_restartText" formatted="false">Toate clipurile acestui videoclip vor fi eliminate.</string>
+    <string name="clip_camera_exposure" formatted="false">Expunere</string>
+    <string name="clip_speed" formatted="false">Viteză</string>
+    <string name="clip_filter" formatted="false">Filtre</string>
+    <string name="clip_style" formatted="false">Stil</string>
+    <string name="clip_style_colour" formatted="false">Culoare</string>
+    <string name="clip_style_motion" formatted="false">Mișcare</string>
+    <string name="clip_style_template" formatted="false">Șablon</string>
+    <string name="clip_style_templateHint" formatted="false">Culoare și mișcare dintr-o atingere. Totul rămâne ajustabil.</string>
+    <string name="clip_motion_none" formatted="false">Niciuna</string>
+    <string name="clip_motion_zoomin" formatted="false">Apropiere</string>
+    <string name="clip_motion_zoomout" formatted="false">Depărtare</string>
+    <string name="clip_motion_shake" formatted="false">Tremur</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Bliț</string>
+    <string name="clip_motion_whip" formatted="false">Panoramare rapidă</string>
+    <string name="clip_motion_blur" formatted="false">Estompare</string>
+    <string name="clip_motion_punch" formatted="false">Impact</string>
+    <string name="clip_motion_pulse" formatted="false">Puls</string>
+    <string name="clip_motion_swing" formatted="false">Balans</string>
+    <string name="clip_motion_slide" formatted="false">Glisare</string>
+    <string name="clip_motion_drop" formatted="false">Cădere</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Cromă</string>
+    <string name="clip_motion_pixelate" formatted="false">Pixelare</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboscop</string>
+    <string name="clip_transition_title" formatted="false">Tranziție</string>
+    <string name="clip_transition_hint" formatted="false">Clipurile se suprapun pentru o clipă în timpul tranziției.</string>
+    <string name="clip_transition_none" formatted="false">Tăietură</string>
+    <string name="clip_transition_whip" formatted="false">Panoramare rapidă</string>
+    <string name="clip_transition_slide" formatted="false">Glisare</string>
+    <string name="clip_transition_zoom" formatted="false">Zoom</string>
+    <string name="clip_transition_dissolve" formatted="false">Dizolvare</string>
+    <string name="clip_transition_flash" formatted="false">Bliț</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Curat</string>
+    <string name="clip_template_flash" formatted="false">Blițuri</string>
+    <string name="clip_template_whip" formatted="false">Panoramare rapidă</string>
+    <string name="clip_template_shake" formatted="false">Tremur</string>
+    <string name="clip_timer" formatted="false">Temporizator</string>
+    <string name="clip_music" formatted="false">Muzică</string>
+    <string name="clip_music_add" formatted="false">Adaugă muzică</string>
+    <string name="clip_delete" formatted="false">Șterge</string>
+    <string name="clip_discard" formatted="false">Renunță</string>
+    <string name="clip_cancel" formatted="false">Anulează</string>
+    <string name="clip_done" formatted="false">Gata</string>
+    <string name="clip_import_unreadable" formatted="false">Nu se poate citi: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Un videoclip poate avea cel mult {max} secunde. Restul a fost tăiat.</string>
+    <string name="clip_music_unreadable" formatted="false">Fișierul audio nu poate fi citit. Încearcă MP3, M4A sau WAV.</string>
+    <string name="clip_editor" formatted="false">Editează</string>
+    <string name="clip_editor_moreClips" formatted="false">Înregistrează mai multe clipuri</string>
+    <string name="clip_editor_undo" formatted="false">Anulează</string>
+    <string name="clip_editor_next" formatted="false">Înainte</string>
+    <string name="clip_annotation_title" formatted="false">Text și voce</string>
+    <string name="clip_annotation_export" formatted="false">Exportă</string>
+    <string name="clip_annotation_position" formatted="false">Poziția de redare</string>
+    <string name="clip_annotation_elements" formatted="false">Elemente ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Adaugă text, un autocolant sau o voce.</string>
+    <string name="clip_annotation_start" formatted="false">Începutul elementului</string>
+    <string name="clip_annotation_end" formatted="false">Sfârșitul elementului</string>
+    <string name="clip_annotation_tools" formatted="false">Editează elementul</string>
+    <string name="clip_annotation_back" formatted="false">Înapoi la text și voce</string>
+    <string name="clip_editor_play" formatted="false">Redă</string>
+    <string name="clip_editor_pause" formatted="false">Pauză</string>
+    <string name="clip_editor_clips" formatted="false">Clipuri</string>
+    <string name="clip_editor_trimStart" formatted="false">Începutul clipului</string>
+    <string name="clip_editor_trimEnd" formatted="false">Sfârșitul clipului</string>
+    <string name="clip_editor_startAt" formatted="false">Începe la {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Se termină la {time}</string>
+    <string name="clip_editor_tools" formatted="false">Editează clipul</string>
+    <string name="clip_editor_split" formatted="false">Divizează</string>
+    <string name="clip_editor_earlier" formatted="false">Mai devreme</string>
+    <string name="clip_editor_later" formatted="false">Mai târziu</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Viteza acestui clip</string>
+    <string name="clip_editor_clip" formatted="false">Clipul {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Clipul {n} din {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Adaugă videoclip din galerie</string>
+    <string name="clip_editor_tooShort" formatted="false">Selecția este prea scurtă.</string>
+    <string name="clip_editor_splitHint" formatted="false">Apasă în clip pentru a alege unde să îl divizezi.</string>
+    <string name="clip_editor_deleted" formatted="false">Clipul {n} a fost șters</string>
+    <string name="clip_editor_speedTooLong" formatted="false">La {speed}, videoclipul ar depăși {max} secunde. Scurtează mai întâi un clip.</string>
+    <string name="clip_editor_tooLong" formatted="false">Videoclipul ar depăși {max} secunde. Scurtează mai întâi un clip.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stil · clipul {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Stil aplicat tuturor clipurilor</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Muzică eliminată</string>
+    <string name="clip_editor_redo" formatted="false">Refă</string>
+    <string name="clip_editor_film" formatted="false">Întregul videoclip</string>
+    <string name="clip_editor_duplicated" formatted="false">Clip duplicat</string>
+    <string name="clip_text" formatted="false">Text</string>
+    <string name="clip_text_add" formatted="false">Adaugă text</string>
+    <string name="clip_text_edit" formatted="false">Editează</string>
+    <string name="clip_text_remove" formatted="false">Șterge textul</string>
+    <string name="clip_text_placeholder" formatted="false">Scrie ceva</string>
+    <string name="clip_text_style" formatted="false">Stilul textului</string>
+    <string name="clip_text_color" formatted="false">Culoarea textului</string>
+    <string name="clip_text_target" formatted="false">Culoare de editat</string>
+    <string name="clip_text_letters" formatted="false">Litere</string>
+    <string name="clip_text_custom" formatted="false">Culoare personalizată</string>
+    <string name="clip_text_plain" formatted="false">Simplu</string>
+    <string name="clip_text_box" formatted="false">Casetă</string>
+    <string name="clip_text_outline" formatted="false">Contur</string>
+    <string name="clip_sticker" formatted="false">Autocolant</string>
+    <string name="clip_overlay_tools" formatted="false">Editează textul sau autocolantul</string>
+    <string name="clip_overlay_hint" formatted="false">Trage pentru mutare · ciupește pentru redimensionare și rotire · setează durata mai jos</string>
+    <string name="clip_overlay_removed" formatted="false">Eliminat</string>
+    <string name="clip_voice" formatted="false">Voce</string>
+    <string name="clip_voice_recording" formatted="false">Înregistrare … apasă pentru oprire</string>
+    <string name="clip_voice_denied" formatted="false">Permite accesul la microfon pentru acest site pentru a înregistra vocea.</string>
+    <string name="clip_voice_failed" formatted="false">Vocea nu a putut fi înregistrată.</string>
+    <string name="clip_voice_added" formatted="false">Voce adăugată</string>
+    <string name="clip_voice_remove" formatted="false">Șterge vocea</string>
+    <string name="clip_voice_removed" formatted="false">Voce eliminată</string>
+    <string name="clip_volume" formatted="false">Volum</string>
+    <string name="clip_volume_mute" formatted="false">Dezactivează sunetul clipului</string>
+    <string name="clip_volume_unmute" formatted="false">Activează sunetul clipului</string>
+    <string name="clip_volume_muted" formatted="false">fără sunet</string>
+    <string name="clip_volume_all" formatted="false">Volum aplicat tuturor clipurilor</string>
+    <string name="clip_frame" formatted="false">Cadru</string>
+    <string name="clip_frame_zoom" formatted="false">Zoom</string>
+    <string name="clip_frame_rotate" formatted="false">Rotește 90°</string>
+    <string name="clip_frame_reset" formatted="false">Resetează</string>
+    <string name="clip_frame_hint" formatted="false">Trage imaginea pentru mutare · ciupește pentru zoom</string>
+    <string name="clip_freeze" formatted="false">Îngheață</string>
+    <string name="clip_freeze_added" formatted="false">Cadru înghețat adăugat</string>
+    <string name="clip_freeze_failed" formatted="false">Cadrul înghețat nu a putut fi creat.</string>
+    <string name="clip_duplicate" formatted="false">Duplică</string>
+    <string name="clip_music_synced" formatted="false">Tăieturi mutate pe ritm</string>
+    <string name="clip_panel_syncBeats" formatted="false">Taie pe ritm</string>
+    <string name="clip_export_title" formatted="false">Se creează videoclipul</string>
+    <string name="clip_export_keepOpen" formatted="false">Păstrează aplicația deschisă.</string>
+    <string name="clip_export_cancelled" formatted="false">Export anulat.</string>
+    <string name="clip_export_failed" formatted="false">Exportul a eșuat. {reason} Clipurile tale sunt păstrate.</string>
+    <string name="clip_export_empty" formatted="false">Cronologia este goală.</string>
+    <string name="clip_export_missing" formatted="false">O înregistrare lipsește sau este goală.</string>
+    <string name="clip_export_noVideo" formatted="false">Acest browser nu poate crea videoclipuri MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Acest browser nu poate exporta sunet în MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Acest browser nu poate citi unul dintre clipuri.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Acest browser nu poate citi sunetul unuia dintre clipuri.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Acest browser nu poate citi muzica.</string>
+    <string name="clip_export_emptyResult" formatted="false">Exportul este gol.</string>
+    <string name="clip_result_video" formatted="false">Videoclip finalizat</string>
+    <string name="clip_result_back" formatted="false">Înapoi la editare</string>
+    <string name="clip_result_title" formatted="false">Videoclipul tău este gata</string>
+    <string name="clip_result_share" formatted="false">Distribuie</string>
+    <string name="clip_result_save" formatted="false">Salvează</string>
+    <string name="clip_result_new" formatted="false">Videoclip nou</string>
+    <string name="clip_result_saving" formatted="false">Se salvează videoclipul.</string>
+    <string name="clip_result_shareFailed" formatted="false">Distribuirea a eșuat.</string>
+    <string name="clip_result_newTitle" formatted="false">Începi un videoclip nou?</string>
+    <string name="clip_result_newText" formatted="false">Clipurile acestui videoclip vor fi eliminate. Salvează-l sau distribuie-l mai întâi dacă vrei să îl păstrezi.</string>
+    <string name="clip_nostr_action" formatted="false">Publică videoclip</string>
+    <string name="clip_nostr_change" formatted="false">Schimbă conexiunea</string>
+    <string name="clip_nostr_resume" formatted="false">Continuă cu conexiunea salvată</string>
+    <string name="clip_nostr_disconnect" formatted="false">Deconectează sesiunea salvată</string>
+    <string name="clip_nostr_disconnected" formatted="false">Conexiune eliminată. Te poți autentifica din nou.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Extensie de browser</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Autentifică-te cu aplicația de semnare instalată în acest browser.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Folosește extensia de browser</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} nu are server pentru publicare. Adaugă un relay de scriere în aplicația Nostr, apoi redeschide această pagină.</string>
+    <string name="clip_nostr_destinations" formatted="false">Detalii server</string>
+    <string name="clip_nostr_outbox" formatted="false">Relay-uri de scriere (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Relay-uri de citire (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Niciunul configurat</string>
+    <string name="clip_nostr_addTag" formatted="false">Adaugă</string>
+    <string name="clip_nostr_removeTag" formatted="false">Elimină eticheta {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Link Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Autentifică-te cu link</string>
+    <string name="clip_nostr_advanced" formatted="false">Autentificare avansată</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Autentifică-te cu Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Scanează codul QR cu aplicația de semnare.</string>
+    <string name="clip_nostr_qr" formatted="false">Cod QR Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Deschide aplicația de semnare</string>
+    <string name="clip_nostr_copy" formatted="false">Copiază linkul de conectare</string>
+    <string name="clip_nostr_pairLink" formatted="false">Link Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Link copiat. Deschide-l în aplicația de semnare.</string>
+    <string name="clip_nostr_auth" formatted="false">Deschide aprobarea în browser</string>
+    <string name="clip_nostr_connecting" formatted="false">Se conectează …</string>
+    <string name="clip_nostr_finding" formatted="false">Se caută profilul și serverele de încărcare …</string>
+    <string name="clip_nostr_account" formatted="false">Autentificat ca {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} nu are server de încărcare. Adaugă un server Blossom în aplicația Nostr, apoi redeschide această pagină.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Nu s-a putut conecta la extensia de browser. Te poți autentifica și cu codul QR.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Autentificarea a eșuat. Scanează din nou codul QR sau verifică linkul.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Titlu</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Adaugă un titlu videoclipului.</string>
+    <string name="clip_nostr_description" formatted="false">Descriere (opțional)</string>
+    <string name="clip_nostr_tags" formatted="false">Etichete (opțional)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">ex. Călătorii</string>
+    <string name="clip_nostr_public" formatted="false">Încărcarea distribuie public videoclipul pe Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Publică</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Adaugă o avertizare de conținut</string>
+    <string name="clip_nostr_warningReason" formatted="false">Motivul avertizării (opțional)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Setează expirarea postării</string>
+    <string name="clip_nostr_expiration" formatted="false">Expiră</string>
+    <string name="clip_nostr_oneDay" formatted="false">După 24 de ore</string>
+    <string name="clip_nostr_oneWeek" formatted="false">După 7 zile</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">După 30 de zile</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">După 90 de zile</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Postarea expiră. Fișierul video rămâne pe serverul de încărcare.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Se așteaptă semnătura …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Se publică …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Destinații de încărcare</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} selectate</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Se pregătește fișierul …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Se așteaptă aprobarea încărcării. Verifică aplicația de semnare sau extensia de browser.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Cererea nu a putut fi trimisă aplicației de semnare. Niciun relay conectat nu a acceptat-o.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Timpul de aprobare a încărcării a expirat. Deschide aplicația de semnare și încearcă din nou.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Aprobarea încărcării nu a putut fi semnată. Verifică permisiunile din aplicația de semnare.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Se conectează la serverul de încărcare …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Imagine de previzualizare</string>
+    <string name="clip_nostr_videoFile" formatted="false">Videoclip</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Eroare sau refuz al serverului (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Conectarea a eșuat. Serverul poate fi inaccesibil sau poate bloca încărcările din acest browser.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Niciun răspuns sau progres în timpul alocat.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Browserul a întrerupt transferul. Păstrează ecranul aprins și rămâi pe această pagină, apoi încearcă din nou.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Punctul de încărcare a redirecționat cererea.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Răspunsul serverului nu a putut fi verificat ca o confirmare a încărcării.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Încărcare videoclip</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Se încarcă imaginea de previzualizare</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Se așteaptă confirmarea serverului …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Aproximativ {time} rămas</string>
+    <string name="clip_nostr_signing" formatted="false">Aprobă semnătura în aplicație sau în extensia de browser.</string>
+    <string name="clip_nostr_publishing" formatted="false">Se trimite postarea către relay-uri …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Încărcarea a eșuat. Încearcă din nou.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Timpul de aprobare a semnăturii a expirat. Deschide aplicația de semnare și încearcă din nou. Videoclipul încărcat este păstrat.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Postarea nu a putut fi semnată. Poți reîncerca folosind videoclipul încărcat.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Postarea nu a putut fi publicată. Poți reîncerca folosind videoclipul încărcat.</string>
+    <string name="clip_nostr_published" formatted="false">Videoclip publicat</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Postarea ta a ajuns la {count} relay-uri și este vizibilă în NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Urmărește în NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Gata</string>
+    <string name="clip_nostr_unavailable" formatted="false">Pagina de publicare nu a putut fi deschisă.</string>
+    <string name="clip_panel_all" formatted="false">Aplică tuturor</string>
+    <string name="clip_panel_strength" formatted="false">Intensitate</string>
+    <string name="clip_panel_exposure" formatted="false">Expunere</string>
+    <string name="clip_panel_listen" formatted="false">Redă melodia</string>
+    <string name="clip_panel_stopListening" formatted="false">Oprește redarea</string>
+    <string name="clip_panel_replace" formatted="false">Înlocuiește</string>
+    <string name="clip_panel_removeMusic" formatted="false">Elimină muzica</string>
+    <string name="clip_panel_musicStart" formatted="false">Punct de început în melodie</string>
+    <string name="clip_panel_startAt" formatted="false">Începe la {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">trage pentru mutare</string>
+    <string name="clip_panel_original" formatted="false">Sunet original</string>
+    <string name="clip_panel_pickSong" formatted="false">Alege melodia</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A sau WAV din fișierele tale.</string>
+    <string name="clip_look_normal" formatted="false">Normal</string>
+    <string name="clip_look_vivid" formatted="false">Viu</string>
+    <string name="clip_look_dusk" formatted="false">Amurg</string>
+    <string name="clip_look_warm" formatted="false">Cald</string>
+    <string name="clip_look_cool" formatted="false">Rece</string>
+    <string name="clip_look_pastel" formatted="false">Pastel</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Alb-negru</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">Separare RGB</string>
+    <string name="clip_look_duotone" formatted="false">Duoton</string>
+    <string name="clip_text_tabFont" formatted="false">Font</string>
+    <string name="clip_text_tabColor" formatted="false">Culoare</string>
+    <string name="clip_text_tabStyle" formatted="false">Stil</string>
+    <string name="clip_text_tabBlend" formatted="false">Amestecare</string>
+    <string name="clip_text_tabMotion" formatted="false">Mișcare</string>
+    <string name="clip_text_bgColor" formatted="false">Fundal</string>
+    <string name="clip_text_opacity" formatted="false">Opacitate</string>
+    <string name="clip_text_highlighter" formatted="false">Marker</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Mat</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Diferență</string>
+    <string name="clip_blend_exclusion" formatted="false">Excludere</string>
+    <string name="clip_blend_overlay" formatted="false">Suprapunere</string>
+    <string name="clip_blend_screen" formatted="false">Ecran</string>
+    <string name="clip_blend_multiply" formatted="false">Multiplicare</string>
+    <string name="clip_blend_hint" formatted="false">Diferență și Excludere inversează culorile videoclipului din spatele textului.</string>
+    <string name="clip_anim_none" formatted="false">Niciuna</string>
+    <string name="clip_anim_pop" formatted="false">Apariție</string>
+    <string name="clip_anim_fade" formatted="false">Estompare</string>
+    <string name="clip_anim_slide_up" formatted="false">Glisare în sus</string>
+    <string name="clip_anim_typewriter" formatted="false">Mașină de scris</string>
+    <string name="clip_overlay_image" formatted="false">Imagine</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Imaginea nu a putut fi încărcată.</string>
+    <string name="clip_overlay_effects" formatted="false">Efecte</string>
+    <string name="clip_keyframe_add" formatted="false">Cadru-cheie</string>
+    <string name="clip_keyframe_remove" formatted="false">Șterge cadrul-cheie</string>
+    <string name="clip_keyframe_prev" formatted="false">Cadrul-cheie anterior</string>
+    <string name="clip_keyframe_next" formatted="false">Cadrul-cheie următor</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Șterge toate cadrele-cheie</string>
+    <string name="clip_keyframe_cleared" formatted="false">Cadre-cheie șterse</string>
+    <string name="clip_layer_forward" formatted="false">Înainte</string>
+    <string name="clip_layer_backward" formatted="false">Înapoi</string>
+</resources>

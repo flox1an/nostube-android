@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera není k dispozici</string>
+    <string name="clip_camera_retry" formatted="false">Zkuste to znovu</string>
+    <string name="clip_camera_denied" formatted="false">Povolte kameru a mikrofon pro tento web v nastavení prohlížeče. Stále můžete nahrávat videa ze své galerie.</string>
+    <string name="clip_camera_failed" formatted="false">Kameru se nepodařilo spustit. Zavřete ostatní aplikace, které ji používají, a zkuste to znovu.</string>
+    <string name="clip_camera_length" formatted="false">Délka videa</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} z {max}</string>
+    <string name="clip_camera_restart" formatted="false">Zahoďte všechny záběry</string>
+    <string name="clip_camera_flip" formatted="false">Překlopit</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Rychlost záznamu</string>
+    <string name="clip_camera_upload" formatted="false">Nahrát</string>
+    <string name="clip_camera_record" formatted="false">Nahrávat</string>
+    <string name="clip_camera_stop" formatted="false">Zastavit nahrávání</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Zrušit odpočítávání</string>
+    <string name="clip_camera_deleteLast" formatted="false">Smazat poslední klip</string>
+    <string name="clip_camera_toEditor" formatted="false">Pokračujte v úpravách</string>
+    <string name="clip_camera_hint" formatted="false">Klepněte nebo podržte · Přejetím zobrazíte filtry</string>
+    <string name="clip_camera_recording" formatted="false">Nahrávání</string>
+    <string name="clip_camera_saved" formatted="false">Klip {n} byl uložen</string>
+    <string name="clip_camera_startFailed" formatted="false">Nahrávání nelze spustit.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Záznam se nepodařilo uložit.</string>
+    <string name="clip_camera_timerOn" formatted="false">Samospoušť: {n} sekund</string>
+    <string name="clip_camera_timerOff" formatted="false">Samospoušť je vypnutá</string>
+    <string name="clip_camera_musicTip" formatted="false">Tip: Nahrávejte se sluchátky, aby hudba nebyla snímána dvakrát.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Smazat poslední klip?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Poslední zaznamenaný klip ({length}) bude odstraněn.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Začít znovu?</string>
+    <string name="clip_camera_restartText" formatted="false">Všechny klipy tohoto videa budou vyřazeny.</string>
+    <string name="clip_camera_exposure" formatted="false">Expozice</string>
+    <string name="clip_speed" formatted="false">Rychlost</string>
+    <string name="clip_filter" formatted="false">Filtry</string>
+    <string name="clip_style" formatted="false">Styl</string>
+    <string name="clip_style_colour" formatted="false">Barva</string>
+    <string name="clip_style_motion" formatted="false">Pohyb</string>
+    <string name="clip_style_template" formatted="false">Šablona</string>
+    <string name="clip_style_templateHint" formatted="false">Barva a pohyb jedním klepnutím. Vše zůstává nastavitelné.</string>
+    <string name="clip_motion_none" formatted="false">žádný</string>
+    <string name="clip_motion_zoomin" formatted="false">Přiblížit</string>
+    <string name="clip_motion_zoomout" formatted="false">Oddálit</string>
+    <string name="clip_motion_shake" formatted="false">Otřes</string>
+    <string name="clip_motion_glitch" formatted="false">Závada</string>
+    <string name="clip_motion_flash" formatted="false">Flash</string>
+    <string name="clip_motion_whip" formatted="false">Švih</string>
+    <string name="clip_motion_blur" formatted="false">Rozostření</string>
+    <string name="clip_motion_punch" formatted="false">Úder</string>
+    <string name="clip_motion_pulse" formatted="false">Puls</string>
+    <string name="clip_motion_swing" formatted="false">Houpačka</string>
+    <string name="clip_motion_slide" formatted="false">Vsunout</string>
+    <string name="clip_motion_drop" formatted="false">Pád</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Chroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pixelovat</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskop</string>
+    <string name="clip_transition_title" formatted="false">Přechod</string>
+    <string name="clip_transition_hint" formatted="false">Během přehrávání střihu se klipy na okamžik překrývají.</string>
+    <string name="clip_transition_none" formatted="false">Střih</string>
+    <string name="clip_transition_whip" formatted="false">Švih</string>
+    <string name="clip_transition_slide" formatted="false">Posun</string>
+    <string name="clip_transition_zoom" formatted="false">Přiblížení</string>
+    <string name="clip_transition_dissolve" formatted="false">Prolnutí</string>
+    <string name="clip_transition_flash" formatted="false">Flash</string>
+    <string name="clip_transition_glitch" formatted="false">Závada</string>
+    <string name="clip_template_clean" formatted="false">Čistý</string>
+    <string name="clip_template_flash" formatted="false">Bliká</string>
+    <string name="clip_template_whip" formatted="false">Švih</string>
+    <string name="clip_template_shake" formatted="false">Otřesy</string>
+    <string name="clip_timer" formatted="false">Časovač</string>
+    <string name="clip_music" formatted="false">Hudba</string>
+    <string name="clip_music_add" formatted="false">Přidejte hudbu</string>
+    <string name="clip_delete" formatted="false">Smazat</string>
+    <string name="clip_discard" formatted="false">Zahodit</string>
+    <string name="clip_cancel" formatted="false">Zrušit</string>
+    <string name="clip_done" formatted="false">Hotovo</string>
+    <string name="clip_import_unreadable" formatted="false">Nelze číst: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Video může být dlouhé maximálně {max} sekund. Zbytek byl odříznut.</string>
+    <string name="clip_music_unreadable" formatted="false">Tento zvukový soubor nelze přečíst. Zkuste MP3, M4A nebo WAV.</string>
+    <string name="clip_editor" formatted="false">Upravit</string>
+    <string name="clip_editor_moreClips" formatted="false">Nahrajte více klipů</string>
+    <string name="clip_editor_undo" formatted="false">Vrátit zpět</string>
+    <string name="clip_editor_next" formatted="false">Další</string>
+    <string name="clip_annotation_title" formatted="false">Text a hlas</string>
+    <string name="clip_annotation_export" formatted="false">Exportovat</string>
+    <string name="clip_annotation_position" formatted="false">Pozice přehrávání</string>
+    <string name="clip_annotation_elements" formatted="false">Prvky ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Přidejte text, nálepku nebo komentář.</string>
+    <string name="clip_annotation_start" formatted="false">Začátek prvku</string>
+    <string name="clip_annotation_end" formatted="false">Konec prvku</string>
+    <string name="clip_annotation_tools" formatted="false">Upravit prvek</string>
+    <string name="clip_annotation_back" formatted="false">Zpět k textu a hlasu</string>
+    <string name="clip_editor_play" formatted="false">Přehrát</string>
+    <string name="clip_editor_pause" formatted="false">Pauza</string>
+    <string name="clip_editor_clips" formatted="false">Klipy</string>
+    <string name="clip_editor_trimStart" formatted="false">Začátek klipu</string>
+    <string name="clip_editor_trimEnd" formatted="false">Konec klipu</string>
+    <string name="clip_editor_startAt" formatted="false">Začátek v {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Konec na {time}</string>
+    <string name="clip_editor_tools" formatted="false">Upravit klip</string>
+    <string name="clip_editor_split" formatted="false">Rozdělit</string>
+    <string name="clip_editor_earlier" formatted="false">Dříve</string>
+    <string name="clip_editor_later" formatted="false">Později</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Rychlost tohoto klipu</string>
+    <string name="clip_editor_clip" formatted="false">Klip {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Klip {n} z {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Přidat video z galerie</string>
+    <string name="clip_editor_tooShort" formatted="false">Tento výběr je příliš krátký.</string>
+    <string name="clip_editor_splitHint" formatted="false">Klepnutím uvnitř klipu vyberte, kde se má rozdělit.</string>
+    <string name="clip_editor_deleted" formatted="false">Klip {n} byl smazán</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Při {speed} by video bylo delší než {max} sekund. Nejprve ořízněte klip.</string>
+    <string name="clip_editor_tooLong" formatted="false">Video by tak bylo delší než {max} sekund. Nejprve ořízněte klip.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Styl · klip {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Styl použitý na každý klip</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Hudba byla odstraněna</string>
+    <string name="clip_editor_redo" formatted="false">Znovu</string>
+    <string name="clip_editor_film" formatted="false">Celé video</string>
+    <string name="clip_editor_duplicated" formatted="false">Klip duplikován</string>
+    <string name="clip_text" formatted="false">Text</string>
+    <string name="clip_text_add" formatted="false">Přidejte text</string>
+    <string name="clip_text_edit" formatted="false">Upravit</string>
+    <string name="clip_text_remove" formatted="false">Smazat text</string>
+    <string name="clip_text_placeholder" formatted="false">Napište něco</string>
+    <string name="clip_text_style" formatted="false">Styl textu</string>
+    <string name="clip_text_color" formatted="false">Barva textu</string>
+    <string name="clip_text_target" formatted="false">Barva k úpravě</string>
+    <string name="clip_text_letters" formatted="false">Písmena</string>
+    <string name="clip_text_custom" formatted="false">Vlastní barva</string>
+    <string name="clip_text_plain" formatted="false">Jednoduchý</string>
+    <string name="clip_text_box" formatted="false">Box</string>
+    <string name="clip_text_outline" formatted="false">Obrys</string>
+    <string name="clip_sticker" formatted="false">Nálepka</string>
+    <string name="clip_overlay_tools" formatted="false">Upravit text nebo nálepku</string>
+    <string name="clip_overlay_hint" formatted="false">Tažením přesunete · sevřením změníte velikost a otočení · čas nastavíte níže</string>
+    <string name="clip_overlay_removed" formatted="false">Odebráno</string>
+    <string name="clip_voice" formatted="false">Hlas</string>
+    <string name="clip_voice_recording" formatted="false">Nahrávání… klepnutím zastavíte</string>
+    <string name="clip_voice_denied" formatted="false">Pro nahrání komentáře povolte tomuto webu přístup k mikrofonu.</string>
+    <string name="clip_voice_failed" formatted="false">Hlasový záznam se nepodařilo nahrát.</string>
+    <string name="clip_voice_added" formatted="false">Přidán komentář</string>
+    <string name="clip_voice_remove" formatted="false">Smazat komentář</string>
+    <string name="clip_voice_removed" formatted="false">Hlas byl odstraněn</string>
+    <string name="clip_volume" formatted="false">Hlasitost</string>
+    <string name="clip_volume_mute" formatted="false">Ztlumit klip</string>
+    <string name="clip_volume_unmute" formatted="false">Zapnout zvuk klipu</string>
+    <string name="clip_volume_muted" formatted="false">ztlumený</string>
+    <string name="clip_volume_all" formatted="false">Hlasitost aplikovaná na každý klip</string>
+    <string name="clip_frame" formatted="false">Oříznutí</string>
+    <string name="clip_frame_zoom" formatted="false">Přiblížení</string>
+    <string name="clip_frame_rotate" formatted="false">Otočit o 90°</string>
+    <string name="clip_frame_reset" formatted="false">Resetovat</string>
+    <string name="clip_frame_hint" formatted="false">Přetažením obrázek přesunete · stažením prstů přiblížíte</string>
+    <string name="clip_freeze" formatted="false">Zmrazit</string>
+    <string name="clip_freeze_added" formatted="false">Přidán zmrazený snímek</string>
+    <string name="clip_freeze_failed" formatted="false">Nepodařilo se vytvořit zmrazený snímek.</string>
+    <string name="clip_duplicate" formatted="false">Duplikovat</string>
+    <string name="clip_music_synced" formatted="false">Střihy přesunuty do rytmu</string>
+    <string name="clip_panel_syncBeats" formatted="false">Stříhat do rytmu</string>
+    <string name="clip_export_title" formatted="false">Vytváření videa</string>
+    <string name="clip_export_keepOpen" formatted="false">Nechte aplikaci otevřenou.</string>
+    <string name="clip_export_cancelled" formatted="false">Export zrušen.</string>
+    <string name="clip_export_failed" formatted="false">Export se nezdařil. {reason} Vaše klipy jsou uloženy.</string>
+    <string name="clip_export_empty" formatted="false">Časová osa je prázdná.</string>
+    <string name="clip_export_missing" formatted="false">Záznam chybí nebo je prázdný.</string>
+    <string name="clip_export_noVideo" formatted="false">Tento prohlížeč nedokáže vytvořit video MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Tento prohlížeč nemůže exportovat zvuk do MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Tento prohlížeč nedokáže přečíst jeden z klipů.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Tento prohlížeč nedokáže přečíst zvuk jednoho z klipů.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Tento prohlížeč neumí číst hudbu.</string>
+    <string name="clip_export_emptyResult" formatted="false">Export je prázdný.</string>
+    <string name="clip_result_video" formatted="false">Hotové video</string>
+    <string name="clip_result_back" formatted="false">Zpět k úpravám</string>
+    <string name="clip_result_title" formatted="false">Vaše video je připraveno</string>
+    <string name="clip_result_share" formatted="false">Sdílejte</string>
+    <string name="clip_result_save" formatted="false">Uložit</string>
+    <string name="clip_result_new" formatted="false">Nové video</string>
+    <string name="clip_result_saving" formatted="false">Ukládání videa.</string>
+    <string name="clip_result_shareFailed" formatted="false">Sdílení se nezdařilo.</string>
+    <string name="clip_result_newTitle" formatted="false">Spustit nové video?</string>
+    <string name="clip_result_newText" formatted="false">Klipy tohoto videa budou vyřazeny. Pokud si jej chcete ponechat, nejprve jej uložte nebo sdílejte.</string>
+    <string name="clip_nostr_action" formatted="false">Publikovat video</string>
+    <string name="clip_nostr_change" formatted="false">Změňte připojení</string>
+    <string name="clip_nostr_resume" formatted="false">Pokračujte s uloženým připojením</string>
+    <string name="clip_nostr_disconnect" formatted="false">Odpojit uloženou relaci</string>
+    <string name="clip_nostr_disconnected" formatted="false">Připojení bylo odstraněno. Nyní se můžete znovu přihlásit.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Rozšíření prohlížeče</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Přihlaste se pomocí podepisovacího rozšíření v tomto prohlížeči.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Použijte rozšíření prohlížeče</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} nemá server pro publikování. Přidejte v aplikaci Nostr relay pro zápis a znovu otevřete tuto stránku.</string>
+    <string name="clip_nostr_destinations" formatted="false">Podrobnosti o serveru</string>
+    <string name="clip_nostr_outbox" formatted="false">relay pro zápis (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">relay pro čtení (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Není nakonfigurováno žádné</string>
+    <string name="clip_nostr_addTag" formatted="false">Přidat</string>
+    <string name="clip_nostr_removeTag" formatted="false">Odstraňte štítek {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Odkaz Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Přihlaste se pomocí odkazu</string>
+    <string name="clip_nostr_advanced" formatted="false">Pokročilé přihlášení</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Přihlaste se pomocí Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Naskenujte kód QR pomocí aplikace pro podepisování.</string>
+    <string name="clip_nostr_qr" formatted="false">QR kód Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Otevřete aplikaci pro podepisování</string>
+    <string name="clip_nostr_copy" formatted="false">Zkopírujte odkaz na připojení</string>
+    <string name="clip_nostr_pairLink" formatted="false">Odkaz Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Odkaz zkopírován. Otevřete jej ve své podepisovací aplikaci.</string>
+    <string name="clip_nostr_auth" formatted="false">Otevřete schválení v prohlížeči</string>
+    <string name="clip_nostr_connecting" formatted="false">Připojování…</string>
+    <string name="clip_nostr_finding" formatted="false">Vyhledávání profilu a serverů pro nahrávání…</string>
+    <string name="clip_nostr_account" formatted="false">Jste přihlášeni jako {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} nemá žádný server pro nahrávání. Přidejte server Blossom do své aplikace Nostr a poté znovu otevřete tuto stránku.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">K rozšíření prohlížeče se nelze připojit. Můžete se také přihlásit pomocí kódu QR.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Nelze se přihlásit. Znovu naskenujte kód QR nebo zkontrolujte svůj odkaz.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Název</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Dejte svému videu název.</string>
+    <string name="clip_nostr_description" formatted="false">Popis (volitelné)</string>
+    <string name="clip_nostr_tags" formatted="false">Štítky (volitelné)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">např. Cestování</string>
+    <string name="clip_nostr_public" formatted="false">Nahrávání sdílí vaše video veřejně na Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Publikovat</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Přidejte upozornění na obsah</string>
+    <string name="clip_nostr_warningReason" formatted="false">Důvod varování (volitelné)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Nastavte vypršení platnosti příspěvku</string>
+    <string name="clip_nostr_expiration" formatted="false">Platnost vyprší</string>
+    <string name="clip_nostr_oneDay" formatted="false">Po 24 hodinách</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Po 7 dnech</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Po 30 dnech</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Po 90 dnech</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Platnost příspěvku vyprší. Video soubor zůstane na nahrávacím serveru.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Čekání na podpis…</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Publikování…</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Servery pro nahrávání</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· Vybráno {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Příprava souboru…</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Čeká se na schválení nahrání. Zkontrolujte svou podepisovací aplikaci nebo rozšíření prohlížeče.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Žádost se nepodařilo odeslat do vaší podepisovací aplikace. Žádný z připojených relay to nepřijal.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Časový limit schválení nahrávání vypršel. Otevřete aplikaci pro podepisování a zkuste to znovu.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Nepodařilo se podepsat schválení nahrávání. Zkontrolujte oprávnění v aplikaci pro podepisování.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Připojování k nahrávacímu serveru…</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Náhledový obrázek</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Chyba nebo odmítnutí serveru (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Připojení se nezdařilo. Server může být nedostupný nebo může blokovat nahrávání z tohoto prohlížeče.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Žádná odpověď nebo pokrok v časovém limitu.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Prohlížeč přerušil přenos. Nechte obrazovku zapnutou a zůstaňte na této stránce, pak to zkuste znovu.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Koncový bod nahrávání požadavek přesměroval.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Odpověď serveru nelze ověřit jako potvrzení nahrání.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Nahrání videa</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Nahrávání náhledového obrázku</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Čekání na potvrzení serveru…</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Zbývá asi {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Schvalte podpis ve své aplikaci nebo rozšíření prohlížeče.</string>
+    <string name="clip_nostr_publishing" formatted="false">Odesílání vašeho příspěvku na relay…</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Nahrání se nezdařilo. Zkuste to znovu.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Vypršel časový limit schválení podpisu. Otevřete aplikaci pro podepisování a zkuste to znovu. Nahrané video je uchováno.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Příspěvek se nepodařilo podepsat. Můžete to zkusit znovu pomocí nahraného videa.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Příspěvek se nepodařilo publikovat. Můžete to zkusit znovu pomocí nahraného videa.</string>
+    <string name="clip_nostr_published" formatted="false">Video zveřejněno</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Váš příspěvek dosáhl {count} relay a je viditelný v NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Sledujte v NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Hotovo</string>
+    <string name="clip_nostr_unavailable" formatted="false">Stránku publikování nelze otevřít.</string>
+    <string name="clip_panel_all" formatted="false">Použít na všechny</string>
+    <string name="clip_panel_strength" formatted="false">Intenzita</string>
+    <string name="clip_panel_exposure" formatted="false">Expozice</string>
+    <string name="clip_panel_listen" formatted="false">Přehrát písničku</string>
+    <string name="clip_panel_stopListening" formatted="false">Zastavit přehrávání</string>
+    <string name="clip_panel_replace" formatted="false">Vyměňte</string>
+    <string name="clip_panel_removeMusic" formatted="false">Odebrat hudbu</string>
+    <string name="clip_panel_musicStart" formatted="false">Výchozí bod v písni</string>
+    <string name="clip_panel_startAt" formatted="false">Začíná na {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">tažením se přesunete</string>
+    <string name="clip_panel_original" formatted="false">Originální zvuk</string>
+    <string name="clip_panel_pickSong" formatted="false">Vyberte skladbu</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A nebo WAV z vašich souborů.</string>
+    <string name="clip_look_normal" formatted="false">Normální</string>
+    <string name="clip_look_vivid" formatted="false">Živé</string>
+    <string name="clip_look_dusk" formatted="false">Soumrak</string>
+    <string name="clip_look_warm" formatted="false">Teplý</string>
+    <string name="clip_look_cool" formatted="false">Chladný</string>
+    <string name="clip_look_pastel" formatted="false">Pastelové</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">B&amp;W</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">Rozdělení RGB</string>
+    <string name="clip_look_duotone" formatted="false">Duotone</string>
+    <string name="clip_text_tabFont" formatted="false">Písmo</string>
+    <string name="clip_text_tabColor" formatted="false">Barva</string>
+    <string name="clip_text_tabStyle" formatted="false">styl</string>
+    <string name="clip_text_tabBlend" formatted="false">Prolnutí</string>
+    <string name="clip_text_tabMotion" formatted="false">Pohyb</string>
+    <string name="clip_text_bgColor" formatted="false">Pozadí</string>
+    <string name="clip_text_opacity" formatted="false">Neprůhlednost</string>
+    <string name="clip_text_highlighter" formatted="false">Marker</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Ojíněné</string>
+    <string name="clip_blend_normal" formatted="false">Normální</string>
+    <string name="clip_blend_difference" formatted="false">Rozdíl</string>
+    <string name="clip_blend_exclusion" formatted="false">Vyloučení</string>
+    <string name="clip_blend_overlay" formatted="false">Překryvná vrstva</string>
+    <string name="clip_blend_screen" formatted="false">Závoj</string>
+    <string name="clip_blend_multiply" formatted="false">Násobení</string>
+    <string name="clip_blend_hint" formatted="false">Rozdíl a vyloučení invertují barvy podle videa za textem.</string>
+    <string name="clip_anim_none" formatted="false">žádný</string>
+    <string name="clip_anim_pop" formatted="false">Pop</string>
+    <string name="clip_anim_fade" formatted="false">Vyblednout</string>
+    <string name="clip_anim_slide_up" formatted="false">Posun nahoru</string>
+    <string name="clip_anim_typewriter" formatted="false">Psací stroj</string>
+    <string name="clip_overlay_image" formatted="false">Obrázek</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Tento obrázek nelze načíst.</string>
+    <string name="clip_overlay_effects" formatted="false">Efekty</string>
+    <string name="clip_keyframe_add" formatted="false">Klíčový snímek</string>
+    <string name="clip_keyframe_remove" formatted="false">Smazat snímek</string>
+    <string name="clip_keyframe_prev" formatted="false">Předchozí klíčový snímek</string>
+    <string name="clip_keyframe_next" formatted="false">Další klíčový snímek</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Vymazat všechny klíčové snímky</string>
+    <string name="clip_keyframe_cleared" formatted="false">Klíčové snímky byly vymazány</string>
+    <string name="clip_layer_forward" formatted="false">Vpřed</string>
+    <string name="clip_layer_backward" formatted="false">Dozadu</string>
+</resources>

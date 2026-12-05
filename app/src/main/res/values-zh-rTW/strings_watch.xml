@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_up_next">接下來播放</string>
+    <string name="watch_comments">留言</string>
+    <string name="watch_comments_count">留言 (%1$d)</string>
+    <string name="watch_chapters">章節</string>
+    <string name="watch_info">資訊</string>
+    <string name="watch_playback_quality">播放畫質</string>
+    <string name="watch_adaptive_hls">%1$s（自動調整 HLS）</string>
+    <string name="watch_playback_speed">播放速度</string>
+    <string name="watch_following">已追蹤</string>
+    <string name="watch_follow">追蹤</string>
+    <string name="watch_zap">Zap</string>
+    <string name="watch_share">分享</string>
+    <string name="watch_saved">已儲存</string>
+    <string name="watch_save">儲存</string>
+    <string name="watch_offline">離線</string>
+    <string name="watch_download">下載</string>
+    <string name="watch_timeline_zaps">時間軸 Zap (%1$d)</string>
+    <string name="shorts_back">返回</string>
+    <plurals name="shorts_hidden">
+        <item quantity="other">信任篩選器隱藏了 %1$d 則 Shorts</item>
+    </plurals>
+    <string name="shorts_none_on_source">在 %1$s 找不到 Shorts</string>
+    <string name="shorts_none">找不到 Shorts</string>
+    <string name="shorts_show_all">顯示所有 Shorts</string>
+    <string name="shorts_back_to_feed">返回我的動態</string>
+    <string name="shorts_loading">正在載入 Nostr Shorts…</string>
+    <string name="shorts_paused">已暫停</string>
+    <string name="shorts_unmute">取消靜音</string>
+    <string name="shorts_mute">靜音</string>
+    <string name="player_seek_back_feedback">-10s</string>
+    <string name="player_seek_forward_feedback">+10s</string>
+    <string name="player_back_to_feed">返回動態</string>
+    <string name="player_retry">重試</string>
+    <string name="player_back_to_feed_button">返回動態</string>
+    <string name="player_minimize">最小化</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_picture_in_picture">子母畫面</string>
+    <string name="player_quality_and_speed">畫質與速度</string>
+    <string name="player_back_10_seconds">倒退 10 秒</string>
+    <string name="player_forward_10_seconds">快轉 10 秒</string>
+    <string name="player_pause">暫停</string>
+    <string name="player_play">播放</string>
+    <string name="player_toggle_fullscreen">切換全螢幕</string>
+    <string name="player_mirror_failover">切換鏡像來源：%1$s</string>
+    <string name="player_no_media_url">這則影片事件中找不到可播放的媒體網址。</string>
+    <string name="player_mirror">鏡像來源</string>
+    <string name="player_switched_mirror">已切換至鏡像來源：%1$s</string>
+    <string name="player_all_mirrors_failed">所有鏡像來源都無法播放（%1$s）。請輕觸重試。</string>
+    <string name="player_quality">畫質：%1$s</string>
+    <string name="comments_empty">還沒有留言，來搶頭香吧。</string>
+    <string name="comments_replying_to">正在回覆 @%1$s</string>
+    <string name="comments_cancel_reply">取消回覆</string>
+    <string name="comments_reply_to">回覆 @%1$s…</string>
+    <string name="comments_write">寫留言…</string>
+    <string name="comments_send">傳送留言</string>
+    <string name="comments_sign_in">登入後即可留言</string>
+    <string name="comments_reply">回覆</string>
+    <string name="zap_recipient">Zap %1$s</string>
+    <string name="zap_creator">創作者</string>
+    <plurals name="zap_sats">
+        <item quantity="other">%1$d sats</item>
+    </plurals>
+    <plurals name="zap_send_sats">
+        <item quantity="other">Zap %1$d sats</item>
+    </plurals>
+    <plurals name="zap_received_sats">
+        <item quantity="other">+%1$d sats ⚡</item>
+    </plurals>
+    <string name="zap_note">新增 zap 留言（選填）</string>
+    <string name="zap_pin_timeline">將 zap 釘選至時間軸 %1$s 處</string>
+    <string name="zap_pending_payment">等待付款 — 正在等待 Lightning 收據</string>
+    <string name="zap_copied">已複製！</string>
+    <string name="zap_copy_invoice">複製帳單</string>
+    <string name="zap_open_wallet">開啟錢包</string>
+    <string name="zap_no_address">創作者的個人檔案沒有 Lightning 位址（lud16）。</string>
+    <string name="zap_failed">Zap 失敗</string>
+    <string name="zap_pending">等待中…</string>
+    <string name="zap_confirmed">Zap 已確認</string>
+    <string name="like_label">讚</string>
+    <string name="richtext_nostr_video">▶ Nostr 影片</string>
+    <string name="player_close">關閉播放器</string>
+</resources>

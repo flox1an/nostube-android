@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Още действия</string>
+    <string name="channel_mute">Заглуши</string>
+    <string name="channel_unmute">Премахни заглушаването</string>
+    <string name="channel_mute_title">Да се заглуши ли %1$s?</string>
+    <string name="channel_mute_body">Няма да виждаш видеоклиповете, shorts и коментарите на този канал. Списъкът ти със заглушени се публикува в Nostr, така че и други приложения го спазват.</string>
+    <string name="channel_muted_notice">Заглушил си този канал. Видеоклиповете му са скрити в емисиите ти.</string>
+    <string name="channel_cancel">Отказ</string>
+    <string name="main_muted">Каналът е заглушен</string>
+    <string name="main_unmuted">Заглушаването е премахнато</string>
+    <string name="main_mute_failed">Списъкът със заглушени не можа да се обнови. Опитай отново.</string>
+</resources>

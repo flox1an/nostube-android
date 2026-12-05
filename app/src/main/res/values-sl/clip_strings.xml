@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera ni na voljo</string>
+    <string name="clip_camera_retry" formatted="false">Poskusi znova</string>
+    <string name="clip_camera_denied" formatted="false">V nastavitvah brskalnika dovolite uporabo kamere in mikrofona za to spletno mesto. Videoposnetke lahko še vedno naložite iz galerije.</string>
+    <string name="clip_camera_failed" formatted="false">Kamere ni bilo mogoče zagnati. Zaprite druge aplikacije, ki jo uporabljajo, in poskusite znova.</string>
+    <string name="clip_camera_length" formatted="false">Dolžina videa</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} od {max}</string>
+    <string name="clip_camera_restart" formatted="false">Zavrzi vse posnetke</string>
+    <string name="clip_camera_flip" formatted="false">Obrni</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Hitrost snemanja</string>
+    <string name="clip_camera_upload" formatted="false">Naloži</string>
+    <string name="clip_camera_record" formatted="false">Snemaj</string>
+    <string name="clip_camera_stop" formatted="false">Ustavi snemanje</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Prekliči odštevanje</string>
+    <string name="clip_camera_deleteLast" formatted="false">Izbriši zadnji posnetek</string>
+    <string name="clip_camera_toEditor" formatted="false">Nadaljuj na urejanje</string>
+    <string name="clip_camera_hint" formatted="false">Tapnite ali držite · Podrsajte za filtre</string>
+    <string name="clip_camera_recording" formatted="false">Snemanje</string>
+    <string name="clip_camera_saved" formatted="false">Posnetek {n} shranjen</string>
+    <string name="clip_camera_startFailed" formatted="false">Snemanja ni bilo mogoče začeti.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Posnetka ni bilo mogoče shraniti.</string>
+    <string name="clip_camera_timerOn" formatted="false">Samosprožilec: {n} s</string>
+    <string name="clip_camera_timerOff" formatted="false">Samosprožilec izklopljen</string>
+    <string name="clip_camera_musicTip" formatted="false">Namig: snemajte s slušalkami, da se glasba ne posname dvakrat.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Izbrišem zadnji posnetek?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Zadnji posnetek, ki ste ga posneli ({length}), bo odstranjen.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Začnem znova?</string>
+    <string name="clip_camera_restartText" formatted="false">Vsi posnetki tega videa bodo zavrženi.</string>
+    <string name="clip_camera_exposure" formatted="false">Osvetlitev</string>
+    <string name="clip_speed" formatted="false">Hitrost</string>
+    <string name="clip_filter" formatted="false">Filtri</string>
+    <string name="clip_style" formatted="false">Slog</string>
+    <string name="clip_style_colour" formatted="false">Barva</string>
+    <string name="clip_style_motion" formatted="false">Gibanje</string>
+    <string name="clip_style_template" formatted="false">Predloga</string>
+    <string name="clip_style_templateHint" formatted="false">Barve in gibanje z enim dotikom. Vse ostaja nastavljivo.</string>
+    <string name="clip_motion_none" formatted="false">Brez</string>
+    <string name="clip_motion_zoomin" formatted="false">Povečaj</string>
+    <string name="clip_motion_zoomout" formatted="false">Pomanjšaj</string>
+    <string name="clip_motion_shake" formatted="false">Tresenje</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Blisk</string>
+    <string name="clip_motion_whip" formatted="false">Sunek</string>
+    <string name="clip_motion_blur" formatted="false">Zameglitev</string>
+    <string name="clip_motion_punch" formatted="false">Udarec</string>
+    <string name="clip_motion_pulse" formatted="false">Utrip</string>
+    <string name="clip_motion_swing" formatted="false">Nihanje</string>
+    <string name="clip_motion_slide" formatted="false">Drsni vstop</string>
+    <string name="clip_motion_drop" formatted="false">Vstop s padcem</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Kroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikslanje</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskop</string>
+    <string name="clip_transition_title" formatted="false">Prehod</string>
+    <string name="clip_transition_hint" formatted="false">Posnetka se med prehodom za trenutek prekrivata.</string>
+    <string name="clip_transition_none" formatted="false">Rez</string>
+    <string name="clip_transition_whip" formatted="false">Sunek</string>
+    <string name="clip_transition_slide" formatted="false">Drsenje</string>
+    <string name="clip_transition_zoom" formatted="false">Zoom</string>
+    <string name="clip_transition_dissolve" formatted="false">Pretapljanje</string>
+    <string name="clip_transition_flash" formatted="false">Blisk</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Čisto</string>
+    <string name="clip_template_flash" formatted="false">Blisk</string>
+    <string name="clip_template_whip" formatted="false">Sunek</string>
+    <string name="clip_template_shake" formatted="false">Tresenje</string>
+    <string name="clip_timer" formatted="false">Časovnik</string>
+    <string name="clip_music" formatted="false">Glasba</string>
+    <string name="clip_music_add" formatted="false">Dodaj glasbo</string>
+    <string name="clip_delete" formatted="false">Izbriši</string>
+    <string name="clip_discard" formatted="false">Zavrži</string>
+    <string name="clip_cancel" formatted="false">Prekliči</string>
+    <string name="clip_done" formatted="false">Končano</string>
+    <string name="clip_import_unreadable" formatted="false">Branje ni uspelo: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Videoposnetek je lahko dolg največ {max} s. Preostanek je bil odrezan.</string>
+    <string name="clip_music_unreadable" formatted="false">Te zvočne datoteke ni mogoče prebrati. Poskusite z MP3, M4A ali WAV.</string>
+    <string name="clip_editor" formatted="false">Uredi</string>
+    <string name="clip_editor_moreClips" formatted="false">Posnemi več posnetkov</string>
+    <string name="clip_editor_undo" formatted="false">Razveljavi</string>
+    <string name="clip_editor_next" formatted="false">Naprej</string>
+    <string name="clip_annotation_title" formatted="false">Besedilo &amp; glas</string>
+    <string name="clip_annotation_export" formatted="false">Izvozi</string>
+    <string name="clip_annotation_position" formatted="false">Položaj predvajanja</string>
+    <string name="clip_annotation_elements" formatted="false">Elementi ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Dodajte besedilo, nalepko ali glasovni komentar.</string>
+    <string name="clip_annotation_start" formatted="false">Začetek elementa</string>
+    <string name="clip_annotation_end" formatted="false">Konec elementa</string>
+    <string name="clip_annotation_tools" formatted="false">Uredi element</string>
+    <string name="clip_annotation_back" formatted="false">Nazaj na besedilo in glas</string>
+    <string name="clip_editor_play" formatted="false">Predvajaj</string>
+    <string name="clip_editor_pause" formatted="false">Premor</string>
+    <string name="clip_editor_clips" formatted="false">Posnetki</string>
+    <string name="clip_editor_trimStart" formatted="false">Začetek posnetka</string>
+    <string name="clip_editor_trimEnd" formatted="false">Konec posnetka</string>
+    <string name="clip_editor_startAt" formatted="false">Začetek pri {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Konec pri {time}</string>
+    <string name="clip_editor_tools" formatted="false">Uredi posnetek</string>
+    <string name="clip_editor_split" formatted="false">Razdeli</string>
+    <string name="clip_editor_earlier" formatted="false">Prej</string>
+    <string name="clip_editor_later" formatted="false">Pozneje</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Hitrost tega posnetka</string>
+    <string name="clip_editor_clip" formatted="false">Posnetek {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Posnetek {n} od {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Dodaj videoposnetek iz galerije</string>
+    <string name="clip_editor_tooShort" formatted="false">Ta izbor je prekratek.</string>
+    <string name="clip_editor_splitHint" formatted="false">Tapnite znotraj posnetka, da izberete, kje ga razdeliti.</string>
+    <string name="clip_editor_deleted" formatted="false">Posnetek {n} izbrisan</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Pri hitrosti {speed} bi bil videoposnetek daljši od {max} s. Najprej skrajšajte posnetek.</string>
+    <string name="clip_editor_tooLong" formatted="false">Videoposnetek bi bil daljši od {max} s. Najprej skrajšajte posnetek.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Slog · posnetek {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Slog uporabljen za vse posnetke</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Glasba odstranjena</string>
+    <string name="clip_editor_redo" formatted="false">Ponovi</string>
+    <string name="clip_editor_film" formatted="false">Celoten videoposnetek</string>
+    <string name="clip_editor_duplicated" formatted="false">Posnetek podvojen</string>
+    <string name="clip_text" formatted="false">Besedilo</string>
+    <string name="clip_text_add" formatted="false">Dodaj besedilo</string>
+    <string name="clip_text_edit" formatted="false">Uredi</string>
+    <string name="clip_text_remove" formatted="false">Izbriši besedilo</string>
+    <string name="clip_text_placeholder" formatted="false">Vnesite besedilo</string>
+    <string name="clip_text_style" formatted="false">Slog besedila</string>
+    <string name="clip_text_color" formatted="false">Barva besedila</string>
+    <string name="clip_text_target" formatted="false">Barva za urejanje</string>
+    <string name="clip_text_letters" formatted="false">Črke</string>
+    <string name="clip_text_custom" formatted="false">Barva po meri</string>
+    <string name="clip_text_plain" formatted="false">Navadno</string>
+    <string name="clip_text_box" formatted="false">Polje</string>
+    <string name="clip_text_outline" formatted="false">Obroba</string>
+    <string name="clip_sticker" formatted="false">Nalepka</string>
+    <string name="clip_overlay_tools" formatted="false">Uredi besedilo ali nalepko</string>
+    <string name="clip_overlay_hint" formatted="false">Povlecite za premik · uporabite dva prsta za velikost in vrtenje · čas nastavite spodaj</string>
+    <string name="clip_overlay_removed" formatted="false">Odstranjeno</string>
+    <string name="clip_voice" formatted="false">Glas</string>
+    <string name="clip_voice_recording" formatted="false">Snemanje … tapnite za ustavitev</string>
+    <string name="clip_voice_denied" formatted="false">Za snemanje glasovnega komentarja dovolite mikrofon za to spletno mesto.</string>
+    <string name="clip_voice_failed" formatted="false">Glasovnega komentarja ni bilo mogoče posneti.</string>
+    <string name="clip_voice_added" formatted="false">Glasovni komentar dodan</string>
+    <string name="clip_voice_remove" formatted="false">Izbriši glasovni komentar</string>
+    <string name="clip_voice_removed" formatted="false">Glasovni komentar odstranjen</string>
+    <string name="clip_volume" formatted="false">Glasnost</string>
+    <string name="clip_volume_mute" formatted="false">Izklopi zvok posnetka</string>
+    <string name="clip_volume_unmute" formatted="false">Vklopi zvok posnetka</string>
+    <string name="clip_volume_muted" formatted="false">izklopljen zvok</string>
+    <string name="clip_volume_all" formatted="false">Glasnost velja za vse posnetke</string>
+    <string name="clip_frame" formatted="false">Okvir</string>
+    <string name="clip_frame_zoom" formatted="false">Povečava</string>
+    <string name="clip_frame_rotate" formatted="false">Zavrti za 90°</string>
+    <string name="clip_frame_reset" formatted="false">Ponastavi</string>
+    <string name="clip_frame_hint" formatted="false">Povlecite sliko za premik · razmaknite prsta za povečavo</string>
+    <string name="clip_freeze" formatted="false">Zamrzni</string>
+    <string name="clip_freeze_added" formatted="false">Zamrznjeni kader dodan</string>
+    <string name="clip_freeze_failed" formatted="false">Zamrznjenega kadra ni bilo mogoče ustvariti.</string>
+    <string name="clip_duplicate" formatted="false">Podvoji</string>
+    <string name="clip_music_synced" formatted="false">Rezi so premaknjeni na ritem</string>
+    <string name="clip_panel_syncBeats" formatted="false">Reži v ritmu</string>
+    <string name="clip_export_title" formatted="false">Ustvarjanje videa</string>
+    <string name="clip_export_keepOpen" formatted="false">Aplikacije ne zapirajte.</string>
+    <string name="clip_export_cancelled" formatted="false">Izvoz preklican.</string>
+    <string name="clip_export_failed" formatted="false">Izvoz ni uspel. {reason} Vaši posnetki so ohranjeni.</string>
+    <string name="clip_export_empty" formatted="false">Časovnica je prazna.</string>
+    <string name="clip_export_missing" formatted="false">Posnetek manjka ali je prazen.</string>
+    <string name="clip_export_noVideo" formatted="false">Ta brskalnik ne more ustvariti videa MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Ta brskalnik ne more izvoziti zvoka v MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Ta brskalnik ne more prebrati enega od posnetkov.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Ta brskalnik ne more prebrati zvoka enega od posnetkov.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Ta brskalnik ne more prebrati glasbe.</string>
+    <string name="clip_export_emptyResult" formatted="false">Izvoz je prazen.</string>
+    <string name="clip_result_video" formatted="false">Dokončani video</string>
+    <string name="clip_result_back" formatted="false">Nazaj na urejanje</string>
+    <string name="clip_result_title" formatted="false">Vaš video je pripravljen</string>
+    <string name="clip_result_share" formatted="false">Deli</string>
+    <string name="clip_result_save" formatted="false">Shrani</string>
+    <string name="clip_result_new" formatted="false">Nov video</string>
+    <string name="clip_result_saving" formatted="false">Shranjevanje videa.</string>
+    <string name="clip_result_shareFailed" formatted="false">Deljenje ni uspelo.</string>
+    <string name="clip_result_newTitle" formatted="false">Začnem nov videoposnetek?</string>
+    <string name="clip_result_newText" formatted="false">Posnetki tega videa bodo zavrženi. Če jih želite obobdržati, ga najprej shranite ali delite.</string>
+    <string name="clip_nostr_action" formatted="false">Objavi video</string>
+    <string name="clip_nostr_change" formatted="false">Spremeni povezavo</string>
+    <string name="clip_nostr_resume" formatted="false">Nadaljuj s shranjeno povezavo</string>
+    <string name="clip_nostr_disconnect" formatted="false">Prekini shranjeno sejo</string>
+    <string name="clip_nostr_disconnected" formatted="false">Povezava je odstranjena. Zdaj se lahko znova prijavite.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Razširitev brskalnika</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Prijavite se s podpisnikom, nameščenim v tem brskalniku.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Uporabi razširitev brskalnika</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} nima strežnika za objavljanje. Dodajte relay za pisanje v svoji aplikaciji Nostr in nato znova odprite to stran.</string>
+    <string name="clip_nostr_destinations" formatted="false">Podrobnosti strežnika</string>
+    <string name="clip_nostr_outbox" formatted="false">Relayi za pisanje (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Relayi za branje (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Ni nastavljeno</string>
+    <string name="clip_nostr_addTag" formatted="false">Dodaj</string>
+    <string name="clip_nostr_removeTag" formatted="false">Odstrani oznako {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Povezava Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Prijava s povezavo</string>
+    <string name="clip_nostr_advanced" formatted="false">Napredna prijava</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Prijava z Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Skenirajte kodo QR s svojo podpisno aplikacijo.</string>
+    <string name="clip_nostr_qr" formatted="false">Koda QR za Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Odpri podpisno aplikacijo</string>
+    <string name="clip_nostr_copy" formatted="false">Kopiraj povezavo za povezavo</string>
+    <string name="clip_nostr_pairLink" formatted="false">Povezava Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Povezava je kopirana. Odprite jo v svoji podpisni aplikaciji.</string>
+    <string name="clip_nostr_auth" formatted="false">Odpri odobritev v brskalniku</string>
+    <string name="clip_nostr_connecting" formatted="false">Povezovanje …</string>
+    <string name="clip_nostr_finding" formatted="false">Iskanje vašega profila in strežnikov za nalaganje …</string>
+    <string name="clip_nostr_account" formatted="false">Prijavljeni kot {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} nima strežnika za nalaganje. Dodajte strežnik Blossom v svoji aplikaciji Nostr in nato znova odprite to stran.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Povezava z razširitvijo brskalnika ni uspela. Prijavite se lahko tudi s kodo QR.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Prijava ni uspela. Znova skenirajte kodo QR ali preverite povezavo.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Naslov</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Vnesite naslov videoposnetka.</string>
+    <string name="clip_nostr_description" formatted="false">Opis (neobvezno)</string>
+    <string name="clip_nostr_tags" formatted="false">Oznake (neobvezno)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">npr. Potovanja</string>
+    <string name="clip_nostr_public" formatted="false">Z nalaganjem se vaš videoposnetek javno deli na Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Objavi</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Dodaj opozorilo o vsebini</string>
+    <string name="clip_nostr_warningReason" formatted="false">Razlog za opozorilo (neobvezno)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Nastavi potek veljavnosti objave</string>
+    <string name="clip_nostr_expiration" formatted="false">Poteče</string>
+    <string name="clip_nostr_oneDay" formatted="false">Čez 24 ur</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Čez 7 dni</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Čez 30 dni</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Čez 90 dni</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Objava poteče. Videodatoteka ostane na strežniku za nalaganje.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Čakanje na podpis …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Objavljanje …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Cilji nalaganja</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· izbrano: {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Priprava datoteke …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Čakanje na odobritev nalaganja. Preverite aplikacijo za podpisovanje ali razširitev brskalnika.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Zahteve ni bilo mogoče poslati v vašo aplikacijo za podpisovanje. Nobeden od povezanih relayev je ni sprejel.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Časovna omejitev za odobritev nalaganja je potekla. Odprite aplikacijo za podpisovanje in poskusite znova.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Odobritve nalaganja ni bilo mogoče podpisati. Preverite dovoljenja v aplikaciji za podpisovanje.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Povezovanje s strežnikom za nalaganje …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Predogledna slika</string>
+    <string name="clip_nostr_videoFile" formatted="false">Videoposnetek</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Napaka strežnika ali zavrnitev (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Povezava ni uspela. Strežnik je morda nedosegljiv ali blokira nalaganja iz tega brskalnika.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Znotraj časovne omejitve ni bilo odziva ali napredka.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Brskalnik je prekinil prenos. Pustite zaslon prižgan in ostanite na tej strani, nato poskusite znova.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Končna točka za nalaganje je preusmerila zahtevo.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Odziva strežnika ni bilo mogoče potrditi kot potrditev nalaganja.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Nalaganje videa</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Nalaganje predogledne slike</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Čakanje na potrditev strežnika …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Še približno {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Odobrite podpis v svoji aplikaciji ali razširitvi brskalnika.</string>
+    <string name="clip_nostr_publishing" formatted="false">Pošiljanje objave na releje …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Nalaganje ni uspelo. Poskusite znova.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Odobritev podpisa je potekla. Odprite aplikacijo za podpisovanje in poskusite znova. Naloženi video je ohranjen.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Objave ni bilo mogoče podpisati. Poskusite znova z naloženim videom.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Objave ni bilo mogoče objaviti. Poskusite znova z naloženim videom.</string>
+    <string name="clip_nostr_published" formatted="false">Video objavljen</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Vaša objava je dosegla {count} relejev in je vidna v NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Oglejte si v NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Končano</string>
+    <string name="clip_nostr_unavailable" formatted="false">Strani za objavo ni bilo mogoče odpreti.</string>
+    <string name="clip_panel_all" formatted="false">Uporabi za vse</string>
+    <string name="clip_panel_strength" formatted="false">Intenzivnost</string>
+    <string name="clip_panel_exposure" formatted="false">Osvetlitev</string>
+    <string name="clip_panel_listen" formatted="false">Predvajaj skladbo</string>
+    <string name="clip_panel_stopListening" formatted="false">Ustavi predvajanje</string>
+    <string name="clip_panel_replace" formatted="false">Zamenjaj</string>
+    <string name="clip_panel_removeMusic" formatted="false">Odstrani glasbo</string>
+    <string name="clip_panel_musicStart" formatted="false">Začetna točka v skladbi</string>
+    <string name="clip_panel_startAt" formatted="false">Začne se pri {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">povlecite za premik</string>
+    <string name="clip_panel_original" formatted="false">Izvirni zvok</string>
+    <string name="clip_panel_pickSong" formatted="false">Izberi skladbo</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A ali WAV iz vaših datotek.</string>
+    <string name="clip_look_normal" formatted="false">Običajno</string>
+    <string name="clip_look_vivid" formatted="false">Živahno</string>
+    <string name="clip_look_dusk" formatted="false">Somrak</string>
+    <string name="clip_look_warm" formatted="false">Toplo</string>
+    <string name="clip_look_cool" formatted="false">Hladno</string>
+    <string name="clip_look_pastel" formatted="false">Pastelno</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Č&amp;B</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB razcep</string>
+    <string name="clip_look_duotone" formatted="false">Duoton</string>
+    <string name="clip_text_tabFont" formatted="false">Pisava</string>
+    <string name="clip_text_tabColor" formatted="false">Barva</string>
+    <string name="clip_text_tabStyle" formatted="false">Slog</string>
+    <string name="clip_text_tabBlend" formatted="false">Mešanje</string>
+    <string name="clip_text_tabMotion" formatted="false">Gibanje</string>
+    <string name="clip_text_bgColor" formatted="false">Ozadje</string>
+    <string name="clip_text_opacity" formatted="false">Neprosojnost</string>
+    <string name="clip_text_highlighter" formatted="false">Marker</string>
+    <string name="clip_text_neon" formatted="false">Neon</string>
+    <string name="clip_text_frosted" formatted="false">Matirano</string>
+    <string name="clip_blend_normal" formatted="false">Običajno</string>
+    <string name="clip_blend_difference" formatted="false">Razlika</string>
+    <string name="clip_blend_exclusion" formatted="false">Izključitev</string>
+    <string name="clip_blend_overlay" formatted="false">Prekrivanje</string>
+    <string name="clip_blend_screen" formatted="false">Zaslon</string>
+    <string name="clip_blend_multiply" formatted="false">Množenje</string>
+    <string name="clip_blend_hint" formatted="false">Razlika in izključitev obrneta barve glede na video za besedilom.</string>
+    <string name="clip_anim_none" formatted="false">Brez</string>
+    <string name="clip_anim_pop" formatted="false">Pop</string>
+    <string name="clip_anim_fade" formatted="false">Pojemanje</string>
+    <string name="clip_anim_slide_up" formatted="false">Drsenje navzgor</string>
+    <string name="clip_anim_typewriter" formatted="false">Pisalni stroj</string>
+    <string name="clip_overlay_image" formatted="false">Slika</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Slike ni bilo mogoče naložiti.</string>
+    <string name="clip_overlay_effects" formatted="false">Učinki</string>
+    <string name="clip_keyframe_add" formatted="false">Ključni okvir</string>
+    <string name="clip_keyframe_remove" formatted="false">Izbriši KO</string>
+    <string name="clip_keyframe_prev" formatted="false">Prejšnji ključni okvir</string>
+    <string name="clip_keyframe_next" formatted="false">Naslednji ključni okvir</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Počisti vse ključne okvirje</string>
+    <string name="clip_keyframe_cleared" formatted="false">Ključne sličice so izbrisane</string>
+    <string name="clip_layer_forward" formatted="false">Naprej</string>
+    <string name="clip_layer_backward" formatted="false">Nazaj</string>
+</resources>

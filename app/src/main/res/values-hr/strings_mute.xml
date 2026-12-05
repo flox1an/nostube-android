@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Više radnji</string>
+    <string name="channel_mute">Utišaj</string>
+    <string name="channel_unmute">Poništi utišavanje</string>
+    <string name="channel_mute_title">Utišati %1$s?</string>
+    <string name="channel_mute_body">Više nećeš vidjeti videozapise, shortse ni komentare ovog kanala. Tvoj popis utišanih objavljuje se na Nostru, pa ga poštuju i druge aplikacije.</string>
+    <string name="channel_muted_notice">Utišao si ovaj kanal. Njegovi su videozapisi skriveni u tvojim feedovima.</string>
+    <string name="channel_cancel">Odustani</string>
+    <string name="main_muted">Kanal utišan</string>
+    <string name="main_unmuted">Utišavanje poništeno</string>
+    <string name="main_mute_failed">Popis utišanih nije moguće ažurirati. Pokušaj ponovno.</string>
+</resources>

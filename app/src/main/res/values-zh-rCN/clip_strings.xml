@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">相机</string>
+    <string name="clip_camera_unavailable" formatted="false">相机不可用</string>
+    <string name="clip_camera_retry" formatted="false">重试</string>
+    <string name="clip_camera_denied" formatted="false">请在浏览器设置中允许此网站使用相机和麦克风。你仍可从相册上传视频。</string>
+    <string name="clip_camera_failed" formatted="false">无法启动相机。请关闭其他正在使用相机的应用后重试。</string>
+    <string name="clip_camera_length" formatted="false">视频时长</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">舍弃所有拍摄片段</string>
+    <string name="clip_camera_flip" formatted="false">翻转镜头</string>
+    <string name="clip_camera_recordSpeed" formatted="false">录制速度</string>
+    <string name="clip_camera_upload" formatted="false">上传</string>
+    <string name="clip_camera_record" formatted="false">录制</string>
+    <string name="clip_camera_stop" formatted="false">停止录制</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">取消倒计时</string>
+    <string name="clip_camera_deleteLast" formatted="false">删除上一片段</string>
+    <string name="clip_camera_toEditor" formatted="false">继续编辑</string>
+    <string name="clip_camera_hint" formatted="false">点击或长按 · 滑动切换滤镜</string>
+    <string name="clip_camera_recording" formatted="false">录制中</string>
+    <string name="clip_camera_saved" formatted="false">片段 {n} 已保存</string>
+    <string name="clip_camera_startFailed" formatted="false">无法开始录制。</string>
+    <string name="clip_camera_saveFailed" formatted="false">无法保存录制内容。</string>
+    <string name="clip_camera_timerOn" formatted="false">定时拍摄：{n} 秒</string>
+    <string name="clip_camera_timerOff" formatted="false">定时拍摄已关闭</string>
+    <string name="clip_camera_musicTip" formatted="false">提示：录制时请佩戴耳机，避免音乐被重复录入。</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">删除上一片段？</string>
+    <string name="clip_camera_deleteLastText" formatted="false">上一个录制的片段（{length}）将被删除。</string>
+    <string name="clip_camera_restartTitle" formatted="false">重新开始？</string>
+    <string name="clip_camera_restartText" formatted="false">此视频的所有片段都将被舍弃。</string>
+    <string name="clip_camera_exposure" formatted="false">曝光</string>
+    <string name="clip_speed" formatted="false">速度</string>
+    <string name="clip_filter" formatted="false">滤镜</string>
+    <string name="clip_style" formatted="false">风格</string>
+    <string name="clip_style_colour" formatted="false">色彩</string>
+    <string name="clip_style_motion" formatted="false">动态</string>
+    <string name="clip_style_template" formatted="false">模板</string>
+    <string name="clip_style_templateHint" formatted="false">一键设置色彩和动态效果，所有设置均可调整。</string>
+    <string name="clip_motion_none" formatted="false">无</string>
+    <string name="clip_motion_zoomin" formatted="false">放大</string>
+    <string name="clip_motion_zoomout" formatted="false">缩小</string>
+    <string name="clip_motion_shake" formatted="false">抖动</string>
+    <string name="clip_motion_glitch" formatted="false">故障</string>
+    <string name="clip_motion_flash" formatted="false">闪光</string>
+    <string name="clip_motion_whip" formatted="false">甩镜</string>
+    <string name="clip_motion_blur" formatted="false">模糊</string>
+    <string name="clip_motion_punch" formatted="false">冲击</string>
+    <string name="clip_motion_pulse" formatted="false">脉冲</string>
+    <string name="clip_motion_swing" formatted="false">摇摆</string>
+    <string name="clip_motion_slide" formatted="false">滑入</string>
+    <string name="clip_motion_drop" formatted="false">落入</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">色差</string>
+    <string name="clip_motion_pixelate" formatted="false">像素化</string>
+    <string name="clip_motion_strobe" formatted="false">频闪</string>
+    <string name="clip_transition_title" formatted="false">转场</string>
+    <string name="clip_transition_hint" formatted="false">转场播放时，片段会短暂重叠。</string>
+    <string name="clip_transition_none" formatted="false">直接切换</string>
+    <string name="clip_transition_whip" formatted="false">甩镜</string>
+    <string name="clip_transition_slide" formatted="false">滑动</string>
+    <string name="clip_transition_zoom" formatted="false">缩放</string>
+    <string name="clip_transition_dissolve" formatted="false">溶解</string>
+    <string name="clip_transition_flash" formatted="false">闪光</string>
+    <string name="clip_transition_glitch" formatted="false">故障</string>
+    <string name="clip_template_clean" formatted="false">简洁</string>
+    <string name="clip_template_flash" formatted="false">闪光</string>
+    <string name="clip_template_whip" formatted="false">甩镜</string>
+    <string name="clip_template_shake" formatted="false">抖动</string>
+    <string name="clip_timer" formatted="false">定时</string>
+    <string name="clip_music" formatted="false">音乐</string>
+    <string name="clip_music_add" formatted="false">添加音乐</string>
+    <string name="clip_delete" formatted="false">删除</string>
+    <string name="clip_discard" formatted="false">舍弃</string>
+    <string name="clip_cancel" formatted="false">取消</string>
+    <string name="clip_done" formatted="false">完成</string>
+    <string name="clip_import_unreadable" formatted="false">无法读取：{names}</string>
+    <string name="clip_import_tooLong" formatted="false">视频最长为 {max} 秒，超出部分已被截去。</string>
+    <string name="clip_music_unreadable" formatted="false">无法读取此音频文件，请尝试 MP3、M4A 或 WAV。</string>
+    <string name="clip_editor" formatted="false">编辑</string>
+    <string name="clip_editor_moreClips" formatted="false">继续录制片段</string>
+    <string name="clip_editor_undo" formatted="false">撤销</string>
+    <string name="clip_editor_next" formatted="false">下一步</string>
+    <string name="clip_annotation_title" formatted="false">文字与配音</string>
+    <string name="clip_annotation_export" formatted="false">导出</string>
+    <string name="clip_annotation_position" formatted="false">播放位置</string>
+    <string name="clip_annotation_elements" formatted="false">元素（{count}）</string>
+    <string name="clip_annotation_empty" formatted="false">添加文字、贴纸或配音。</string>
+    <string name="clip_annotation_start" formatted="false">元素开始</string>
+    <string name="clip_annotation_end" formatted="false">元素结束</string>
+    <string name="clip_annotation_tools" formatted="false">编辑元素</string>
+    <string name="clip_annotation_back" formatted="false">返回文字与配音</string>
+    <string name="clip_editor_play" formatted="false">播放</string>
+    <string name="clip_editor_pause" formatted="false">暂停</string>
+    <string name="clip_editor_clips" formatted="false">片段</string>
+    <string name="clip_editor_trimStart" formatted="false">片段起点</string>
+    <string name="clip_editor_trimEnd" formatted="false">片段终点</string>
+    <string name="clip_editor_startAt" formatted="false">从 {time} 开始</string>
+    <string name="clip_editor_endAt" formatted="false">在 {time} 结束</string>
+    <string name="clip_editor_tools" formatted="false">编辑片段</string>
+    <string name="clip_editor_split" formatted="false">分割</string>
+    <string name="clip_editor_earlier" formatted="false">前移</string>
+    <string name="clip_editor_later" formatted="false">后移</string>
+    <string name="clip_editor_clipSpeed" formatted="false">此片段的速度</string>
+    <string name="clip_editor_clip" formatted="false">片段 {n}，{length}</string>
+    <string name="clip_editor_clipOf" formatted="false">片段 {n} / {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">从相册添加视频</string>
+    <string name="clip_editor_tooShort" formatted="false">所选部分太短。</string>
+    <string name="clip_editor_splitHint" formatted="false">点击片段选择分割位置。</string>
+    <string name="clip_editor_deleted" formatted="false">片段 {n} 已删除</string>
+    <string name="clip_editor_speedTooLong" formatted="false">以 {speed} 播放时视频将超过 {max} 秒，请先裁剪片段。</string>
+    <string name="clip_editor_tooLong" formatted="false">这样会使视频超过 {max} 秒，请先裁剪片段。</string>
+    <string name="clip_editor_styleTitle" formatted="false">风格 · 片段 {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">风格已应用到所有片段</string>
+    <string name="clip_editor_musicRemoved" formatted="false">音乐已移除</string>
+    <string name="clip_editor_redo" formatted="false">重做</string>
+    <string name="clip_editor_film" formatted="false">整个视频</string>
+    <string name="clip_editor_duplicated" formatted="false">片段已复制</string>
+    <string name="clip_text" formatted="false">文字</string>
+    <string name="clip_text_add" formatted="false">添加文字</string>
+    <string name="clip_text_edit" formatted="false">编辑</string>
+    <string name="clip_text_remove" formatted="false">删除文字</string>
+    <string name="clip_text_placeholder" formatted="false">输入文字</string>
+    <string name="clip_text_style" formatted="false">文字样式</string>
+    <string name="clip_text_color" formatted="false">文字颜色</string>
+    <string name="clip_text_target" formatted="false">要编辑的颜色</string>
+    <string name="clip_text_letters" formatted="false">文字</string>
+    <string name="clip_text_custom" formatted="false">自定义颜色</string>
+    <string name="clip_text_plain" formatted="false">纯文字</string>
+    <string name="clip_text_box" formatted="false">背景框</string>
+    <string name="clip_text_outline" formatted="false">描边</string>
+    <string name="clip_sticker" formatted="false">贴纸</string>
+    <string name="clip_overlay_tools" formatted="false">编辑文字或贴纸</string>
+    <string name="clip_overlay_hint" formatted="false">拖动以移动 · 双指缩放或旋转 · 在下方设置时间</string>
+    <string name="clip_overlay_removed" formatted="false">已移除</string>
+    <string name="clip_voice" formatted="false">配音</string>
+    <string name="clip_voice_recording" formatted="false">录制中…点击停止</string>
+    <string name="clip_voice_denied" formatted="false">请允许此网站使用麦克风以录制配音。</string>
+    <string name="clip_voice_failed" formatted="false">无法录制配音。</string>
+    <string name="clip_voice_added" formatted="false">配音已添加</string>
+    <string name="clip_voice_remove" formatted="false">删除配音</string>
+    <string name="clip_voice_removed" formatted="false">配音已移除</string>
+    <string name="clip_volume" formatted="false">音量</string>
+    <string name="clip_volume_mute" formatted="false">将片段静音</string>
+    <string name="clip_volume_unmute" formatted="false">取消片段静音</string>
+    <string name="clip_volume_muted" formatted="false">已静音</string>
+    <string name="clip_volume_all" formatted="false">音量已应用到所有片段</string>
+    <string name="clip_frame" formatted="false">画面</string>
+    <string name="clip_frame_zoom" formatted="false">缩放</string>
+    <string name="clip_frame_rotate" formatted="false">旋转 90°</string>
+    <string name="clip_frame_reset" formatted="false">重置</string>
+    <string name="clip_frame_hint" formatted="false">拖动画面以移动 · 双指缩放</string>
+    <string name="clip_freeze" formatted="false">定格</string>
+    <string name="clip_freeze_added" formatted="false">定格画面已添加</string>
+    <string name="clip_freeze_failed" formatted="false">无法创建定格画面。</string>
+    <string name="clip_duplicate" formatted="false">复制</string>
+    <string name="clip_music_synced" formatted="false">剪辑点已对齐节拍</string>
+    <string name="clip_panel_syncBeats" formatted="false">按节拍剪辑</string>
+    <string name="clip_export_title" formatted="false">正在生成视频</string>
+    <string name="clip_export_keepOpen" formatted="false">请保持应用打开。</string>
+    <string name="clip_export_cancelled" formatted="false">导出已取消。</string>
+    <string name="clip_export_failed" formatted="false">导出失败。{reason} 你的片段已保留。</string>
+    <string name="clip_export_empty" formatted="false">时间轴为空。</string>
+    <string name="clip_export_missing" formatted="false">录制内容丢失或为空。</string>
+    <string name="clip_export_noVideo" formatted="false">此浏览器无法生成 MP4 视频。</string>
+    <string name="clip_export_noAudio" formatted="false">此浏览器无法将声音导出到 MP4。</string>
+    <string name="clip_export_clipUnreadable" formatted="false">此浏览器无法读取其中一个片段。</string>
+    <string name="clip_export_soundUnreadable" formatted="false">此浏览器无法读取其中一个片段的声音。</string>
+    <string name="clip_export_musicUnreadable" formatted="false">此浏览器无法读取音乐。</string>
+    <string name="clip_export_emptyResult" formatted="false">导出结果为空。</string>
+    <string name="clip_result_video" formatted="false">成品视频</string>
+    <string name="clip_result_back" formatted="false">返回编辑</string>
+    <string name="clip_result_title" formatted="false">视频已准备就绪</string>
+    <string name="clip_result_share" formatted="false">分享</string>
+    <string name="clip_result_save" formatted="false">保存</string>
+    <string name="clip_result_new" formatted="false">新建视频</string>
+    <string name="clip_result_saving" formatted="false">正在保存视频。</string>
+    <string name="clip_result_shareFailed" formatted="false">分享失败。</string>
+    <string name="clip_result_newTitle" formatted="false">新建视频？</string>
+    <string name="clip_result_newText" formatted="false">此视频的片段将被舍弃。如需保留，请先保存或分享。</string>
+    <string name="clip_nostr_action" formatted="false">发布视频</string>
+    <string name="clip_nostr_change" formatted="false">更换连接</string>
+    <string name="clip_nostr_resume" formatted="false">使用已保存的连接继续</string>
+    <string name="clip_nostr_disconnect" formatted="false">断开已保存的会话</string>
+    <string name="clip_nostr_disconnected" formatted="false">连接已移除，现在可以重新登录。</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">浏览器扩展</string>
+    <string name="clip_nostr_extensionHint" formatted="false">使用此浏览器中安装的签名工具登录。</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">使用浏览器扩展</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} 没有用于发布的服务器。请在 Nostr 应用中添加写入中继，然后重新打开此页面。</string>
+    <string name="clip_nostr_destinations" formatted="false">服务器详情</string>
+    <string name="clip_nostr_outbox" formatted="false">写入中继（发件箱）</string>
+    <string name="clip_nostr_inbox" formatted="false">读取中继（收件箱）</string>
+    <string name="clip_nostr_none" formatted="false">未配置</string>
+    <string name="clip_nostr_addTag" formatted="false">添加</string>
+    <string name="clip_nostr_removeTag" formatted="false">移除标签 {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker 链接</string>
+    <string name="clip_nostr_connect" formatted="false">使用链接登录</string>
+    <string name="clip_nostr_advanced" formatted="false">高级登录</string>
+    <string name="clip_nostr_signInTitle" formatted="false">使用 Nostr 登录</string>
+    <string name="clip_nostr_scan" formatted="false">使用签名应用扫描二维码。</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect 二维码</string>
+    <string name="clip_nostr_openSigner" formatted="false">打开签名应用</string>
+    <string name="clip_nostr_copy" formatted="false">复制连接链接</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect 链接</string>
+    <string name="clip_nostr_copied" formatted="false">链接已复制，请在签名应用中打开。</string>
+    <string name="clip_nostr_auth" formatted="false">在浏览器中打开授权页面</string>
+    <string name="clip_nostr_connecting" formatted="false">正在连接…</string>
+    <string name="clip_nostr_finding" formatted="false">正在查找你的个人资料和上传服务器…</string>
+    <string name="clip_nostr_account" formatted="false">已登录为 {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} 没有上传服务器。请在 Nostr 应用中添加 Blossom 服务器，然后重新打开此页面。</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">无法连接浏览器扩展，你也可以使用二维码登录。</string>
+    <string name="clip_nostr_connectFailed" formatted="false">无法登录，请重新扫描二维码或检查链接。</string>
+    <string name="clip_nostr_videoTitle" formatted="false">标题</string>
+    <string name="clip_nostr_titleRequired" formatted="false">请为视频添加标题。</string>
+    <string name="clip_nostr_description" formatted="false">描述（可选）</string>
+    <string name="clip_nostr_tags" formatted="false">标签（可选）</string>
+    <string name="clip_nostr_tagsHint" formatted="false">例如：旅行</string>
+    <string name="clip_nostr_public" formatted="false">上传后，你的视频将公开分享到 Nostr。</string>
+    <string name="clip_nostr_submit" formatted="false">发布</string>
+    <string name="clip_nostr_contentWarning" formatted="false">添加内容警告</string>
+    <string name="clip_nostr_warningReason" formatted="false">警告原因（可选）</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">设置帖文过期时间</string>
+    <string name="clip_nostr_expiration" formatted="false">过期时间</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 小时后</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 天后</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 天后</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 天后</string>
+    <string name="clip_nostr_expirationNote" formatted="false">帖文会过期，视频文件仍会保留在上传服务器上。</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">等待签名…</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">正在发布…</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">上传目标</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· 已选择 {count} 个</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">正在准备文件…</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">等待上传授权，请检查签名应用或浏览器扩展。</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">无法向签名应用发送请求，所有已连接的中继均未接受请求。</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">上传授权超时，请打开签名应用后重试。</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">无法签署上传授权，请检查签名应用中的权限。</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">正在连接上传服务器…</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server}（{file}） · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">预览图</string>
+    <string name="clip_nostr_videoFile" formatted="false">视频</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">服务器出错或拒绝请求（HTTP {status}）</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">无法连接。服务器可能无法访问，或禁止此浏览器上传。</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">在时限内未收到响应或没有进度。</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">浏览器中断了传输。请保持屏幕常亮并停留在此页面，然后重试。</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">上传端点重定向了请求。</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">无法确认服务器响应是否为上传确认。</string>
+    <string name="clip_nostr_videoUpload" formatted="false">视频上传</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">正在上传预览图</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">等待服务器确认…</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">大约还需 {time}</string>
+    <string name="clip_nostr_signing" formatted="false">请在应用或浏览器扩展中批准签名。</string>
+    <string name="clip_nostr_publishing" formatted="false">正在向中继发送帖文…</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">上传失败，请重试。</string>
+    <string name="clip_nostr_signTimeout" formatted="false">签名授权超时，请打开签名应用后重试。已上传的视频会保留。</string>
+    <string name="clip_nostr_signFailed" formatted="false">无法签署帖文，你可以使用已上传的视频重试。</string>
+    <string name="clip_nostr_publishFailed" formatted="false">无法发布帖文，你可以使用已上传的视频重试。</string>
+    <string name="clip_nostr_published" formatted="false">视频已发布</string>
+    <string name="clip_nostr_publishedNote" formatted="false">你的帖文已发送至 {count} 个中继，可在 NosTube 中查看。</string>
+    <string name="clip_nostr_view" formatted="false">在 NosTube 中观看</string>
+    <string name="clip_nostr_done" formatted="false">完成</string>
+    <string name="clip_nostr_unavailable" formatted="false">无法打开发布页面。</string>
+    <string name="clip_panel_all" formatted="false">应用到全部</string>
+    <string name="clip_panel_strength" formatted="false">强度</string>
+    <string name="clip_panel_exposure" formatted="false">曝光</string>
+    <string name="clip_panel_listen" formatted="false">播放歌曲</string>
+    <string name="clip_panel_stopListening" formatted="false">停止播放</string>
+    <string name="clip_panel_replace" formatted="false">替换</string>
+    <string name="clip_panel_removeMusic" formatted="false">移除音乐</string>
+    <string name="clip_panel_musicStart" formatted="false">歌曲起点</string>
+    <string name="clip_panel_startAt" formatted="false">从 {time} 开始</string>
+    <string name="clip_panel_moveSection" formatted="false">拖动以移动</string>
+    <string name="clip_panel_original" formatted="false">原声</string>
+    <string name="clip_panel_pickSong" formatted="false">选择歌曲</string>
+    <string name="clip_panel_formats" formatted="false">从文件中选择 MP3、M4A 或 WAV。</string>
+    <string name="clip_look_normal" formatted="false">原始</string>
+    <string name="clip_look_vivid" formatted="false">鲜艳</string>
+    <string name="clip_look_dusk" formatted="false">黄昏</string>
+    <string name="clip_look_warm" formatted="false">暖色</string>
+    <string name="clip_look_cool" formatted="false">冷色</string>
+    <string name="clip_look_pastel" formatted="false">柔彩</string>
+    <string name="clip_look_film" formatted="false">胶片</string>
+    <string name="clip_look_retro" formatted="false">复古</string>
+    <string name="clip_look_mono" formatted="false">黑白</string>
+    <string name="clip_look_noir" formatted="false">黑色电影</string>
+    <string name="clip_look_split" formatted="false">RGB 分离</string>
+    <string name="clip_look_duotone" formatted="false">双色调</string>
+    <string name="clip_text_tabFont" formatted="false">字体</string>
+    <string name="clip_text_tabColor" formatted="false">颜色</string>
+    <string name="clip_text_tabStyle" formatted="false">样式</string>
+    <string name="clip_text_tabBlend" formatted="false">混合</string>
+    <string name="clip_text_tabMotion" formatted="false">动画</string>
+    <string name="clip_text_bgColor" formatted="false">背景</string>
+    <string name="clip_text_opacity" formatted="false">不透明度</string>
+    <string name="clip_text_highlighter" formatted="false">荧光笔</string>
+    <string name="clip_text_neon" formatted="false">霓虹</string>
+    <string name="clip_text_frosted" formatted="false">磨砂</string>
+    <string name="clip_blend_normal" formatted="false">正常</string>
+    <string name="clip_blend_difference" formatted="false">差值</string>
+    <string name="clip_blend_exclusion" formatted="false">排除</string>
+    <string name="clip_blend_overlay" formatted="false">叠加</string>
+    <string name="clip_blend_screen" formatted="false">滤色</string>
+    <string name="clip_blend_multiply" formatted="false">正片叠底</string>
+    <string name="clip_blend_hint" formatted="false">差值和排除会根据文字后方的视频反转颜色。</string>
+    <string name="clip_anim_none" formatted="false">无</string>
+    <string name="clip_anim_pop" formatted="false">弹出</string>
+    <string name="clip_anim_fade" formatted="false">淡入</string>
+    <string name="clip_anim_slide_up" formatted="false">向上滑入</string>
+    <string name="clip_anim_typewriter" formatted="false">打字机</string>
+    <string name="clip_overlay_image" formatted="false">图片</string>
+    <string name="clip_overlay_imageFailed" formatted="false">无法加载此图片。</string>
+    <string name="clip_overlay_effects" formatted="false">特效</string>
+    <string name="clip_keyframe_add" formatted="false">关键帧</string>
+    <string name="clip_keyframe_remove" formatted="false">删除关键帧</string>
+    <string name="clip_keyframe_prev" formatted="false">上一关键帧</string>
+    <string name="clip_keyframe_next" formatted="false">下一关键帧</string>
+    <string name="clip_keyframe_clearAll" formatted="false">清除所有关键帧</string>
+    <string name="clip_keyframe_cleared" formatted="false">关键帧已清除</string>
+    <string name="clip_layer_forward" formatted="false">上移一层</string>
+    <string name="clip_layer_backward" formatted="false">下移一层</string>
+</resources>

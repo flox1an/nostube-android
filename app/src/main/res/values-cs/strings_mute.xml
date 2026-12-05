@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Další akce</string>
+    <string name="channel_mute">Ztlumit</string>
+    <string name="channel_unmute">Zrušit ztlumení</string>
+    <string name="channel_mute_title">Ztlumit %1$s?</string>
+    <string name="channel_mute_body">Neuvidíte už videa, shorts ani komentáře tohoto kanálu. Váš seznam ztlumených se zveřejňuje na Nostru, takže ho respektují i jiné aplikace.</string>
+    <string name="channel_muted_notice">Tento kanál jste ztlumili. Jeho videa jsou ve vašich kanálech skrytá.</string>
+    <string name="channel_cancel">Zrušit</string>
+    <string name="main_muted">Kanál ztlumen</string>
+    <string name="main_unmuted">Ztlumení zrušeno</string>
+    <string name="main_mute_failed">Seznam ztlumených se nepodařilo aktualizovat. Zkuste to znovu.</string>
+</resources>

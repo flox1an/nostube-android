@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Daugiau veiksmų</string>
+    <string name="channel_mute">Nutildyti</string>
+    <string name="channel_unmute">Atšaukti nutildymą</string>
+    <string name="channel_mute_title">Nutildyti %1$s?</string>
+    <string name="channel_mute_body">Nebematysite šio kanalo vaizdo įrašų, trumpų vaizdo įrašų ir komentarų. Jūsų nutildytųjų sąrašas skelbiamas Nostr, todėl jo laikosi ir kitos programėlės.</string>
+    <string name="channel_muted_notice">Nutildėte šį kanalą. Jo vaizdo įrašai jūsų srautuose paslėpti.</string>
+    <string name="channel_cancel">Atšaukti</string>
+    <string name="main_muted">Kanalas nutildytas</string>
+    <string name="main_unmuted">Nutildymas atšauktas</string>
+    <string name="main_mute_failed">Nepavyko atnaujinti nutildytųjų sąrašo. Bandykite dar kartą.</string>
+</resources>

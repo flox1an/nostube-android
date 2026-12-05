@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">更多動作</string>
+    <string name="channel_mute">靜音</string>
+    <string name="channel_unmute">取消靜音</string>
+    <string name="channel_mute_title">要將 %1$s 靜音嗎？</string>
+    <string name="channel_mute_body">你將不會再看到這個頻道的影片、短影音和留言。你的靜音名單會發布到 Nostr，其他用戶端也會遵循。</string>
+    <string name="channel_muted_notice">你已將這個頻道靜音，它的影片不會出現在你的動態中。</string>
+    <string name="channel_cancel">取消</string>
+    <string name="main_muted">已將頻道靜音</string>
+    <string name="main_unmuted">已取消靜音</string>
+    <string name="main_mute_failed">無法更新靜音名單，請再試一次。</string>
+</resources>

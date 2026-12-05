@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Mai multe acțiuni</string>
+    <string name="channel_mute">Ignoră</string>
+    <string name="channel_unmute">Nu mai ignora</string>
+    <string name="channel_mute_title">Ignori %1$s?</string>
+    <string name="channel_mute_body">Nu vei mai vedea videoclipurile, shorts-urile sau comentariile acestui canal. Lista ta de conturi ignorate este publicată pe Nostr, așa că și alte aplicații o respectă.</string>
+    <string name="channel_muted_notice">Ai ignorat acest canal. Videoclipurile lui sunt ascunse în fluxurile tale.</string>
+    <string name="channel_cancel">Anulează</string>
+    <string name="main_muted">Canal ignorat</string>
+    <string name="main_unmuted">Canalul nu mai este ignorat</string>
+    <string name="main_mute_failed">Lista de conturi ignorate nu a putut fi actualizată. Încearcă din nou.</string>
+</resources>

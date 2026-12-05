@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kaamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kaamera pole saadaval</string>
+    <string name="clip_camera_retry" formatted="false">Proovi uuesti</string>
+    <string name="clip_camera_denied" formatted="false">Luba oma brauseri seadetes sellel saidil kaamera ja mikrofoni kasutamine. Videoid saad endiselt galeriist üles laadida.</string>
+    <string name="clip_camera_failed" formatted="false">Kaamerat ei õnnestunud käivitada. Sulge muud rakendused, mis seda kasutavad, ja proovi uuesti.</string>
+    <string name="clip_camera_length" formatted="false">Video pikkus</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">Tühista kõik võtted</string>
+    <string name="clip_camera_flip" formatted="false">Pööra</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Salvestuskiirus</string>
+    <string name="clip_camera_upload" formatted="false">Laadi üles</string>
+    <string name="clip_camera_record" formatted="false">Salvesta</string>
+    <string name="clip_camera_stop" formatted="false">Peata salvestus</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Tühista lugemine</string>
+    <string name="clip_camera_deleteLast" formatted="false">Kustuta viimane klipp</string>
+    <string name="clip_camera_toEditor" formatted="false">Jätka redigeerimisega</string>
+    <string name="clip_camera_hint" formatted="false">Puuduta või hoia all · Filtrite jaoks pühi</string>
+    <string name="clip_camera_recording" formatted="false">Salvestamine</string>
+    <string name="clip_camera_saved" formatted="false">Klipp {n} salvestatud</string>
+    <string name="clip_camera_startFailed" formatted="false">Salvestust ei õnnestunud alustada.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Salvestust ei õnnestunud salvestada.</string>
+    <string name="clip_camera_timerOn" formatted="false">Taimer: {n} sekundit</string>
+    <string name="clip_camera_timerOff" formatted="false">Taimer on väljas</string>
+    <string name="clip_camera_musicTip" formatted="false">Nipp: salvesta kõrvaklappidega, et muusika ei jääks kaks korda peale.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Kustutad viimase klipi?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Viimane salvestatud klipp ({length}) eemaldatakse.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Alustad otsast?</string>
+    <string name="clip_camera_restartText" formatted="false">Kõik selle video klipid tühistatakse.</string>
+    <string name="clip_camera_exposure" formatted="false">Säritus</string>
+    <string name="clip_speed" formatted="false">Kiirus</string>
+    <string name="clip_filter" formatted="false">Filtrid</string>
+    <string name="clip_style" formatted="false">Stiil</string>
+    <string name="clip_style_colour" formatted="false">Värv</string>
+    <string name="clip_style_motion" formatted="false">Liikumine</string>
+    <string name="clip_style_template" formatted="false">Mall</string>
+    <string name="clip_style_templateHint" formatted="false">Värv ja liikumine ühe puudutusega. Kõiki saab hiljem kohandada.</string>
+    <string name="clip_motion_none" formatted="false">Puudub</string>
+    <string name="clip_motion_zoomin" formatted="false">Suumi sisse</string>
+    <string name="clip_motion_zoomout" formatted="false">Suumi välja</string>
+    <string name="clip_motion_shake" formatted="false">Värin</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Sähvatus</string>
+    <string name="clip_motion_whip" formatted="false">Vihin</string>
+    <string name="clip_motion_blur" formatted="false">Hägu</string>
+    <string name="clip_motion_punch" formatted="false">Tõuge</string>
+    <string name="clip_motion_pulse" formatted="false">Puls</string>
+    <string name="clip_motion_swing" formatted="false">Kiik</string>
+    <string name="clip_motion_slide" formatted="false">Libisemine sisse</string>
+    <string name="clip_motion_drop" formatted="false">Kukkumine sisse</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Kroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikseldamine</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskoop</string>
+    <string name="clip_transition_title" formatted="false">Üleminek</string>
+    <string name="clip_transition_hint" formatted="false">Klipid kattuvad hetkeks, kuni lõige mängib.</string>
+    <string name="clip_transition_none" formatted="false">Lõige</string>
+    <string name="clip_transition_whip" formatted="false">Vupsatus</string>
+    <string name="clip_transition_slide" formatted="false">Libisemine</string>
+    <string name="clip_transition_zoom" formatted="false">Suum</string>
+    <string name="clip_transition_dissolve" formatted="false">Hajumine</string>
+    <string name="clip_transition_flash" formatted="false">Sähvatus</string>
+    <string name="clip_transition_glitch" formatted="false">Tõrge</string>
+    <string name="clip_template_clean" formatted="false">Puhas</string>
+    <string name="clip_template_flash" formatted="false">Sähvatused</string>
+    <string name="clip_template_whip" formatted="false">Vupsatus</string>
+    <string name="clip_template_shake" formatted="false">Raputus</string>
+    <string name="clip_timer" formatted="false">Taimer</string>
+    <string name="clip_music" formatted="false">Muusika</string>
+    <string name="clip_music_add" formatted="false">Lisa muusika</string>
+    <string name="clip_delete" formatted="false">Kustuta</string>
+    <string name="clip_discard" formatted="false">Loobu</string>
+    <string name="clip_cancel" formatted="false">Tühista</string>
+    <string name="clip_done" formatted="false">Valmis</string>
+    <string name="clip_import_unreadable" formatted="false">Ei saa lugeda: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Video võib olla kuni {max} sekundit pikk. Ülejäänud osa lõigati ära.</string>
+    <string name="clip_music_unreadable" formatted="false">Seda helifaili ei saa lugeda. Proovi MP3, M4A või WAV.</string>
+    <string name="clip_editor" formatted="false">Muuda</string>
+    <string name="clip_editor_moreClips" formatted="false">Salvesta veel klippe</string>
+    <string name="clip_editor_undo" formatted="false">Võta tagasi</string>
+    <string name="clip_editor_next" formatted="false">Edasi</string>
+    <string name="clip_annotation_title" formatted="false">Tekst ja hääl</string>
+    <string name="clip_annotation_export" formatted="false">Ekspordi</string>
+    <string name="clip_annotation_position" formatted="false">Taasesituse asukoht</string>
+    <string name="clip_annotation_elements" formatted="false">Elemendid ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Lisa tekst, kleebis või jutustus.</string>
+    <string name="clip_annotation_start" formatted="false">Elemendi algus</string>
+    <string name="clip_annotation_end" formatted="false">Elemendi lõpp</string>
+    <string name="clip_annotation_tools" formatted="false">Muuda elementi</string>
+    <string name="clip_annotation_back" formatted="false">Tagasi teksti ja hääle juurde</string>
+    <string name="clip_editor_play" formatted="false">Esita</string>
+    <string name="clip_editor_pause" formatted="false">Paus</string>
+    <string name="clip_editor_clips" formatted="false">Klipid</string>
+    <string name="clip_editor_trimStart" formatted="false">Klipi algus</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klipi lõpp</string>
+    <string name="clip_editor_startAt" formatted="false">Algus: {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Lõpp: {time}</string>
+    <string name="clip_editor_tools" formatted="false">Muuda klippi</string>
+    <string name="clip_editor_split" formatted="false">Poolita</string>
+    <string name="clip_editor_earlier" formatted="false">Varem</string>
+    <string name="clip_editor_later" formatted="false">Hiljem</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Selle klipi kiirus</string>
+    <string name="clip_editor_clip" formatted="false">Klipp {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Klipp {n}/{count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Lisa video galeriist</string>
+    <string name="clip_editor_tooShort" formatted="false">See valik on liiga lühike.</string>
+    <string name="clip_editor_splitHint" formatted="false">Puuduta klipi sees, et valida poolitamise koht.</string>
+    <string name="clip_editor_deleted" formatted="false">Klipp {n} kustutatud</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Kiirusel {speed} oleks video pikem kui {max} sekundit. Kärbi esmalt mõnda klippi.</string>
+    <string name="clip_editor_tooLong" formatted="false">Nii oleks video pikem kui {max} sekundit. Kärbi esmalt mõnda klippi.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stiil · klipp {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Stiil rakendati kõigile klippidele</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Muusika eemaldatud</string>
+    <string name="clip_editor_redo" formatted="false">Tee uuesti</string>
+    <string name="clip_editor_film" formatted="false">Kogu video</string>
+    <string name="clip_editor_duplicated" formatted="false">Klipp dubleeritud</string>
+    <string name="clip_text" formatted="false">Tekst</string>
+    <string name="clip_text_add" formatted="false">Lisa tekst</string>
+    <string name="clip_text_edit" formatted="false">Muuda</string>
+    <string name="clip_text_remove" formatted="false">Kustuta tekst</string>
+    <string name="clip_text_placeholder" formatted="false">Kirjuta midagi</string>
+    <string name="clip_text_style" formatted="false">Teksti stiil</string>
+    <string name="clip_text_color" formatted="false">Teksti värv</string>
+    <string name="clip_text_target" formatted="false">Muudetav värv</string>
+    <string name="clip_text_letters" formatted="false">Tähed</string>
+    <string name="clip_text_custom" formatted="false">Oma värv</string>
+    <string name="clip_text_plain" formatted="false">Lihtne</string>
+    <string name="clip_text_box" formatted="false">Kast</string>
+    <string name="clip_text_outline" formatted="false">Kontuur</string>
+    <string name="clip_sticker" formatted="false">Kleebis</string>
+    <string name="clip_overlay_tools" formatted="false">Muuda teksti või kleebist</string>
+    <string name="clip_overlay_hint" formatted="false">Lohista liigutamiseks · näpista suuruse muutmiseks ja pööramiseks · määra allpool selle aeg</string>
+    <string name="clip_overlay_removed" formatted="false">Eemaldatud</string>
+    <string name="clip_voice" formatted="false">Hääl</string>
+    <string name="clip_voice_recording" formatted="false">Salvestan … puuduta lõpetamiseks</string>
+    <string name="clip_voice_denied" formatted="false">Luba sellel saidil mikrofoni kasutada, et häälkommentaari salvestada.</string>
+    <string name="clip_voice_failed" formatted="false">Häälkommentaari salvestamine ebaõnnestus.</string>
+    <string name="clip_voice_added" formatted="false">Häälkommentaar lisatud</string>
+    <string name="clip_voice_remove" formatted="false">Kustuta häälkommentaar</string>
+    <string name="clip_voice_removed" formatted="false">Häälkommentaar eemaldatud</string>
+    <string name="clip_volume" formatted="false">Helitugevus</string>
+    <string name="clip_volume_mute" formatted="false">Vaigista klipp</string>
+    <string name="clip_volume_unmute" formatted="false">Lõpeta klipi vaigistus</string>
+    <string name="clip_volume_muted" formatted="false">vaigistatud</string>
+    <string name="clip_volume_all" formatted="false">Helitugevus rakendati kõigile klippidele</string>
+    <string name="clip_frame" formatted="false">Kaader</string>
+    <string name="clip_frame_zoom" formatted="false">Suum</string>
+    <string name="clip_frame_rotate" formatted="false">Pööra 90°</string>
+    <string name="clip_frame_reset" formatted="false">Lähtesta</string>
+    <string name="clip_frame_hint" formatted="false">Lohista pilti, et seda liigutada · suumimiseks pigista sõrmedega</string>
+    <string name="clip_freeze" formatted="false">Külmuta</string>
+    <string name="clip_freeze_added" formatted="false">Külmkaader lisatud</string>
+    <string name="clip_freeze_failed" formatted="false">Külmkaadri loomine ebaõnnestus.</string>
+    <string name="clip_duplicate" formatted="false">Dubleeri</string>
+    <string name="clip_music_synced" formatted="false">Lõiked viidi taktiga kokku</string>
+    <string name="clip_panel_syncBeats" formatted="false">Lõika taktis</string>
+    <string name="clip_export_title" formatted="false">Video loomine</string>
+    <string name="clip_export_keepOpen" formatted="false">Hoia rakendus avatuna.</string>
+    <string name="clip_export_cancelled" formatted="false">Eksport tühistati.</string>
+    <string name="clip_export_failed" formatted="false">Eksport ebaõnnestus. {reason} Sinu klipid on alles.</string>
+    <string name="clip_export_empty" formatted="false">Ajajoon on tühi.</string>
+    <string name="clip_export_missing" formatted="false">Salvestus puudub või on tühi.</string>
+    <string name="clip_export_noVideo" formatted="false">See brauser ei saa MP4-videot luua.</string>
+    <string name="clip_export_noAudio" formatted="false">See brauser ei saa heli MP4-sse eksportida.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">See brauser ei saa ühte klippidest lugeda.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">See brauser ei saa ühe klipi heli lugeda.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">See brauser ei saa muusikat lugeda.</string>
+    <string name="clip_export_emptyResult" formatted="false">Eksport on tühi.</string>
+    <string name="clip_result_video" formatted="false">Valmis video</string>
+    <string name="clip_result_back" formatted="false">Tagasi muutmise juurde</string>
+    <string name="clip_result_title" formatted="false">Sinu video on valmis</string>
+    <string name="clip_result_share" formatted="false">Jaga</string>
+    <string name="clip_result_save" formatted="false">Salvesta</string>
+    <string name="clip_result_new" formatted="false">Uus video</string>
+    <string name="clip_result_saving" formatted="false">Video salvestamine.</string>
+    <string name="clip_result_shareFailed" formatted="false">Jagamine ebaõnnestus.</string>
+    <string name="clip_result_newTitle" formatted="false">Alustad uue videoga?</string>
+    <string name="clip_result_newText" formatted="false">Selle video klipid visatakse ära. Kui tahad need alles hoida, salvesta või jaga see enne ära.</string>
+    <string name="clip_nostr_action" formatted="false">Avalda video</string>
+    <string name="clip_nostr_change" formatted="false">Muuda ühendust</string>
+    <string name="clip_nostr_resume" formatted="false">Jätka salvestatud ühendusega</string>
+    <string name="clip_nostr_disconnect" formatted="false">Katkesta salvestatud seanss</string>
+    <string name="clip_nostr_disconnected" formatted="false">Ühendus eemaldatud. Nüüd saad uuesti sisse logida.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Brauserilaiend</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Logi sisse selles brauseris installitud allkirjastajaga.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Kasuta brauserilaiendit</string>
+    <string name="clip_nostr_noOutbox" formatted="false">Kasutajal {name} pole avaldamiseks serverit. Lisa oma Nostr-rakenduses kirjutamise relay ja ava see leht uuesti.</string>
+    <string name="clip_nostr_destinations" formatted="false">Serveri üksikasjad</string>
+    <string name="clip_nostr_outbox" formatted="false">Kirjutamise relayd (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Lugemise relayd (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Seadistamata</string>
+    <string name="clip_nostr_addTag" formatted="false">Lisa</string>
+    <string name="clip_nostr_removeTag" formatted="false">Eemalda silt {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunkeri link</string>
+    <string name="clip_nostr_connect" formatted="false">Logi sisse lingiga</string>
+    <string name="clip_nostr_advanced" formatted="false">Täpsem sisselogimine</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Logi sisse Nostriga</string>
+    <string name="clip_nostr_scan" formatted="false">Skaneeri QR-kood oma allkirjastamisrakendusega.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connecti QR-kood</string>
+    <string name="clip_nostr_openSigner" formatted="false">Ava allkirjastamisrakendus</string>
+    <string name="clip_nostr_copy" formatted="false">Kopeeri ühenduse link</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connecti link</string>
+    <string name="clip_nostr_copied" formatted="false">Link kopeeritud. Ava see oma allkirjastamisrakenduses.</string>
+    <string name="clip_nostr_auth" formatted="false">Ava kinnitus brauseris</string>
+    <string name="clip_nostr_connecting" formatted="false">Ühendan …</string>
+    <string name="clip_nostr_finding" formatted="false">Otsin sinu profiili ja üleslaadimisservereid …</string>
+    <string name="clip_nostr_account" formatted="false">Sisse logitud kasutajana {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">Kasutajal {name} pole üleslaadimisserverit. Lisa oma Nostr-rakenduses Blossom-server ja ava see leht uuesti.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Brauserilaiendiga ühendamine ebaõnnestus. Võid sisse logida ka QR-koodiga.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Sisselogimine ebaõnnestus. Skaneeri QR-kood uuesti või kontrolli oma linki.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Pealkiri</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Lisa oma videole pealkiri.</string>
+    <string name="clip_nostr_description" formatted="false">Kirjeldus (valikuline)</string>
+    <string name="clip_nostr_tags" formatted="false">Sildid (valikuline)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">nt Reisimine</string>
+    <string name="clip_nostr_public" formatted="false">Üleslaadimisel jagatakse sinu videot avalikult Nostris.</string>
+    <string name="clip_nostr_submit" formatted="false">Avalda</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Lisa sisuhoiatus</string>
+    <string name="clip_nostr_warningReason" formatted="false">Hoiatuse põhjus (valikuline)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Määra postitusele aegumine</string>
+    <string name="clip_nostr_expiration" formatted="false">Aegub</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 tunni pärast</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 päeva pärast</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 päeva pärast</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 päeva pärast</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Postitus aegub. Videofail jääb üleslaadimisserverisse.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Ootan allkirja …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Avaldan …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Üleslaadimise sihtkohad</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} valitud</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Valmistan faili ette …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Ootan üleslaadimise kinnitust. Vaata oma allkirjastamisrakendust või brauserilaiendit.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Päringut ei õnnestunud allkirjastamisrakendusele saata. Ükski ühendatud relay ei võtnud seda vastu.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Üleslaadimise kinnitus aegus. Ava oma allkirjastamisrakendus ja proovi uuesti.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Üleslaadimise kinnitust ei õnnestunud allkirjastada. Kontrolli oma allkirjastamisrakenduse õigusi.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Ühendan üleslaadimisserveriga …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Eelvaatepilt</string>
+    <string name="clip_nostr_videoFile" formatted="false">Video</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Serveri viga või keeldumine (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Ühendamine ebaõnnestus. Server võib olla kättesaamatu või blokeerida üleslaadimisi sellest brauserist.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Ajalimiidi jooksul ei tulnud vastust ega edenemist.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Brauser katkestas edastuse. Hoia ekraan sisse lülitatud, jää sellele lehele ja proovi uuesti.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Üleslaadimise lõpp-punkt suunas päringu mujale.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Serveri vastust ei õnnestunud üleslaadimise kinnituseks tuvastada.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Video üleslaadimine</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Eelvaatepildi üleslaadimine</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Ootan serveri kinnitust …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Jäänud umbes {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Kinnita allkiri oma rakenduses või brauserilaiendis.</string>
+    <string name="clip_nostr_publishing" formatted="false">Saadan sinu postitust relay\'dele …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Üleslaadimine ebaõnnestus. Proovi uuesti.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Allkirjastamise kinnitus aegus. Ava oma allkirjastamisrakendus ja proovi uuesti. Üleslaaditud video jääb alles.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Postitust ei õnnestunud allkirjastada. Saad uuesti proovida üleslaaditud videoga.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Postitust ei õnnestunud avaldada. Saad uuesti proovida üleslaaditud videoga.</string>
+    <string name="clip_nostr_published" formatted="false">Video avaldatud</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Sinu postitus jõudis {count} relay\'ni ja on NosTube\'is nähtav.</string>
+    <string name="clip_nostr_view" formatted="false">Vaata NosTube\'is</string>
+    <string name="clip_nostr_done" formatted="false">Valmis</string>
+    <string name="clip_nostr_unavailable" formatted="false">Avaldamislehte ei õnnestunud avada.</string>
+    <string name="clip_panel_all" formatted="false">Rakenda kõigele</string>
+    <string name="clip_panel_strength" formatted="false">Tugevus</string>
+    <string name="clip_panel_exposure" formatted="false">Särituse tase</string>
+    <string name="clip_panel_listen" formatted="false">Esita lugu</string>
+    <string name="clip_panel_stopListening" formatted="false">Peata esitus</string>
+    <string name="clip_panel_replace" formatted="false">Asenda</string>
+    <string name="clip_panel_removeMusic" formatted="false">Eemalda muusika</string>
+    <string name="clip_panel_musicStart" formatted="false">Loo algusaeg</string>
+    <string name="clip_panel_startAt" formatted="false">Algab kell {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">lohista liigutamiseks</string>
+    <string name="clip_panel_original" formatted="false">Algne heli</string>
+    <string name="clip_panel_pickSong" formatted="false">Vali lugu</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A või WAV sinu failidest.</string>
+    <string name="clip_look_normal" formatted="false">Tavaline</string>
+    <string name="clip_look_vivid" formatted="false">Erksad värvid</string>
+    <string name="clip_look_dusk" formatted="false">Videvik</string>
+    <string name="clip_look_warm" formatted="false">Soe</string>
+    <string name="clip_look_cool" formatted="false">Külm</string>
+    <string name="clip_look_pastel" formatted="false">Pastell</string>
+    <string name="clip_look_film" formatted="false">Film</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">Must-valge</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB lahutus</string>
+    <string name="clip_look_duotone" formatted="false">Duotoon</string>
+    <string name="clip_text_tabFont" formatted="false">Font</string>
+    <string name="clip_text_tabColor" formatted="false">Värv</string>
+    <string name="clip_text_tabStyle" formatted="false">Stiil</string>
+    <string name="clip_text_tabBlend" formatted="false">Segamine</string>
+    <string name="clip_text_tabMotion" formatted="false">Liikumine</string>
+    <string name="clip_text_bgColor" formatted="false">Taust</string>
+    <string name="clip_text_opacity" formatted="false">Läbipaistmatus</string>
+    <string name="clip_text_highlighter" formatted="false">Marker</string>
+    <string name="clip_text_neon" formatted="false">Neoon</string>
+    <string name="clip_text_frosted" formatted="false">Härmatis</string>
+    <string name="clip_blend_normal" formatted="false">Tavaline</string>
+    <string name="clip_blend_difference" formatted="false">Erinevus</string>
+    <string name="clip_blend_exclusion" formatted="false">Välistus</string>
+    <string name="clip_blend_overlay" formatted="false">Ülekate</string>
+    <string name="clip_blend_screen" formatted="false">Ekraan</string>
+    <string name="clip_blend_multiply" formatted="false">Korrutamine</string>
+    <string name="clip_blend_hint" formatted="false">Erinevus ja Välistus pööravad teksti taga oleva video värvid ümber.</string>
+    <string name="clip_anim_none" formatted="false">Puudub</string>
+    <string name="clip_anim_pop" formatted="false">Hüpe</string>
+    <string name="clip_anim_fade" formatted="false">Hajumine</string>
+    <string name="clip_anim_slide_up" formatted="false">Liugle üles</string>
+    <string name="clip_anim_typewriter" formatted="false">Kirjutusmasin</string>
+    <string name="clip_overlay_image" formatted="false">Pilt</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Seda pilti ei saanud laadida.</string>
+    <string name="clip_overlay_effects" formatted="false">Efektid</string>
+    <string name="clip_keyframe_add" formatted="false">Võtmekaader</string>
+    <string name="clip_keyframe_remove" formatted="false">Kustuta VK</string>
+    <string name="clip_keyframe_prev" formatted="false">Eelmine võtmekaader</string>
+    <string name="clip_keyframe_next" formatted="false">Järgmine võtmekaader</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Tühjenda kõik võtmekaadrid</string>
+    <string name="clip_keyframe_cleared" formatted="false">Võtmekaadrid eemaldatud</string>
+    <string name="clip_layer_forward" formatted="false">Ettepoole</string>
+    <string name="clip_layer_backward" formatted="false">Tahapoole</string>
+</resources>

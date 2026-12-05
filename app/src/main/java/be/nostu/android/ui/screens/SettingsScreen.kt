@@ -1,0 +1,445 @@
+package be.nostu.android.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import be.nostu.android.R
+import be.nostu.android.NosTubeApplication
+import be.nostu.android.core.nostr.AccountState
+import be.nostu.android.core.nostr.BlossomServerConfig
+import be.nostu.android.core.nostr.Nip19
+import be.nostu.android.core.nostr.NsfwFilterMode
+import be.nostu.android.core.nostr.RelayConfig
+import be.nostu.android.core.nostr.RelayConnectionState
+import be.nostu.android.core.nostr.SignerMode
+import be.nostu.android.core.nostr.SignerManager
+import be.nostu.android.data.local.AppPreferences
+import be.nostu.android.data.local.UserSettings
+import be.nostu.android.player.MediaCacheProvider
+import be.nostu.android.ui.theme.FontSizePreset
+import be.nostu.android.ui.theme.LiveCrimson
+import be.nostu.android.ui.theme.ProjectionVermilion
+import be.nostu.android.ui.theme.RelayAmber
+import be.nostu.android.ui.theme.RelayEmerald
+import be.nostu.android.ui.theme.TabularNumeralStyle
+import be.nostu.android.ui.theme.ThemeMode
+import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(
+    account: AccountState,
+    settings: UserSettings,
+    relayStates: Map<String, RelayConnectionState>,
+    signerManager: SignerManager,
+    preferences: AppPreferences,
+    onLaunchAmberLogin: () -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    var keyInput by remember { mutableStateOf("") }
+    var authError by remember { mutableStateOf<String?>(null) }
+    var newRelayUrl by remember { mutableStateOf("") }
+    var newBlossomUrl by remember { mutableStateOf("") }
+    var nwcInput by remember(settings.nwcUri) { mutableStateOf(settings.nwcUri) }
+    var cacheBytes by remember { mutableLongStateOf(MediaCacheProvider.cacheSizeBytes(context)) }
+    val app = context.applicationContext as NosTubeApplication
+    var thumbCacheBytes by remember { mutableLongStateOf(app.thumbnailCacheSizeBytes()) }
+    var pendingNsfwMode by remember { mutableStateOf<NsfwFilterMode?>(null) }
+
+    Column(modifier = modifier.fillMaxSize()) {
+        TopAppBar(
+            title = { Text(stringResource(R.string.settings_title)) },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                }
+            }
+        )
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 48.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+            // 1. Account & Signer Section
+            Text(stringResource(R.string.settings_account), style = MaterialTheme.typography.titleMedium)
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (account.isLoggedIn) {
+                        Text(
+                            text = stringResource(R.string.settings_signed_in, stringResource(when (account.mode) {
+                                SignerMode.GUEST -> R.string.settings_mode_guest
+                                SignerMode.LOCAL_NSEC -> R.string.settings_mode_local_nsec
+                                SignerMode.AMBER_NIP55 -> R.string.settings_mode_amber_nip55
+                                SignerMode.READ_ONLY_NPUB -> R.string.settings_mode_read_only_npub
+                            })),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = RelayEmerald
+                        )
+                        Text(
+                            text = account.npub ?: Nip19.shortNpub(account.pubkeyHex.orEmpty()),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        OutlinedButton(
+                            onClick = { signerManager.logout() },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.settings_sign_out))
+                        }
+                    } else {
+                        Text(stringResource(R.string.settings_guest_description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                        if (signerManager.isAmberInstalled()) {
+                            Button(
+                                onClick = onLaunchAmberLogin,
+                                colors = ButtonDefaults.buttonColors(containerColor = ProjectionVermilion),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Rounded.Key, null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(R.string.settings_sign_in_amber))
+                            }
+                        }
+
+                        OutlinedTextField(
+                            value = keyInput,
+                            onValueChange = { keyInput = it; authError = null },
+                            label = { Text("nsec1… or npub1…") },
+                            singleLine = true,
+                            visualTransformation = if (keyInput.startsWith("nsec", true)) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        authError?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            Button(
+                                onClick = {
+                                    val res = if (keyInput.trim().startsWith("npub", true)) {
+                                        signerManager.loginReadOnlyNpub(keyInput)
+                                    } else {
+                                        signerManager.loginWithNsecOrHex(keyInput)
+                                    }
+                                    res.onSuccess { keyInput = "" }
+                                        .onFailure { authError = it.message }
+                                },
+                                enabled = keyInput.isNotBlank(),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(stringResource(R.string.settings_sign_in))
+                            }
+                            OutlinedButton(
+                                onClick = { signerManager.loginWithNewKeyPair() },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(stringResource(R.string.settings_create_key))
+                            }
+                        }
+                    }
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 2. Appearance & Playback
+            Text(stringResource(R.string.settings_appearance), style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ThemeMode.entries.forEach { mode ->
+                    FilterChip(
+                        selected = settings.themeMode == mode,
+                        onClick = { scope.launch { preferences.setThemeMode(mode) } },
+                        label = { Text(stringResource(when (mode) {
+                            ThemeMode.SYSTEM -> R.string.settings_theme_system
+                            ThemeMode.DARK -> R.string.settings_theme_dark
+                            ThemeMode.LIGHT -> R.string.settings_theme_light
+                        })) }
+                    )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.settings_text_size), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.settings_text_size_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FontSizePreset.entries.forEach { preset ->
+                        FilterChip(
+                            selected = settings.fontSizePreset == preset,
+                            onClick = { scope.launch { preferences.setFontSizePreset(preset) } },
+                            label = { Text(stringResource(when (preset) {
+                                FontSizePreset.STANDARD -> R.string.settings_size_standard
+                                FontSizePreset.LARGE -> R.string.settings_size_large
+                                FontSizePreset.XLARGE -> R.string.settings_size_extra_large
+                            })) }
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.settings_content_safety), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.settings_content_safety_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NsfwFilterMode.entries.forEach { mode ->
+                        FilterChip(
+                            selected = settings.effectiveNsfwFilter == mode,
+                            onClick = {
+                                if (mode == NsfwFilterMode.HIDE || settings.nsfwAgeConfirmed) {
+                                    scope.launch { preferences.setNsfwFilter(mode) }
+                                } else {
+                                    pendingNsfwMode = mode
+                                }
+                            },
+                            label = { Text(stringResource(when (mode) {
+                                NsfwFilterMode.HIDE -> R.string.settings_nsfw_hide
+                                NsfwFilterMode.WARNING -> R.string.settings_nsfw_warning
+                                NsfwFilterMode.SHOW -> R.string.settings_nsfw_show
+                            })) }
+                        )
+                    }
+                }
+            }
+
+            pendingNsfwMode?.let { targetMode ->
+                AlertDialog(
+                    onDismissRequest = { pendingNsfwMode = null },
+                    title = { Text(stringResource(R.string.settings_age_confirmation)) },
+                    text = { Text(stringResource(R.string.settings_age_confirmation_description)) },
+                    confirmButton = {
+                        Button(onClick = {
+                            scope.launch { preferences.setNsfwFilter(targetMode, ageConfirmed = true) }
+                            pendingNsfwMode = null
+                        }) { Text(stringResource(R.string.settings_age_confirm)) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { pendingNsfwMode = null }) { Text(stringResource(R.string.settings_cancel)) }
+                    }
+                )
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 3. Relays
+            Text(stringResource(R.string.settings_relays_count, settings.relays.size), style = MaterialTheme.typography.titleMedium)
+            settings.relays.forEach { relay ->
+                val st = relayStates[relay.url] ?: RelayConnectionState.DISCONNECTED
+                val dotColor = when (st) {
+                    RelayConnectionState.CONNECTED -> RelayEmerald
+                    RelayConnectionState.CONNECTING -> RelayAmber
+                    RelayConnectionState.ERROR -> LiveCrimson
+                    RelayConnectionState.DISCONNECTED -> MaterialTheme.colorScheme.outline
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(modifier = Modifier.size(9.dp).clip(CircleShape).background(dotColor))
+                    Spacer(Modifier.width(10.dp))
+                    Text(relay.url, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    IconButton(
+                        onClick = {
+                            scope.launch {
+                                preferences.setRelays(settings.relays.filterNot { it.url == relay.url })
+                            }
+                        },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.settings_remove_relay))
+                    }
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = newRelayUrl,
+                    onValueChange = { newRelayUrl = it },
+                    placeholder = { Text("wss://relay.example.com") },
+                    singleLine = true,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = {
+                        val url = newRelayUrl.trim()
+                        if (url.startsWith("wss://")) {
+                            scope.launch {
+                                val updated = settings.relays + RelayConfig(url, url.removePrefix("wss://"))
+                                preferences.setRelays(updated.distinctBy { it.url })
+                                newRelayUrl = ""
+                            }
+                        }
+                    },
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_relay))
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 4. Blossom Servers
+            Text(stringResource(R.string.settings_blossom_servers), style = MaterialTheme.typography.titleMedium)
+            settings.blossomServers.forEach { srv ->
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(srv.url, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    IconButton(
+                        onClick = {
+                            scope.launch {
+                                preferences.setBlossomServers(settings.blossomServers.filterNot { it.url == srv.url })
+                            }
+                        },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.settings_remove_server))
+                    }
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = newBlossomUrl,
+                    onValueChange = { newBlossomUrl = it },
+                    placeholder = { Text("https://blossom.example.com") },
+                    singleLine = true,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = {
+                        val url = newBlossomUrl.trim().trimEnd('/')
+                        if (url.startsWith("https://")) {
+                            scope.launch {
+                                val updated = settings.blossomServers + BlossomServerConfig(url, url.removePrefix("https://"))
+                                preferences.setBlossomServers(updated.distinctBy { it.url })
+                                newBlossomUrl = ""
+                            }
+                        }
+                    },
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_blossom_server))
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 5. NWC Wallet Connect & Disk Cache
+            Text(stringResource(R.string.settings_wallet), style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(
+                value = nwcInput,
+                onValueChange = { nwcInput = it },
+                placeholder = { Text("nostr+walletconnect://…") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedButton(
+                onClick = { scope.launch { preferences.setNwcUri(nwcInput) } }
+            ) {
+                Text(stringResource(R.string.settings_save_wallet))
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            Text(stringResource(R.string.settings_cache), style = MaterialTheme.typography.titleMedium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val mb = cacheBytes / (1024f * 1024f)
+                Text(
+                    text = stringResource(R.string.settings_video_cache, "%.1f".format(mb)),
+                    style = MaterialTheme.typography.bodyMedium.merge(TabularNumeralStyle)
+                )
+                OutlinedButton(
+                    onClick = {
+                        MediaCacheProvider.clearCache(context)
+                        cacheBytes = MediaCacheProvider.cacheSizeBytes(context)
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_clear))
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val thumbMb = thumbCacheBytes / (1024f * 1024f)
+                Text(
+                    text = stringResource(R.string.settings_thumbnail_cache, "%.1f".format(thumbMb)),
+                    style = MaterialTheme.typography.bodyMedium.merge(TabularNumeralStyle)
+                )
+                OutlinedButton(
+                    onClick = {
+                        app.clearThumbnailCache()
+                        thumbCacheBytes = app.thumbnailCacheSizeBytes()
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_clear))
+                }
+            }
+        }
+    }
+}

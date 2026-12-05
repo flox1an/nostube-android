@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Інші дії</string>
+    <string name="channel_mute">Приховати</string>
+    <string name="channel_unmute">Не приховувати</string>
+    <string name="channel_mute_title">Приховати %1$s?</string>
+    <string name="channel_mute_body">Ти більше не бачитимеш відео, shorts і коментарів цього каналу. Твій список прихованих публікується в Nostr, тому інші застосунки теж його враховують.</string>
+    <string name="channel_muted_notice">Ти приховав цей канал. Його відео не показуються у твоїх стрічках.</string>
+    <string name="channel_cancel">Скасувати</string>
+    <string name="main_muted">Канал приховано</string>
+    <string name="main_unmuted">Канал знову видно</string>
+    <string name="main_mute_failed">Не вдалося оновити список прихованих. Спробуй ще раз.</string>
+</resources>

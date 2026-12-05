@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_text_tabFont" formatted="false">Tipo de letra</string>
+    <string name="clip_text_tabColor" formatted="false">Cor</string>
+    <string name="clip_text_tabStyle" formatted="false">Estilo</string>
+    <string name="clip_text_tabBlend" formatted="false">Mistura</string>
+    <string name="clip_text_tabMotion" formatted="false">Movimento</string>
+    <string name="clip_text_bgColor" formatted="false">Fundo</string>
+    <string name="clip_text_opacity" formatted="false">Opacidade</string>
+    <string name="clip_text_highlighter" formatted="false">Marcador</string>
+    <string name="clip_text_neon" formatted="false">Néon</string>
+    <string name="clip_text_frosted" formatted="false">Fosco</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Diferença</string>
+    <string name="clip_blend_exclusion" formatted="false">Exclusão</string>
+    <string name="clip_blend_overlay" formatted="false">Sobreposição</string>
+    <string name="clip_blend_screen" formatted="false">Ecrã</string>
+    <string name="clip_blend_multiply" formatted="false">Multiplicar</string>
+    <string name="clip_blend_hint" formatted="false">Diferença e Exclusão invertem as cores com o vídeo por trás do texto.</string>
+    <string name="clip_anim_none" formatted="false">Nenhuma</string>
+    <string name="clip_anim_pop" formatted="false">Destaque</string>
+    <string name="clip_anim_fade" formatted="false">Desvanecer</string>
+    <string name="clip_anim_slide_up" formatted="false">Deslizar para cima</string>
+    <string name="clip_anim_typewriter" formatted="false">Máquina de escrever</string>
+    <string name="clip_overlay_image" formatted="false">Imagem</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Não foi possível carregar esta imagem.</string>
+    <string name="clip_overlay_effects" formatted="false">Efeitos</string>
+    <string name="clip_keyframe_add" formatted="false">Fotograma-chave</string>
+    <string name="clip_keyframe_remove" formatted="false">Remover fotograma</string>
+    <string name="clip_keyframe_prev" formatted="false">Fotograma-chave anterior</string>
+    <string name="clip_keyframe_next" formatted="false">Fotograma-chave seguinte</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Limpar fotogramas-chave</string>
+    <string name="clip_keyframe_cleared" formatted="false">Fotogramas-chave removidos</string>
+    <string name="clip_layer_forward" formatted="false">Para a frente</string>
+    <string name="clip_layer_backward" formatted="false">Para trás</string>
+</resources>

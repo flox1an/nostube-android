@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Lisää toimintoja</string>
+    <string name="channel_mute">Mykistä</string>
+    <string name="channel_unmute">Poista mykistys</string>
+    <string name="channel_mute_title">Mykistetäänkö %1$s?</string>
+    <string name="channel_mute_body">Et enää näe kanavan videoita, shortseja tai kommentteja. Mykistyslistasi julkaistaan Nostrissa, joten muutkin sovellukset noudattavat sitä.</string>
+    <string name="channel_muted_notice">Olet mykistänyt tämän kanavan. Sen videot on piilotettu syötteistäsi.</string>
+    <string name="channel_cancel">Peruuta</string>
+    <string name="main_muted">Kanava mykistetty</string>
+    <string name="main_unmuted">Mykistys poistettu</string>
+    <string name="main_mute_failed">Mykistyslistaa ei voitu päivittää. Yritä uudelleen.</string>
+</resources>

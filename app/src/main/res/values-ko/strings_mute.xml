@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">더보기</string>
+    <string name="channel_mute">뮤트</string>
+    <string name="channel_unmute">뮤트 해제</string>
+    <string name="channel_mute_title">%1$s 님을 뮤트할까요?</string>
+    <string name="channel_mute_body">이 채널의 동영상, 쇼츠, 댓글이 더 이상 표시되지 않아요. 뮤트 목록은 Nostr에 게시되므로 다른 앱에서도 적용돼요.</string>
+    <string name="channel_muted_notice">이 채널을 뮤트했어요. 피드에서 이 채널의 동영상이 숨겨져요.</string>
+    <string name="channel_cancel">취소</string>
+    <string name="main_muted">채널을 뮤트했어요</string>
+    <string name="main_unmuted">뮤트를 해제했어요</string>
+    <string name="main_mute_failed">뮤트 목록을 업데이트하지 못했어요. 다시 시도해 주세요.</string>
+</resources>

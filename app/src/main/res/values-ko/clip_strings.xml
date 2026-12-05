@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">카메라</string>
+    <string name="clip_camera_unavailable" formatted="false">카메라를 사용할 수 없어요</string>
+    <string name="clip_camera_retry" formatted="false">다시 시도</string>
+    <string name="clip_camera_denied" formatted="false">브라우저 설정에서 이 사이트의 카메라와 마이크를 허용하세요. 갤러리의 동영상은 계속 업로드할 수 있어요.</string>
+    <string name="clip_camera_failed" formatted="false">카메라를 시작하지 못했어요. 카메라를 사용하는 다른 앱을 닫고 다시 시도하세요.</string>
+    <string name="clip_camera_length" formatted="false">동영상 길이</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} / {max}</string>
+    <string name="clip_camera_restart" formatted="false">모든 촬영분 버리기</string>
+    <string name="clip_camera_flip" formatted="false">카메라 전환</string>
+    <string name="clip_camera_recordSpeed" formatted="false">녹화 속도</string>
+    <string name="clip_camera_upload" formatted="false">업로드</string>
+    <string name="clip_camera_record" formatted="false">녹화</string>
+    <string name="clip_camera_stop" formatted="false">녹화 중지</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">카운트다운 취소</string>
+    <string name="clip_camera_deleteLast" formatted="false">마지막 클립 삭제</string>
+    <string name="clip_camera_toEditor" formatted="false">편집 계속하기</string>
+    <string name="clip_camera_hint" formatted="false">탭하거나 길게 누르기 · 밀어서 필터 선택</string>
+    <string name="clip_camera_recording" formatted="false">녹화 중</string>
+    <string name="clip_camera_saved" formatted="false">클립 {n} 저장됨</string>
+    <string name="clip_camera_startFailed" formatted="false">녹화를 시작하지 못했어요.</string>
+    <string name="clip_camera_saveFailed" formatted="false">녹화본을 저장하지 못했어요.</string>
+    <string name="clip_camera_timerOn" formatted="false">타이머: {n}초</string>
+    <string name="clip_camera_timerOff" formatted="false">타이머 꺼짐</string>
+    <string name="clip_camera_musicTip" formatted="false">팁: 음악이 중복 녹음되지 않도록 이어폰을 사용하세요.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">마지막 클립을 삭제할까요?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">마지막으로 녹화한 클립 ({length})이 삭제돼요.</string>
+    <string name="clip_camera_restartTitle" formatted="false">다시 시작할까요?</string>
+    <string name="clip_camera_restartText" formatted="false">이 동영상의 모든 클립이 버려져요.</string>
+    <string name="clip_camera_exposure" formatted="false">노출</string>
+    <string name="clip_speed" formatted="false">속도</string>
+    <string name="clip_filter" formatted="false">필터</string>
+    <string name="clip_style" formatted="false">스타일</string>
+    <string name="clip_style_colour" formatted="false">색상</string>
+    <string name="clip_style_motion" formatted="false">모션</string>
+    <string name="clip_style_template" formatted="false">템플릿</string>
+    <string name="clip_style_templateHint" formatted="false">한 번 탭해 색상과 모션을 적용하세요. 나중에 모두 조절할 수 있어요.</string>
+    <string name="clip_motion_none" formatted="false">없음</string>
+    <string name="clip_motion_zoomin" formatted="false">확대</string>
+    <string name="clip_motion_zoomout" formatted="false">축소</string>
+    <string name="clip_motion_shake" formatted="false">흔들기</string>
+    <string name="clip_motion_glitch" formatted="false">글리치</string>
+    <string name="clip_motion_flash" formatted="false">플래시</string>
+    <string name="clip_motion_whip" formatted="false">휩</string>
+    <string name="clip_motion_blur" formatted="false">흐림</string>
+    <string name="clip_motion_punch" formatted="false">펀치</string>
+    <string name="clip_motion_pulse" formatted="false">펄스</string>
+    <string name="clip_motion_swing" formatted="false">흔들림</string>
+    <string name="clip_motion_slide" formatted="false">밀려오기</string>
+    <string name="clip_motion_drop" formatted="false">떨어지기</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">크로마</string>
+    <string name="clip_motion_pixelate" formatted="false">픽셀화</string>
+    <string name="clip_motion_strobe" formatted="false">스트로브</string>
+    <string name="clip_transition_title" formatted="false">전환</string>
+    <string name="clip_transition_hint" formatted="false">전환되는 동안 클립이 잠시 겹쳐져요.</string>
+    <string name="clip_transition_none" formatted="false">컷</string>
+    <string name="clip_transition_whip" formatted="false">휩</string>
+    <string name="clip_transition_slide" formatted="false">슬라이드</string>
+    <string name="clip_transition_zoom" formatted="false">확대/축소</string>
+    <string name="clip_transition_dissolve" formatted="false">디졸브</string>
+    <string name="clip_transition_flash" formatted="false">플래시</string>
+    <string name="clip_transition_glitch" formatted="false">글리치</string>
+    <string name="clip_template_clean" formatted="false">깔끔하게</string>
+    <string name="clip_template_flash" formatted="false">플래시</string>
+    <string name="clip_template_whip" formatted="false">휩</string>
+    <string name="clip_template_shake" formatted="false">흔들기</string>
+    <string name="clip_timer" formatted="false">타이머</string>
+    <string name="clip_music" formatted="false">음악</string>
+    <string name="clip_music_add" formatted="false">음악 추가</string>
+    <string name="clip_delete" formatted="false">삭제</string>
+    <string name="clip_discard" formatted="false">버리기</string>
+    <string name="clip_cancel" formatted="false">취소</string>
+    <string name="clip_done" formatted="false">완료</string>
+    <string name="clip_import_unreadable" formatted="false">읽을 수 없어요: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">동영상은 최대 {max}초까지 가능해요. 나머지는 잘렸어요.</string>
+    <string name="clip_music_unreadable" formatted="false">이 오디오 파일을 읽을 수 없어요. MP3, M4A 또는 WAV를 사용해 보세요.</string>
+    <string name="clip_editor" formatted="false">편집</string>
+    <string name="clip_editor_moreClips" formatted="false">클립 더 녹화</string>
+    <string name="clip_editor_undo" formatted="false">실행취소</string>
+    <string name="clip_editor_next" formatted="false">다음</string>
+    <string name="clip_annotation_title" formatted="false">텍스트 및 음성</string>
+    <string name="clip_annotation_export" formatted="false">내보내기</string>
+    <string name="clip_annotation_position" formatted="false">재생 위치</string>
+    <string name="clip_annotation_elements" formatted="false">요소 ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">텍스트, 스티커 또는 음성 녹음을 추가하세요.</string>
+    <string name="clip_annotation_start" formatted="false">요소 시작</string>
+    <string name="clip_annotation_end" formatted="false">요소 끝</string>
+    <string name="clip_annotation_tools" formatted="false">요소 편집</string>
+    <string name="clip_annotation_back" formatted="false">텍스트 및 음성으로 돌아가기</string>
+    <string name="clip_editor_play" formatted="false">재생</string>
+    <string name="clip_editor_pause" formatted="false">일시정지</string>
+    <string name="clip_editor_clips" formatted="false">클립</string>
+    <string name="clip_editor_trimStart" formatted="false">클립 시작</string>
+    <string name="clip_editor_trimEnd" formatted="false">클립 끝</string>
+    <string name="clip_editor_startAt" formatted="false">{time}에 시작</string>
+    <string name="clip_editor_endAt" formatted="false">{time}에 종료</string>
+    <string name="clip_editor_tools" formatted="false">클립 편집</string>
+    <string name="clip_editor_split" formatted="false">분할</string>
+    <string name="clip_editor_earlier" formatted="false">앞으로</string>
+    <string name="clip_editor_later" formatted="false">뒤로</string>
+    <string name="clip_editor_clipSpeed" formatted="false">이 클립의 속도</string>
+    <string name="clip_editor_clip" formatted="false">클립 {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">전체 {count}개 중 클립 {n}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">갤러리에서 동영상 추가</string>
+    <string name="clip_editor_tooShort" formatted="false">선택한 구간이 너무 짧아요.</string>
+    <string name="clip_editor_splitHint" formatted="false">클립 안을 탭해 분할할 위치를 선택하세요.</string>
+    <string name="clip_editor_deleted" formatted="false">클립 {n} 삭제됨</string>
+    <string name="clip_editor_speedTooLong" formatted="false">{speed}에서는 동영상이 {max}초보다 길어져요. 먼저 클립을 자르세요.</string>
+    <string name="clip_editor_tooLong" formatted="false">이렇게 하면 동영상이 {max}초보다 길어져요. 먼저 클립을 자르세요.</string>
+    <string name="clip_editor_styleTitle" formatted="false">스타일 · 클립 {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">모든 클립에 스타일 적용됨</string>
+    <string name="clip_editor_musicRemoved" formatted="false">음악 삭제됨</string>
+    <string name="clip_editor_redo" formatted="false">다시 실행</string>
+    <string name="clip_editor_film" formatted="false">전체 동영상</string>
+    <string name="clip_editor_duplicated" formatted="false">클립 복제됨</string>
+    <string name="clip_text" formatted="false">텍스트</string>
+    <string name="clip_text_add" formatted="false">텍스트 추가</string>
+    <string name="clip_text_edit" formatted="false">편집</string>
+    <string name="clip_text_remove" formatted="false">텍스트 삭제</string>
+    <string name="clip_text_placeholder" formatted="false">내용 입력</string>
+    <string name="clip_text_style" formatted="false">텍스트 스타일</string>
+    <string name="clip_text_color" formatted="false">텍스트 색상</string>
+    <string name="clip_text_target" formatted="false">편집할 색상</string>
+    <string name="clip_text_letters" formatted="false">글자</string>
+    <string name="clip_text_custom" formatted="false">직접 색상 선택</string>
+    <string name="clip_text_plain" formatted="false">기본</string>
+    <string name="clip_text_box" formatted="false">상자</string>
+    <string name="clip_text_outline" formatted="false">윤곽선</string>
+    <string name="clip_sticker" formatted="false">스티커</string>
+    <string name="clip_overlay_tools" formatted="false">텍스트 또는 스티커 편집</string>
+    <string name="clip_overlay_hint" formatted="false">드래그하여 이동 · 두 손가락으로 크기 조절 및 회전 · 아래에서 시간 설정</string>
+    <string name="clip_overlay_removed" formatted="false">삭제됨</string>
+    <string name="clip_voice" formatted="false">음성</string>
+    <string name="clip_voice_recording" formatted="false">녹음 중 … 탭하여 중지</string>
+    <string name="clip_voice_denied" formatted="false">음성을 녹음하려면 이 사이트의 마이크를 허용하세요.</string>
+    <string name="clip_voice_failed" formatted="false">음성을 녹음하지 못했어요.</string>
+    <string name="clip_voice_added" formatted="false">음성 추가됨</string>
+    <string name="clip_voice_remove" formatted="false">음성 삭제</string>
+    <string name="clip_voice_removed" formatted="false">음성 삭제됨</string>
+    <string name="clip_volume" formatted="false">음량</string>
+    <string name="clip_volume_mute" formatted="false">클립 음소거</string>
+    <string name="clip_volume_unmute" formatted="false">클립 소리 켜기</string>
+    <string name="clip_volume_muted" formatted="false">음소거됨</string>
+    <string name="clip_volume_all" formatted="false">모든 클립에 음량 적용됨</string>
+    <string name="clip_frame" formatted="false">프레임</string>
+    <string name="clip_frame_zoom" formatted="false">확대/축소</string>
+    <string name="clip_frame_rotate" formatted="false">90° 회전</string>
+    <string name="clip_frame_reset" formatted="false">초기화</string>
+    <string name="clip_frame_hint" formatted="false">이미지를 드래그하여 이동 · 두 손가락으로 확대/축소</string>
+    <string name="clip_freeze" formatted="false">정지</string>
+    <string name="clip_freeze_added" formatted="false">정지 프레임 추가됨</string>
+    <string name="clip_freeze_failed" formatted="false">정지 프레임을 만들지 못했어요.</string>
+    <string name="clip_duplicate" formatted="false">복제</string>
+    <string name="clip_music_synced" formatted="false">비트에 맞춰 컷 이동됨</string>
+    <string name="clip_panel_syncBeats" formatted="false">비트에 맞춰 자르기</string>
+    <string name="clip_export_title" formatted="false">동영상 만드는 중</string>
+    <string name="clip_export_keepOpen" formatted="false">앱을 열어 두세요.</string>
+    <string name="clip_export_cancelled" formatted="false">내보내기를 취소했어요.</string>
+    <string name="clip_export_failed" formatted="false">내보내기에 실패했어요. {reason} 클립은 보존돼요.</string>
+    <string name="clip_export_empty" formatted="false">타임라인이 비어 있어요.</string>
+    <string name="clip_export_missing" formatted="false">녹화본이 없거나 비어 있어요.</string>
+    <string name="clip_export_noVideo" formatted="false">이 브라우저는 MP4 동영상을 만들 수 없어요.</string>
+    <string name="clip_export_noAudio" formatted="false">이 브라우저는 소리를 MP4로 내보낼 수 없어요.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">이 브라우저는 클립 중 하나를 읽을 수 없어요.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">이 브라우저는 클립 중 하나의 소리를 읽을 수 없어요.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">이 브라우저는 음악을 읽을 수 없어요.</string>
+    <string name="clip_export_emptyResult" formatted="false">내보낸 파일이 비어 있어요.</string>
+    <string name="clip_result_video" formatted="false">완성된 동영상</string>
+    <string name="clip_result_back" formatted="false">편집으로 돌아가기</string>
+    <string name="clip_result_title" formatted="false">동영상이 완성됐어요</string>
+    <string name="clip_result_share" formatted="false">공유</string>
+    <string name="clip_result_save" formatted="false">저장</string>
+    <string name="clip_result_new" formatted="false">새 동영상</string>
+    <string name="clip_result_saving" formatted="false">동영상 저장 중이에요.</string>
+    <string name="clip_result_shareFailed" formatted="false">공유하지 못했어요.</string>
+    <string name="clip_result_newTitle" formatted="false">새 동영상을 시작할까요?</string>
+    <string name="clip_result_newText" formatted="false">이 동영상의 클립이 버려져요. 보관하려면 먼저 저장하거나 공유하세요.</string>
+    <string name="clip_nostr_action" formatted="false">동영상 게시</string>
+    <string name="clip_nostr_change" formatted="false">연결 변경</string>
+    <string name="clip_nostr_resume" formatted="false">저장된 연결로 계속</string>
+    <string name="clip_nostr_disconnect" formatted="false">저장된 세션 연결 해제</string>
+    <string name="clip_nostr_disconnected" formatted="false">연결이 삭제됐어요. 이제 다시 로그인할 수 있어요.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">브라우저 확장 프로그램</string>
+    <string name="clip_nostr_extensionHint" formatted="false">이 브라우저에 설치된 서명 도구로 로그인하세요.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">브라우저 확장 프로그램 사용</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name}의 게시 서버가 없어요. Nostr 앱에 쓰기 릴레이를 추가하고 이 페이지를 다시 여세요.</string>
+    <string name="clip_nostr_destinations" formatted="false">서버 상세정보</string>
+    <string name="clip_nostr_outbox" formatted="false">쓰기 릴레이 (보낸함)</string>
+    <string name="clip_nostr_inbox" formatted="false">읽기 릴레이 (받은함)</string>
+    <string name="clip_nostr_none" formatted="false">설정된 항목 없음</string>
+    <string name="clip_nostr_addTag" formatted="false">추가</string>
+    <string name="clip_nostr_removeTag" formatted="false">태그 {tag} 삭제</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker 링크</string>
+    <string name="clip_nostr_connect" formatted="false">링크로 로그인</string>
+    <string name="clip_nostr_advanced" formatted="false">고급 로그인</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Nostr로 로그인</string>
+    <string name="clip_nostr_scan" formatted="false">서명 앱으로 QR 코드를 스캔하세요.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect QR 코드</string>
+    <string name="clip_nostr_openSigner" formatted="false">서명 앱 열기</string>
+    <string name="clip_nostr_copy" formatted="false">연결 링크 복사</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect 링크</string>
+    <string name="clip_nostr_copied" formatted="false">링크를 복사했어요. 서명 앱에서 여세요.</string>
+    <string name="clip_nostr_auth" formatted="false">브라우저에서 승인 열기</string>
+    <string name="clip_nostr_connecting" formatted="false">연결 중 …</string>
+    <string name="clip_nostr_finding" formatted="false">프로필과 업로드 서버를 찾는 중 …</string>
+    <string name="clip_nostr_account" formatted="false">{name}(으)로 로그인됨</string>
+    <string name="clip_nostr_noServers" formatted="false">{name}의 업로드 서버가 없어요. Nostr 앱에 Blossom 서버를 추가하고 이 페이지를 다시 여세요.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">브라우저 확장 프로그램에 연결하지 못했어요. QR 코드로도 로그인할 수 있어요.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">로그인하지 못했어요. QR 코드를 다시 스캔하거나 링크를 확인하세요.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">제목</string>
+    <string name="clip_nostr_titleRequired" formatted="false">동영상 제목을 입력하세요.</string>
+    <string name="clip_nostr_description" formatted="false">설명 (선택사항)</string>
+    <string name="clip_nostr_tags" formatted="false">태그 (선택사항)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">예: 여행</string>
+    <string name="clip_nostr_public" formatted="false">업로드하면 동영상이 Nostr에 공개돼요.</string>
+    <string name="clip_nostr_submit" formatted="false">게시</string>
+    <string name="clip_nostr_contentWarning" formatted="false">콘텐츠 경고 추가</string>
+    <string name="clip_nostr_warningReason" formatted="false">경고 이유 (선택사항)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">게시물 만료 설정</string>
+    <string name="clip_nostr_expiration" formatted="false">만료</string>
+    <string name="clip_nostr_oneDay" formatted="false">24시간 후</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7일 후</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30일 후</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90일 후</string>
+    <string name="clip_nostr_expirationNote" formatted="false">게시물은 만료되지만 동영상 파일은 업로드 서버에 남아요.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">서명 대기 중 …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">게시 중 …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">업로드 대상</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count}개 선택됨</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">파일 준비 중 …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">업로드 승인을 기다리는 중이에요. 서명 앱이나 브라우저 확장 프로그램을 확인하세요.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">서명 앱에 요청을 보내지 못했어요. 연결된 릴레이 중 요청을 수락한 곳이 없어요.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">업로드 승인 시간이 초과됐어요. 서명 앱을 열고 다시 시도하세요.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">업로드 승인에 서명하지 못했어요. 서명 앱의 권한을 확인하세요.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">업로드 서버에 연결 중 …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">미리보기 이미지</string>
+    <string name="clip_nostr_videoFile" formatted="false">동영상</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">서버 오류 또는 거부 (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">연결하지 못했어요. 서버에 연결할 수 없거나 이 브라우저의 업로드가 차단됐을 수 있어요.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">제한 시간 내에 응답이나 진행이 없었어요.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">브라우저가 전송을 중단했어요. 화면을 켜고 이 페이지에 머문 다음 다시 시도하세요.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">업로드 엔드포인트가 요청을 다른 곳으로 보냈어요.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">서버 응답을 업로드 확인으로 검증하지 못했어요.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">동영상 업로드</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">미리보기 이미지 업로드 중</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">서버 확인 대기 중 …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">약 {time} 남음</string>
+    <string name="clip_nostr_signing" formatted="false">앱이나 브라우저 확장 프로그램에서 서명을 승인하세요.</string>
+    <string name="clip_nostr_publishing" formatted="false">게시물을 릴레이에 보내는 중 …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">업로드하지 못했어요. 다시 시도하세요.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">서명 승인 시간이 초과됐어요. 서명 앱을 열고 다시 시도하세요. 업로드한 동영상은 보존돼요.</string>
+    <string name="clip_nostr_signFailed" formatted="false">게시물에 서명하지 못했어요. 업로드한 동영상으로 다시 시도할 수 있어요.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">게시물을 게시하지 못했어요. 업로드한 동영상으로 다시 시도할 수 있어요.</string>
+    <string name="clip_nostr_published" formatted="false">동영상 게시됨</string>
+    <string name="clip_nostr_publishedNote" formatted="false">게시물이 릴레이 {count}개에 도달해 NosTube에 표시돼요.</string>
+    <string name="clip_nostr_view" formatted="false">NosTube에서 보기</string>
+    <string name="clip_nostr_done" formatted="false">완료</string>
+    <string name="clip_nostr_unavailable" formatted="false">게시 페이지를 열지 못했어요.</string>
+    <string name="clip_panel_all" formatted="false">모두 적용</string>
+    <string name="clip_panel_strength" formatted="false">강도</string>
+    <string name="clip_panel_exposure" formatted="false">노출</string>
+    <string name="clip_panel_listen" formatted="false">노래 재생</string>
+    <string name="clip_panel_stopListening" formatted="false">재생 중지</string>
+    <string name="clip_panel_replace" formatted="false">바꾸기</string>
+    <string name="clip_panel_removeMusic" formatted="false">음악 삭제</string>
+    <string name="clip_panel_musicStart" formatted="false">노래 시작 위치</string>
+    <string name="clip_panel_startAt" formatted="false">{time}에 시작</string>
+    <string name="clip_panel_moveSection" formatted="false">드래그하여 이동</string>
+    <string name="clip_panel_original" formatted="false">원본 소리</string>
+    <string name="clip_panel_pickSong" formatted="false">노래 선택</string>
+    <string name="clip_panel_formats" formatted="false">파일에서 MP3, M4A 또는 WAV를 선택하세요.</string>
+    <string name="clip_look_normal" formatted="false">기본</string>
+    <string name="clip_look_vivid" formatted="false">선명하게</string>
+    <string name="clip_look_dusk" formatted="false">황혼</string>
+    <string name="clip_look_warm" formatted="false">따뜻하게</string>
+    <string name="clip_look_cool" formatted="false">차갑게</string>
+    <string name="clip_look_pastel" formatted="false">파스텔</string>
+    <string name="clip_look_film" formatted="false">필름</string>
+    <string name="clip_look_retro" formatted="false">레트로</string>
+    <string name="clip_look_mono" formatted="false">흑백</string>
+    <string name="clip_look_noir" formatted="false">누아르</string>
+    <string name="clip_look_split" formatted="false">RGB 분리</string>
+    <string name="clip_look_duotone" formatted="false">듀오톤</string>
+    <string name="clip_text_tabFont" formatted="false">글꼴</string>
+    <string name="clip_text_tabColor" formatted="false">색상</string>
+    <string name="clip_text_tabStyle" formatted="false">스타일</string>
+    <string name="clip_text_tabBlend" formatted="false">혼합</string>
+    <string name="clip_text_tabMotion" formatted="false">모션</string>
+    <string name="clip_text_bgColor" formatted="false">배경</string>
+    <string name="clip_text_opacity" formatted="false">불투명도</string>
+    <string name="clip_text_highlighter" formatted="false">형광펜</string>
+    <string name="clip_text_neon" formatted="false">네온</string>
+    <string name="clip_text_frosted" formatted="false">반투명 유리</string>
+    <string name="clip_blend_normal" formatted="false">기본</string>
+    <string name="clip_blend_difference" formatted="false">차이</string>
+    <string name="clip_blend_exclusion" formatted="false">제외</string>
+    <string name="clip_blend_overlay" formatted="false">오버레이</string>
+    <string name="clip_blend_screen" formatted="false">스크린</string>
+    <string name="clip_blend_multiply" formatted="false">곱하기</string>
+    <string name="clip_blend_hint" formatted="false">차이와 제외는 텍스트 뒤의 동영상에 따라 색을 반전해요.</string>
+    <string name="clip_anim_none" formatted="false">없음</string>
+    <string name="clip_anim_pop" formatted="false">팝</string>
+    <string name="clip_anim_fade" formatted="false">페이드</string>
+    <string name="clip_anim_slide_up" formatted="false">위로 밀기</string>
+    <string name="clip_anim_typewriter" formatted="false">타자기</string>
+    <string name="clip_overlay_image" formatted="false">이미지</string>
+    <string name="clip_overlay_imageFailed" formatted="false">이미지를 불러오지 못했어요.</string>
+    <string name="clip_overlay_effects" formatted="false">효과</string>
+    <string name="clip_keyframe_add" formatted="false">키프레임</string>
+    <string name="clip_keyframe_remove" formatted="false">키프레임 삭제</string>
+    <string name="clip_keyframe_prev" formatted="false">이전 키프레임</string>
+    <string name="clip_keyframe_next" formatted="false">다음 키프레임</string>
+    <string name="clip_keyframe_clearAll" formatted="false">모든 키프레임 지우기</string>
+    <string name="clip_keyframe_cleared" formatted="false">키프레임을 지웠어요</string>
+    <string name="clip_layer_forward" formatted="false">앞으로</string>
+    <string name="clip_layer_backward" formatted="false">뒤로</string>
+</resources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_up_next">다음 동영상</string>
+    <string name="watch_comments">댓글</string>
+    <string name="watch_comments_count">댓글 (%1$d)</string>
+    <string name="watch_chapters">챕터</string>
+    <string name="watch_info">정보</string>
+    <string name="watch_playback_quality">재생 품질</string>
+    <string name="watch_adaptive_hls">%1$s (적응형 HLS)</string>
+    <string name="watch_playback_speed">재생 속도</string>
+    <string name="watch_following">팔로잉</string>
+    <string name="watch_follow">팔로우</string>
+    <string name="watch_zap">Zap</string>
+    <string name="watch_share">공유</string>
+    <string name="watch_saved">저장됨</string>
+    <string name="watch_save">저장</string>
+    <string name="watch_offline">오프라인</string>
+    <string name="watch_download">다운로드</string>
+    <string name="watch_timeline_zaps">타임라인 Zap (%1$d)</string>
+    <string name="shorts_back">뒤로</string>
+    <plurals name="shorts_hidden">
+        <item quantity="other">신뢰 필터로 Shorts %1$d개 숨김</item>
+    </plurals>
+    <string name="shorts_none_on_source">%1$s에서 Shorts를 찾지 못했어요</string>
+    <string name="shorts_none">Shorts를 찾지 못했어요</string>
+    <string name="shorts_show_all">모든 Shorts 표시</string>
+    <string name="shorts_back_to_feed">내 피드로 돌아가기</string>
+    <string name="shorts_loading">Nostr Shorts 불러오는 중…</string>
+    <string name="shorts_paused">일시정지됨</string>
+    <string name="shorts_unmute">소리 켜기</string>
+    <string name="shorts_mute">음소거</string>
+    <string name="player_seek_back_feedback">-10s</string>
+    <string name="player_seek_forward_feedback">+10s</string>
+    <string name="player_back_to_feed">피드로 돌아가기</string>
+    <string name="player_retry">다시 시도</string>
+    <string name="player_back_to_feed_button">피드로 돌아가기</string>
+    <string name="player_minimize">최소화</string>
+    <string name="player_subtitles">자막</string>
+    <string name="player_picture_in_picture">화면 속 화면</string>
+    <string name="player_quality_and_speed">품질 및 속도</string>
+    <string name="player_back_10_seconds">10초 뒤로</string>
+    <string name="player_forward_10_seconds">10초 앞으로</string>
+    <string name="player_pause">일시정지</string>
+    <string name="player_play">재생</string>
+    <string name="player_toggle_fullscreen">전체 화면 전환</string>
+    <string name="player_mirror_failover">미러 전환: %1$s</string>
+    <string name="player_no_media_url">이 동영상 이벤트에서 재생할 수 있는 미디어 URL을 찾지 못했어요.</string>
+    <string name="player_mirror">미러</string>
+    <string name="player_switched_mirror">미러로 전환했어요: %1$s</string>
+    <string name="player_all_mirrors_failed">모든 미러에서 재생하지 못했어요 (%1$s). 다시 시도를 누르세요.</string>
+    <string name="player_quality">품질: %1$s</string>
+    <string name="comments_empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</string>
+    <string name="comments_replying_to">\@%1$s에게 답글 작성 중</string>
+    <string name="comments_cancel_reply">답글 취소</string>
+    <string name="comments_reply_to">\@%1$s에게 답글 달기…</string>
+    <string name="comments_write">댓글 작성…</string>
+    <string name="comments_send">댓글 보내기</string>
+    <string name="comments_sign_in">댓글을 작성하려면 로그인하세요</string>
+    <string name="comments_reply">답글</string>
+    <string name="zap_recipient">%1$s에게 Zap 보내기</string>
+    <string name="zap_creator">크리에이터</string>
+    <plurals name="zap_sats">
+        <item quantity="other">%1$d sats</item>
+    </plurals>
+    <plurals name="zap_send_sats">
+        <item quantity="other">%1$d sats Zap 보내기</item>
+    </plurals>
+    <plurals name="zap_received_sats">
+        <item quantity="other">+%1$d sats ⚡</item>
+    </plurals>
+    <string name="zap_note">Zap 메모 추가 (선택사항)</string>
+    <string name="zap_pin_timeline">%1$s 타임라인에 Zap 고정</string>
+    <string name="zap_pending_payment">결제 대기 중 — Lightning 영수증을 기다리는 중</string>
+    <string name="zap_copied">복사했어요!</string>
+    <string name="zap_copy_invoice">인보이스 복사</string>
+    <string name="zap_open_wallet">지갑 열기</string>
+    <string name="zap_no_address">크리에이터 프로필에 Lightning 주소 (lud16)가 없어요.</string>
+    <string name="zap_failed">Zap을 보내지 못했어요</string>
+    <string name="zap_pending">대기 중…</string>
+    <string name="zap_confirmed">Zap이 확인됐어요</string>
+    <string name="like_label">좋아요</string>
+    <string name="richtext_nostr_video">▶ Nostr 동영상</string>
+    <string name="player_close">플레이어 닫기</string>
+</resources>

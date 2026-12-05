@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">További műveletek</string>
+    <string name="channel_mute">Némítás</string>
+    <string name="channel_unmute">Némítás feloldása</string>
+    <string name="channel_mute_title">Némítod: %1$s?</string>
+    <string name="channel_mute_body">Nem látod többé a csatorna videóit, shortjait és hozzászólásait. A némítási listád a Nostren jelenik meg, így más alkalmazások is figyelembe veszik.</string>
+    <string name="channel_muted_notice">Elnémítottad ezt a csatornát. A videói rejtve vannak a hírfolyamaidban.</string>
+    <string name="channel_cancel">Mégse</string>
+    <string name="main_muted">Csatorna elnémítva</string>
+    <string name="main_unmuted">Némítás feloldva</string>
+    <string name="main_mute_failed">Nem sikerült frissíteni a némítási listát. Próbáld újra.</string>
+</resources>

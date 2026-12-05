@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Càmera</string>
+    <string name="clip_camera_unavailable" formatted="false">Càmera no disponible</string>
+    <string name="clip_camera_retry" formatted="false">Torna-ho a provar</string>
+    <string name="clip_camera_denied" formatted="false">Permet l\'accés a la càmera i al micròfon per a aquest lloc als paràmetres del navegador. Encara pots pujar vídeos des de la galeria.</string>
+    <string name="clip_camera_failed" formatted="false">No s\'ha pogut iniciar la càmera. Tanca les altres aplicacions que l\'estiguin fent servir i torna-ho a provar.</string>
+    <string name="clip_camera_length" formatted="false">Durada del vídeo</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} de {max}</string>
+    <string name="clip_camera_restart" formatted="false">Descarta totes les preses</string>
+    <string name="clip_camera_flip" formatted="false">Gira</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Velocitat d\'enregistrament</string>
+    <string name="clip_camera_upload" formatted="false">Puja</string>
+    <string name="clip_camera_record" formatted="false">Grava</string>
+    <string name="clip_camera_stop" formatted="false">Atura l\'enregistrament</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Cancel·la el compte enrere</string>
+    <string name="clip_camera_deleteLast" formatted="false">Elimina l\'últim clip</string>
+    <string name="clip_camera_toEditor" formatted="false">Continua cap a l\'edició</string>
+    <string name="clip_camera_hint" formatted="false">Toca o mantén premut · Llisca per veure filtres</string>
+    <string name="clip_camera_recording" formatted="false">Enregistrant</string>
+    <string name="clip_camera_saved" formatted="false">Clip {n} desat</string>
+    <string name="clip_camera_startFailed" formatted="false">No s\'ha pogut iniciar l\'enregistrament.</string>
+    <string name="clip_camera_saveFailed" formatted="false">No s\'ha pogut desar l\'enregistrament.</string>
+    <string name="clip_camera_timerOn" formatted="false">Temporitzador: {n} segons</string>
+    <string name="clip_camera_timerOff" formatted="false">Temporitzador desactivat</string>
+    <string name="clip_camera_musicTip" formatted="false">Consell: grava amb auriculars perquè la música no es capti dues vegades.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Vols eliminar l\'últim clip?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">S\'eliminarà l\'últim clip que has gravat ({length}).</string>
+    <string name="clip_camera_restartTitle" formatted="false">Vols tornar a començar?</string>
+    <string name="clip_camera_restartText" formatted="false">Es descartaran tots els clips d\'aquest vídeo.</string>
+    <string name="clip_camera_exposure" formatted="false">Exposició</string>
+    <string name="clip_speed" formatted="false">Velocitat</string>
+    <string name="clip_filter" formatted="false">Filtres</string>
+    <string name="clip_style" formatted="false">Estil</string>
+    <string name="clip_style_colour" formatted="false">Color</string>
+    <string name="clip_style_motion" formatted="false">Moviment</string>
+    <string name="clip_style_template" formatted="false">Plantilla</string>
+    <string name="clip_style_templateHint" formatted="false">Color i moviment amb un toc. Després ho pots ajustar tot.</string>
+    <string name="clip_motion_none" formatted="false">Cap</string>
+    <string name="clip_motion_zoomin" formatted="false">Apropa</string>
+    <string name="clip_motion_zoomout" formatted="false">Allunya</string>
+    <string name="clip_motion_shake" formatted="false">Sacsejada</string>
+    <string name="clip_motion_glitch" formatted="false">Glitch</string>
+    <string name="clip_motion_flash" formatted="false">Flaix</string>
+    <string name="clip_motion_whip" formatted="false">Fuetada</string>
+    <string name="clip_motion_blur" formatted="false">Desenfocament</string>
+    <string name="clip_motion_punch" formatted="false">Cop</string>
+    <string name="clip_motion_pulse" formatted="false">Pulsació</string>
+    <string name="clip_motion_swing" formatted="false">Balanceig</string>
+    <string name="clip_motion_slide" formatted="false">Entrada lliscant</string>
+    <string name="clip_motion_drop" formatted="false">Entrada amb caiguda</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Croma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pixelat</string>
+    <string name="clip_motion_strobe" formatted="false">Estroboscòpic</string>
+    <string name="clip_transition_title" formatted="false">Transició</string>
+    <string name="clip_transition_hint" formatted="false">Els clips se superposen un instant mentre es reprodueix el tall.</string>
+    <string name="clip_transition_none" formatted="false">Tall</string>
+    <string name="clip_transition_whip" formatted="false">Fuetada</string>
+    <string name="clip_transition_slide" formatted="false">Lliscament</string>
+    <string name="clip_transition_zoom" formatted="false">Zoom</string>
+    <string name="clip_transition_dissolve" formatted="false">Fosa</string>
+    <string name="clip_transition_flash" formatted="false">Flaix</string>
+    <string name="clip_transition_glitch" formatted="false">Glitch</string>
+    <string name="clip_template_clean" formatted="false">Net</string>
+    <string name="clip_template_flash" formatted="false">Flaixos</string>
+    <string name="clip_template_whip" formatted="false">Fuetada</string>
+    <string name="clip_template_shake" formatted="false">Sacsejades</string>
+    <string name="clip_timer" formatted="false">Temporitzador</string>
+    <string name="clip_music" formatted="false">Música</string>
+    <string name="clip_music_add" formatted="false">Afegeix música</string>
+    <string name="clip_delete" formatted="false">Elimina</string>
+    <string name="clip_discard" formatted="false">Descarta</string>
+    <string name="clip_cancel" formatted="false">Cancel·la</string>
+    <string name="clip_done" formatted="false">Fet</string>
+    <string name="clip_import_unreadable" formatted="false">No es pot llegir: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Un vídeo pot durar com a màxim {max} segons. La resta s\'ha retallat.</string>
+    <string name="clip_music_unreadable" formatted="false">No es pot llegir aquest fitxer d\'àudio. Prova MP3, M4A o WAV.</string>
+    <string name="clip_editor" formatted="false">Edita</string>
+    <string name="clip_editor_moreClips" formatted="false">Grava més clips</string>
+    <string name="clip_editor_undo" formatted="false">Desfés</string>
+    <string name="clip_editor_next" formatted="false">Següent</string>
+    <string name="clip_annotation_title" formatted="false">Text i veu</string>
+    <string name="clip_annotation_export" formatted="false">Exporta</string>
+    <string name="clip_annotation_position" formatted="false">Posició de reproducció</string>
+    <string name="clip_annotation_elements" formatted="false">Elements ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Afegeix text, un adhesiu o una veu en off.</string>
+    <string name="clip_annotation_start" formatted="false">Inici de l\'element</string>
+    <string name="clip_annotation_end" formatted="false">Final de l\'element</string>
+    <string name="clip_annotation_tools" formatted="false">Edita l\'element</string>
+    <string name="clip_annotation_back" formatted="false">Torna a text i veu</string>
+    <string name="clip_editor_play" formatted="false">Reprodueix</string>
+    <string name="clip_editor_pause" formatted="false">Pausa</string>
+    <string name="clip_editor_clips" formatted="false">Clips</string>
+    <string name="clip_editor_trimStart" formatted="false">Inici del clip</string>
+    <string name="clip_editor_trimEnd" formatted="false">Final del clip</string>
+    <string name="clip_editor_startAt" formatted="false">Comença a {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Acaba a {time}</string>
+    <string name="clip_editor_tools" formatted="false">Edita el clip</string>
+    <string name="clip_editor_split" formatted="false">Divideix</string>
+    <string name="clip_editor_earlier" formatted="false">Abans</string>
+    <string name="clip_editor_later" formatted="false">Després</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Velocitat d\'aquest clip</string>
+    <string name="clip_editor_clip" formatted="false">Clip {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Clip {n} de {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Afegeix un vídeo de la galeria</string>
+    <string name="clip_editor_tooShort" formatted="false">Aquesta selecció és massa curta.</string>
+    <string name="clip_editor_splitHint" formatted="false">Toca dins del clip per triar on dividir-lo.</string>
+    <string name="clip_editor_deleted" formatted="false">Clip {n} eliminat</string>
+    <string name="clip_editor_speedTooLong" formatted="false">A {speed} el vídeo duraria més de {max} segons. Retalla primer un clip.</string>
+    <string name="clip_editor_tooLong" formatted="false">Així el vídeo duraria més de {max} segons. Retalla primer un clip.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Estil · clip {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Estil aplicat a tots els clips</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Música eliminada</string>
+    <string name="clip_editor_redo" formatted="false">Refés</string>
+    <string name="clip_editor_film" formatted="false">Vídeo complet</string>
+    <string name="clip_editor_duplicated" formatted="false">Clip duplicat</string>
+    <string name="clip_text" formatted="false">Text</string>
+    <string name="clip_text_add" formatted="false">Afegeix text</string>
+    <string name="clip_text_edit" formatted="false">Edita</string>
+    <string name="clip_text_remove" formatted="false">Elimina el text</string>
+    <string name="clip_text_placeholder" formatted="false">Escriu alguna cosa</string>
+    <string name="clip_text_style" formatted="false">Estil del text</string>
+    <string name="clip_text_color" formatted="false">Color del text</string>
+    <string name="clip_text_target" formatted="false">Color per editar</string>
+    <string name="clip_text_letters" formatted="false">Lletres</string>
+    <string name="clip_text_custom" formatted="false">Color personalitzat</string>
+    <string name="clip_text_plain" formatted="false">Senzill</string>
+    <string name="clip_text_box" formatted="false">Requadre</string>
+    <string name="clip_text_outline" formatted="false">Contorn</string>
+    <string name="clip_sticker" formatted="false">Adhesiu</string>
+    <string name="clip_overlay_tools" formatted="false">Edita el text o l\'adhesiu</string>
+    <string name="clip_overlay_hint" formatted="false">Arrossega per moure · pessiga per canviar la mida i girar · defineix el temps a sota</string>
+    <string name="clip_overlay_removed" formatted="false">Eliminat</string>
+    <string name="clip_voice" formatted="false">Veu</string>
+    <string name="clip_voice_recording" formatted="false">Gravant … toca per aturar</string>
+    <string name="clip_voice_denied" formatted="false">Permet el micròfon per a aquest lloc per gravar una narració.</string>
+    <string name="clip_voice_failed" formatted="false">No s\'ha pogut gravar la narració.</string>
+    <string name="clip_voice_added" formatted="false">Narració afegida</string>
+    <string name="clip_voice_remove" formatted="false">Elimina la narració</string>
+    <string name="clip_voice_removed" formatted="false">Narració eliminada</string>
+    <string name="clip_volume" formatted="false">Volum</string>
+    <string name="clip_volume_mute" formatted="false">Silencia el clip</string>
+    <string name="clip_volume_unmute" formatted="false">Activa el so del clip</string>
+    <string name="clip_volume_muted" formatted="false">silenciat</string>
+    <string name="clip_volume_all" formatted="false">Volum aplicat a tots els clips</string>
+    <string name="clip_frame" formatted="false">Enquadrament</string>
+    <string name="clip_frame_zoom" formatted="false">Zoom</string>
+    <string name="clip_frame_rotate" formatted="false">Gira 90°</string>
+    <string name="clip_frame_reset" formatted="false">Restableix</string>
+    <string name="clip_frame_hint" formatted="false">Arrossega la imatge per moure-la · pessiga per fer zoom</string>
+    <string name="clip_freeze" formatted="false">Congela</string>
+    <string name="clip_freeze_added" formatted="false">Fotograma congelat afegit</string>
+    <string name="clip_freeze_failed" formatted="false">No s\'ha pogut crear el fotograma congelat.</string>
+    <string name="clip_duplicate" formatted="false">Duplica</string>
+    <string name="clip_music_synced" formatted="false">Els talls s\'han mogut al ritme</string>
+    <string name="clip_panel_syncBeats" formatted="false">Talla al ritme</string>
+    <string name="clip_export_title" formatted="false">Creant el vídeo</string>
+    <string name="clip_export_keepOpen" formatted="false">Mantén l\'aplicació oberta.</string>
+    <string name="clip_export_cancelled" formatted="false">Exportació cancel·lada.</string>
+    <string name="clip_export_failed" formatted="false">L\'exportació ha fallat. {reason} Els teus clips es conserven.</string>
+    <string name="clip_export_empty" formatted="false">La línia de temps és buida.</string>
+    <string name="clip_export_missing" formatted="false">Falta un enregistrament o està buit.</string>
+    <string name="clip_export_noVideo" formatted="false">Aquest navegador no pot crear vídeo MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Aquest navegador no pot exportar so a MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Aquest navegador no pot llegir un dels clips.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Aquest navegador no pot llegir el so d\'un dels clips.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Aquest navegador no pot llegir la música.</string>
+    <string name="clip_export_emptyResult" formatted="false">L\'exportació és buida.</string>
+    <string name="clip_result_video" formatted="false">Vídeo acabat</string>
+    <string name="clip_result_back" formatted="false">Torna a l\'edició</string>
+    <string name="clip_result_title" formatted="false">El teu vídeo està llest</string>
+    <string name="clip_result_share" formatted="false">Comparteix</string>
+    <string name="clip_result_save" formatted="false">Desa</string>
+    <string name="clip_result_new" formatted="false">Vídeo nou</string>
+    <string name="clip_result_saving" formatted="false">Desant el vídeo.</string>
+    <string name="clip_result_shareFailed" formatted="false">No s\'ha pogut compartir.</string>
+    <string name="clip_result_newTitle" formatted="false">Vols començar un vídeo nou?</string>
+    <string name="clip_result_newText" formatted="false">Els clips d\'aquest vídeo es descartaran. Desa\'l o comparteix-lo primer si vols conservar-lo.</string>
+    <string name="clip_nostr_action" formatted="false">Publica el vídeo</string>
+    <string name="clip_nostr_change" formatted="false">Canvia la connexió</string>
+    <string name="clip_nostr_resume" formatted="false">Continua amb la connexió desada</string>
+    <string name="clip_nostr_disconnect" formatted="false">Desconnecta la sessió desada</string>
+    <string name="clip_nostr_disconnected" formatted="false">S\'ha eliminat la connexió. Ara pots tornar a iniciar la sessió.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Extensió del navegador</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Inicia la sessió amb el signador instal·lat en aquest navegador.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Usa l\'extensió del navegador</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} no té cap servidor per publicar. Afegeix un relay d\'escriptura a la teva aplicació Nostr i torna a obrir aquesta pàgina.</string>
+    <string name="clip_nostr_destinations" formatted="false">Detalls del servidor</string>
+    <string name="clip_nostr_outbox" formatted="false">Relays d\'escriptura (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Relays de lectura (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Cap de configurat</string>
+    <string name="clip_nostr_addTag" formatted="false">Afegeix</string>
+    <string name="clip_nostr_removeTag" formatted="false">Elimina l\'etiqueta {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Enllaç de bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Inicia la sessió amb un enllaç</string>
+    <string name="clip_nostr_advanced" formatted="false">Inici de sessió avançat</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Inicia la sessió amb Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Escaneja el codi QR amb la teva aplicació de signatura.</string>
+    <string name="clip_nostr_qr" formatted="false">Codi QR de Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Obre l\'aplicació de signatura</string>
+    <string name="clip_nostr_copy" formatted="false">Copia l\'enllaç de connexió</string>
+    <string name="clip_nostr_pairLink" formatted="false">Enllaç de Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Enllaç copiat. Obre\'l a la teva aplicació de signatura.</string>
+    <string name="clip_nostr_auth" formatted="false">Obre l\'aprovació al navegador</string>
+    <string name="clip_nostr_connecting" formatted="false">Connectant …</string>
+    <string name="clip_nostr_finding" formatted="false">Cercant el teu perfil i els servidors de pujada …</string>
+    <string name="clip_nostr_account" formatted="false">Sessió iniciada com a {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} no té cap servidor de pujada. Afegeix un servidor Blossom a la teva aplicació Nostr i torna a obrir aquesta pàgina.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">No s\'ha pogut connectar amb l\'extensió del navegador. També pots iniciar la sessió amb el codi QR.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">No s\'ha pogut iniciar la sessió. Escaneja el codi QR de nou o comprova l\'enllaç.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Títol</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Posa un títol al vídeo.</string>
+    <string name="clip_nostr_description" formatted="false">Descripció (opcional)</string>
+    <string name="clip_nostr_tags" formatted="false">Etiquetes (opcional)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">p. ex. Viatges</string>
+    <string name="clip_nostr_public" formatted="false">En pujar-lo, el vídeo es comparteix públicament a Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Publica</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Afegeix un avís de contingut</string>
+    <string name="clip_nostr_warningReason" formatted="false">Motiu de l\'avís (opcional)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Defineix una caducitat per a la publicació</string>
+    <string name="clip_nostr_expiration" formatted="false">Caduca</string>
+    <string name="clip_nostr_oneDay" formatted="false">Al cap de 24 hores</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Al cap de 7 dies</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Al cap de 30 dies</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Al cap de 90 dies</string>
+    <string name="clip_nostr_expirationNote" formatted="false">La publicació caduca. El fitxer de vídeo es queda al servidor de càrrega.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Esperant la signatura …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Publicant …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Destinacions de càrrega</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· {count} seleccionats</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Preparant el fitxer …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Esperant l\'aprovació de la càrrega. Comprova l\'aplicació de signatura o l\'extensió del navegador.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">No s\'ha pogut enviar la sol·licitud a l\'aplicació de signatura. Cap dels relays connectats l\'ha acceptada.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">L\'aprovació de la càrrega ha caducat. Obre l\'aplicació de signatura i torna-ho a provar.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">No s\'ha pogut signar l\'aprovació de la càrrega. Comprova els permisos a l\'aplicació de signatura.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Connectant amb el servidor de càrrega …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Imatge de previsualització</string>
+    <string name="clip_nostr_videoFile" formatted="false">Vídeo</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Error o rebuig del servidor (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">No s\'ha pogut connectar. És possible que el servidor no estigui disponible o bloquegi les càrregues des d\'aquest navegador.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Sense resposta ni progrés dins del temps límit.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">El navegador ha interromput la transferència. Mantén la pantalla encesa i queda\'t en aquesta pàgina; després torna-ho a provar.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">El punt de càrrega ha redirigit la sol·licitud.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">No s\'ha pogut verificar la resposta del servidor com a confirmació de càrrega.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Pujada del vídeo</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Pujant la imatge de previsualització</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Esperant la confirmació del servidor …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Queden uns {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Aprova la signatura a la teva aplicació o extensió del navegador.</string>
+    <string name="clip_nostr_publishing" formatted="false">Enviant la publicació als relays …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">La pujada ha fallat. Torna-ho a provar.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Ha caducat l\'aprovació de la signatura. Obre l\'aplicació de signatura i torna-ho a provar. El vídeo pujat es conserva.</string>
+    <string name="clip_nostr_signFailed" formatted="false">No s\'ha pogut signar la publicació. Pots tornar-ho a provar amb el vídeo pujat.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">No s\'ha pogut publicar la publicació. Pots tornar-ho a provar amb el vídeo pujat.</string>
+    <string name="clip_nostr_published" formatted="false">Vídeo publicat</string>
+    <string name="clip_nostr_publishedNote" formatted="false">La teva publicació ha arribat a {count} relays i és visible a NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Mira-ho a NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Fet</string>
+    <string name="clip_nostr_unavailable" formatted="false">No s\'ha pogut obrir la pàgina de publicació.</string>
+    <string name="clip_panel_all" formatted="false">Aplica a tot</string>
+    <string name="clip_panel_strength" formatted="false">Intensitat</string>
+    <string name="clip_panel_exposure" formatted="false">Exposició</string>
+    <string name="clip_panel_listen" formatted="false">Reprodueix la cançó</string>
+    <string name="clip_panel_stopListening" formatted="false">Atura la reproducció</string>
+    <string name="clip_panel_replace" formatted="false">Substitueix</string>
+    <string name="clip_panel_removeMusic" formatted="false">Elimina la música</string>
+    <string name="clip_panel_musicStart" formatted="false">Punt d\'inici de la cançó</string>
+    <string name="clip_panel_startAt" formatted="false">Comença a {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">arrossega per moure</string>
+    <string name="clip_panel_original" formatted="false">So original</string>
+    <string name="clip_panel_pickSong" formatted="false">Tria una cançó</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A o WAV dels teus fitxers.</string>
+    <string name="clip_look_normal" formatted="false">Normal</string>
+    <string name="clip_look_vivid" formatted="false">Vívid</string>
+    <string name="clip_look_dusk" formatted="false">Crepuscle</string>
+    <string name="clip_look_warm" formatted="false">Càlid</string>
+    <string name="clip_look_cool" formatted="false">Fred</string>
+    <string name="clip_look_pastel" formatted="false">Pastel</string>
+    <string name="clip_look_film" formatted="false">Pel·lícula</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">B&amp;N</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">Divisió RGB</string>
+    <string name="clip_look_duotone" formatted="false">Duotò</string>
+    <string name="clip_text_tabFont" formatted="false">Tipus de lletra</string>
+    <string name="clip_text_tabColor" formatted="false">Color</string>
+    <string name="clip_text_tabStyle" formatted="false">Estil</string>
+    <string name="clip_text_tabBlend" formatted="false">Fusió</string>
+    <string name="clip_text_tabMotion" formatted="false">Moviment</string>
+    <string name="clip_text_bgColor" formatted="false">Fons</string>
+    <string name="clip_text_opacity" formatted="false">Opacitat</string>
+    <string name="clip_text_highlighter" formatted="false">Marcador</string>
+    <string name="clip_text_neon" formatted="false">Neó</string>
+    <string name="clip_text_frosted" formatted="false">Esmerilat</string>
+    <string name="clip_blend_normal" formatted="false">Normal</string>
+    <string name="clip_blend_difference" formatted="false">Diferència</string>
+    <string name="clip_blend_exclusion" formatted="false">Exclusió</string>
+    <string name="clip_blend_overlay" formatted="false">Superposició</string>
+    <string name="clip_blend_screen" formatted="false">Pantalla</string>
+    <string name="clip_blend_multiply" formatted="false">Multiplicar</string>
+    <string name="clip_blend_hint" formatted="false">Diferència i Exclusió s\'inverteixen amb el vídeo que hi ha darrere del text.</string>
+    <string name="clip_anim_none" formatted="false">Cap</string>
+    <string name="clip_anim_pop" formatted="false">Aparició</string>
+    <string name="clip_anim_fade" formatted="false">Esvaïment</string>
+    <string name="clip_anim_slide_up" formatted="false">Llisca amunt</string>
+    <string name="clip_anim_typewriter" formatted="false">Màquina d\'escriure</string>
+    <string name="clip_overlay_image" formatted="false">Imatge</string>
+    <string name="clip_overlay_imageFailed" formatted="false">No s\'ha pogut carregar aquesta imatge.</string>
+    <string name="clip_overlay_effects" formatted="false">Efectes</string>
+    <string name="clip_keyframe_add" formatted="false">Fotograma clau</string>
+    <string name="clip_keyframe_remove" formatted="false">Elim. FC</string>
+    <string name="clip_keyframe_prev" formatted="false">Fotograma clau anterior</string>
+    <string name="clip_keyframe_next" formatted="false">Fotograma clau següent</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Esborra tots els fotogrames clau</string>
+    <string name="clip_keyframe_cleared" formatted="false">S\'han esborrat els fotogrames clau</string>
+    <string name="clip_layer_forward" formatted="false">Cap endavant</string>
+    <string name="clip_layer_backward" formatted="false">Cap enrere</string>
+</resources>

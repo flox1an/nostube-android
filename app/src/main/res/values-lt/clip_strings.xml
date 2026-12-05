@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Kamera</string>
+    <string name="clip_camera_unavailable" formatted="false">Kamera nepasiekiama</string>
+    <string name="clip_camera_retry" formatted="false">Bandykite dar kartą</string>
+    <string name="clip_camera_denied" formatted="false">Naršyklės nustatymuose leiskite šios svetainės kamerą ir mikrofoną. Vis tiek galite įkelti vaizdo įrašų iš savo galerijos.</string>
+    <string name="clip_camera_failed" formatted="false">Nepavyko paleisti kameros. Uždarykite kitas ją naudojančias programas ir bandykite dar kartą.</string>
+    <string name="clip_camera_length" formatted="false">Vaizdo įrašo trukmė</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} iš {max}</string>
+    <string name="clip_camera_restart" formatted="false">Atmesti visus dublius</string>
+    <string name="clip_camera_flip" formatted="false">Apversti</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Įrašymo greitis</string>
+    <string name="clip_camera_upload" formatted="false">Įkelti</string>
+    <string name="clip_camera_record" formatted="false">Įrašyti</string>
+    <string name="clip_camera_stop" formatted="false">Sustabdykite įrašymą</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Atšaukti atgalinį skaičiavimą</string>
+    <string name="clip_camera_deleteLast" formatted="false">Ištrinti paskutinį klipą</string>
+    <string name="clip_camera_toEditor" formatted="false">Tęskite redagavimą</string>
+    <string name="clip_camera_hint" formatted="false">Palieskite arba palaikykite · Braukite, kad pamatytumėte filtrus</string>
+    <string name="clip_camera_recording" formatted="false">Įrašymas</string>
+    <string name="clip_camera_saved" formatted="false">Klipas {n} išsaugotas</string>
+    <string name="clip_camera_startFailed" formatted="false">Nepavyko pradėti įrašymo.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Įrašo nepavyko išsaugoti.</string>
+    <string name="clip_camera_timerOn" formatted="false">Laikmatis: {n} sekundės</string>
+    <string name="clip_camera_timerOff" formatted="false">Išjungtas laikmatis</string>
+    <string name="clip_camera_musicTip" formatted="false">Patarimas: įrašykite su ausinėmis, kad muzika nebūtų paimta du kartus.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Ištrinti paskutinį klipą?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Paskutinis įrašytas klipas ({length}) bus pašalintas.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Pradėti iš naujo?</string>
+    <string name="clip_camera_restartText" formatted="false">Visi šio vaizdo įrašo klipai bus atmesti.</string>
+    <string name="clip_camera_exposure" formatted="false">Ekspozicija</string>
+    <string name="clip_speed" formatted="false">Greitis</string>
+    <string name="clip_filter" formatted="false">Filtrai</string>
+    <string name="clip_style" formatted="false">Stilius</string>
+    <string name="clip_style_colour" formatted="false">Spalva</string>
+    <string name="clip_style_motion" formatted="false">Judėjimas</string>
+    <string name="clip_style_template" formatted="false">Šablonas</string>
+    <string name="clip_style_templateHint" formatted="false">Spalva ir judėjimas vienu bakstelėjimu. Viskas lieka reguliuojama.</string>
+    <string name="clip_motion_none" formatted="false">Nėra</string>
+    <string name="clip_motion_zoomin" formatted="false">Priartinti</string>
+    <string name="clip_motion_zoomout" formatted="false">Nutolinti</string>
+    <string name="clip_motion_shake" formatted="false">Drebėjimas</string>
+    <string name="clip_motion_glitch" formatted="false">Gedimas</string>
+    <string name="clip_motion_flash" formatted="false">Blykstė</string>
+    <string name="clip_motion_whip" formatted="false">Mostas</string>
+    <string name="clip_motion_blur" formatted="false">Suliejimas</string>
+    <string name="clip_motion_punch" formatted="false">Smūgis</string>
+    <string name="clip_motion_pulse" formatted="false">Pulsas</string>
+    <string name="clip_motion_swing" formatted="false">Sūpynės</string>
+    <string name="clip_motion_slide" formatted="false">Įstumkite</string>
+    <string name="clip_motion_drop" formatted="false">Kritimas</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Chroma</string>
+    <string name="clip_motion_pixelate" formatted="false">Pikseliuoti</string>
+    <string name="clip_motion_strobe" formatted="false">Stroboskopas</string>
+    <string name="clip_transition_title" formatted="false">Perėjimas</string>
+    <string name="clip_transition_hint" formatted="false">Perėjimo metu klipai trumpam persidengia.</string>
+    <string name="clip_transition_none" formatted="false">Kirpimas</string>
+    <string name="clip_transition_whip" formatted="false">Mostas</string>
+    <string name="clip_transition_slide" formatted="false">Slinkimas</string>
+    <string name="clip_transition_zoom" formatted="false">Priartinimas</string>
+    <string name="clip_transition_dissolve" formatted="false">Perliejimas</string>
+    <string name="clip_transition_flash" formatted="false">Blykstė</string>
+    <string name="clip_transition_glitch" formatted="false">Gedimas</string>
+    <string name="clip_template_clean" formatted="false">Švarus</string>
+    <string name="clip_template_flash" formatted="false">Blyksniai</string>
+    <string name="clip_template_whip" formatted="false">Mostas</string>
+    <string name="clip_template_shake" formatted="false">Drebėjimas</string>
+    <string name="clip_timer" formatted="false">Laikmatis</string>
+    <string name="clip_music" formatted="false">Muzika</string>
+    <string name="clip_music_add" formatted="false">Pridėti muziką</string>
+    <string name="clip_delete" formatted="false">Ištrinti</string>
+    <string name="clip_discard" formatted="false">Išmesti</string>
+    <string name="clip_cancel" formatted="false">Atšaukti</string>
+    <string name="clip_done" formatted="false">Atlikta</string>
+    <string name="clip_import_unreadable" formatted="false">Negaliu skaityti: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Vaizdo įrašas gali būti ne ilgesnis kaip {max} sekundžių. Likusi dalis buvo nutraukta.</string>
+    <string name="clip_music_unreadable" formatted="false">Šio garso failo negalima nuskaityti. Išbandykite MP3, M4A arba WAV.</string>
+    <string name="clip_editor" formatted="false">Redaguoti</string>
+    <string name="clip_editor_moreClips" formatted="false">Įrašykite daugiau klipų</string>
+    <string name="clip_editor_undo" formatted="false">Anuliuoti</string>
+    <string name="clip_editor_next" formatted="false">Kitas</string>
+    <string name="clip_annotation_title" formatted="false">Tekstas ir balsas</string>
+    <string name="clip_annotation_export" formatted="false">Eksportuoti</string>
+    <string name="clip_annotation_position" formatted="false">Atkūrimo padėtis</string>
+    <string name="clip_annotation_elements" formatted="false">Elementai ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Pridėkite tekstą, lipduką arba balso įrašą.</string>
+    <string name="clip_annotation_start" formatted="false">Elemento pradžia</string>
+    <string name="clip_annotation_end" formatted="false">Elemento pabaiga</string>
+    <string name="clip_annotation_tools" formatted="false">Redaguoti elementą</string>
+    <string name="clip_annotation_back" formatted="false">Grįžti į tekstą ir balsą</string>
+    <string name="clip_editor_play" formatted="false">Leisti</string>
+    <string name="clip_editor_pause" formatted="false">Pauzė</string>
+    <string name="clip_editor_clips" formatted="false">Klipai</string>
+    <string name="clip_editor_trimStart" formatted="false">Klipo pradžia</string>
+    <string name="clip_editor_trimEnd" formatted="false">Klipo pabaiga</string>
+    <string name="clip_editor_startAt" formatted="false">Pradžia ties {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Pabaiga ties {time}</string>
+    <string name="clip_editor_tools" formatted="false">Redaguoti klipą</string>
+    <string name="clip_editor_split" formatted="false">Padalinti</string>
+    <string name="clip_editor_earlier" formatted="false">Anksčiau</string>
+    <string name="clip_editor_later" formatted="false">Vėliau</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Šio klipo greitis</string>
+    <string name="clip_editor_clip" formatted="false">Klipas {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Klipas {n} iš {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Pridėti vaizdo įrašą iš galerijos</string>
+    <string name="clip_editor_tooShort" formatted="false">Šis pasirinkimas per trumpas.</string>
+    <string name="clip_editor_splitHint" formatted="false">Bakstelėkite klipo viduje, kad pasirinktumėte, kur padalinti.</string>
+    <string name="clip_editor_deleted" formatted="false">Ištrintas klipas {n}</string>
+    <string name="clip_editor_speedTooLong" formatted="false">Esant {speed} greičiui vaizdo įrašas viršytų {max} sekundžių. Pirmiausia apkirpkite klipą.</string>
+    <string name="clip_editor_tooLong" formatted="false">Dėl to vaizdo įrašas būtų ilgesnis nei {max} sekundės. Pirmiausia apkirpkite klipą.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Stilius · klipas {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Kiekvienam klipui taikomas stilius</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Muzika pašalinta</string>
+    <string name="clip_editor_redo" formatted="false">Perdaryti</string>
+    <string name="clip_editor_film" formatted="false">Visas video</string>
+    <string name="clip_editor_duplicated" formatted="false">Klipas dubliuotas</string>
+    <string name="clip_text" formatted="false">Tekstas</string>
+    <string name="clip_text_add" formatted="false">Pridėti tekstą</string>
+    <string name="clip_text_edit" formatted="false">Redaguoti</string>
+    <string name="clip_text_remove" formatted="false">Ištrinti tekstą</string>
+    <string name="clip_text_placeholder" formatted="false">Įrašykite ką nors</string>
+    <string name="clip_text_style" formatted="false">Teksto stilius</string>
+    <string name="clip_text_color" formatted="false">Teksto spalva</string>
+    <string name="clip_text_target" formatted="false">Spalva redaguoti</string>
+    <string name="clip_text_letters" formatted="false">Raidės</string>
+    <string name="clip_text_custom" formatted="false">Individualizuota spalva</string>
+    <string name="clip_text_plain" formatted="false">Paprastas</string>
+    <string name="clip_text_box" formatted="false">Dėžutė</string>
+    <string name="clip_text_outline" formatted="false">Kontūras</string>
+    <string name="clip_sticker" formatted="false">Lipdukas</string>
+    <string name="clip_overlay_tools" formatted="false">Redaguoti tekstą arba lipduką</string>
+    <string name="clip_overlay_hint" formatted="false">Vilkite norėdami perkelti · suglauskite pirštus norėdami keisti dydį ir pasukti · laiką nustatykite žemiau</string>
+    <string name="clip_overlay_removed" formatted="false">Pašalinta</string>
+    <string name="clip_voice" formatted="false">Balsas</string>
+    <string name="clip_voice_recording" formatted="false">Įrašymas… bakstelėkite, kad sustabdytumėte</string>
+    <string name="clip_voice_denied" formatted="false">Leiskite svetainei naudoti mikrofoną balso įrašui.</string>
+    <string name="clip_voice_failed" formatted="false">Balso įrašo įrašyti nepavyko.</string>
+    <string name="clip_voice_added" formatted="false">Pridėtas balso įrašas</string>
+    <string name="clip_voice_remove" formatted="false">Ištrinti balso įrašą</string>
+    <string name="clip_voice_removed" formatted="false">Balso įrašas pašalintas</string>
+    <string name="clip_volume" formatted="false">Garsumas</string>
+    <string name="clip_volume_mute" formatted="false">Nutildyti klipą</string>
+    <string name="clip_volume_unmute" formatted="false">Įjungti klipo garsą</string>
+    <string name="clip_volume_muted" formatted="false">nutildytas</string>
+    <string name="clip_volume_all" formatted="false">Kiekvienam klipui taikomas garsumas</string>
+    <string name="clip_frame" formatted="false">Kadravimas</string>
+    <string name="clip_frame_zoom" formatted="false">Padidinti</string>
+    <string name="clip_frame_rotate" formatted="false">Pasukite 90°</string>
+    <string name="clip_frame_reset" formatted="false">Nustatyti iš naujo</string>
+    <string name="clip_frame_hint" formatted="false">Vilkite paveikslėlį, kad jį perkeltumėte · Suspauskite, kad padidintumėte mastelį</string>
+    <string name="clip_freeze" formatted="false">Užšaldyti</string>
+    <string name="clip_freeze_added" formatted="false">Pridėtas sustabdytas kadras</string>
+    <string name="clip_freeze_failed" formatted="false">Nepavyko sukurti sustabdyto kadro.</string>
+    <string name="clip_duplicate" formatted="false">Dubliuoti</string>
+    <string name="clip_music_synced" formatted="false">Kirpimai suderinti su ritmu</string>
+    <string name="clip_panel_syncBeats" formatted="false">Kirpti pagal ritmą</string>
+    <string name="clip_export_title" formatted="false">Kuriamas vaizdo įrašas</string>
+    <string name="clip_export_keepOpen" formatted="false">Laikykite programą atidarytą.</string>
+    <string name="clip_export_cancelled" formatted="false">Eksportas atšauktas.</string>
+    <string name="clip_export_failed" formatted="false">Eksportuoti nepavyko. {reason} Jūsų klipai saugomi.</string>
+    <string name="clip_export_empty" formatted="false">Laiko juosta tuščia.</string>
+    <string name="clip_export_missing" formatted="false">Trūksta įrašo arba jis tuščias.</string>
+    <string name="clip_export_noVideo" formatted="false">Ši naršyklė negali sukurti MP4 vaizdo įrašo.</string>
+    <string name="clip_export_noAudio" formatted="false">Ši naršyklė negali eksportuoti garso į MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Ši naršyklė negali perskaityti vieno iš klipų.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Ši naršyklė negali nuskaityti vieno iš klipų garso.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Ši naršyklė negali skaityti muzikos.</string>
+    <string name="clip_export_emptyResult" formatted="false">Eksportas tuščias.</string>
+    <string name="clip_result_video" formatted="false">Baigtas vaizdo įrašas</string>
+    <string name="clip_result_back" formatted="false">Grįžti į redagavimą</string>
+    <string name="clip_result_title" formatted="false">Jūsų vaizdo įrašas paruoštas</string>
+    <string name="clip_result_share" formatted="false">Dalintis</string>
+    <string name="clip_result_save" formatted="false">Išsaugoti</string>
+    <string name="clip_result_new" formatted="false">Naujas video</string>
+    <string name="clip_result_saving" formatted="false">Išsaugomas vaizdo įrašas.</string>
+    <string name="clip_result_shareFailed" formatted="false">Bendrinti nepavyko.</string>
+    <string name="clip_result_newTitle" formatted="false">Pradėti naują vaizdo įrašą?</string>
+    <string name="clip_result_newText" formatted="false">Šio vaizdo įrašo klipai bus atmesti. Pirmiausia išsaugokite arba bendrinkite, jei norite jį pasilikti.</string>
+    <string name="clip_nostr_action" formatted="false">Paskelbti vaizdo įrašą</string>
+    <string name="clip_nostr_change" formatted="false">Keisti ryšį</string>
+    <string name="clip_nostr_resume" formatted="false">Tęskite išsaugotą ryšį</string>
+    <string name="clip_nostr_disconnect" formatted="false">Atjungti išsaugotą seansą</string>
+    <string name="clip_nostr_disconnected" formatted="false">Ryšys pašalintas. Dabar galite vėl prisijungti.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Naršyklės plėtinys</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Prisijunkite naudodami šioje naršyklėje įdiegtą pasirašymo plėtinį.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Naudokite naršyklės plėtinį</string>
+    <string name="clip_nostr_noOutbox" formatted="false">{name} neturi publikavimo serverio. Pridėkite rašymo relay savo Nostr programoje ir vėl atidarykite šį puslapį.</string>
+    <string name="clip_nostr_destinations" formatted="false">Serverio informacija</string>
+    <string name="clip_nostr_outbox" formatted="false">Rašymo relay (išsiunčiami)</string>
+    <string name="clip_nostr_inbox" formatted="false">Skaitymo relay (gaunami)</string>
+    <string name="clip_nostr_none" formatted="false">Nė vienas nesukonfigūruotas</string>
+    <string name="clip_nostr_addTag" formatted="false">Pridėti</string>
+    <string name="clip_nostr_removeTag" formatted="false">Pašalinti žymą {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Bunker nuoroda</string>
+    <string name="clip_nostr_connect" formatted="false">Prisijunkite naudodami nuorodą</string>
+    <string name="clip_nostr_advanced" formatted="false">Išplėstinis prisijungimas</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Prisijunkite naudodami Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Nuskaitykite QR kodą naudodami pasirašymo programą.</string>
+    <string name="clip_nostr_qr" formatted="false">Nostr Connect QR kodas</string>
+    <string name="clip_nostr_openSigner" formatted="false">Atidarykite pasirašymo programą</string>
+    <string name="clip_nostr_copy" formatted="false">Nukopijuokite ryšio nuorodą</string>
+    <string name="clip_nostr_pairLink" formatted="false">Nostr Connect nuoroda</string>
+    <string name="clip_nostr_copied" formatted="false">Nuoroda nukopijuota. Atidarykite ją pasirašymo programoje.</string>
+    <string name="clip_nostr_auth" formatted="false">Atidarykite patvirtinimą naršyklėje</string>
+    <string name="clip_nostr_connecting" formatted="false">Jungiamasi…</string>
+    <string name="clip_nostr_finding" formatted="false">Ieškoma jūsų profilio ir įkėlimo serverių…</string>
+    <string name="clip_nostr_account" formatted="false">Prisijungta kaip {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">{name} neturi įkėlimo serverio. Pridėkite Blossom serverį savo Nostr programoje, tada vėl atidarykite šį puslapį.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Nepavyko prisijungti prie naršyklės plėtinio. Taip pat galite prisijungti naudodami QR kodą.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Nepavyko prisijungti. Dar kartą nuskaitykite QR kodą arba patikrinkite savo nuorodą.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Pavadinimas</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Suteikite savo vaizdo įrašui pavadinimą.</string>
+    <string name="clip_nostr_description" formatted="false">Aprašymas (nebūtina)</string>
+    <string name="clip_nostr_tags" formatted="false">Žymos (neprivaloma)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">pvz. Kelionės</string>
+    <string name="clip_nostr_public" formatted="false">Įkėlus vaizdo įrašas bus viešai paskelbtas Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Paskelbti</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Pridėkite turinio įspėjimą</string>
+    <string name="clip_nostr_warningReason" formatted="false">Įspėjimo priežastis (neprivaloma)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Nustatykite įrašo galiojimo laiką</string>
+    <string name="clip_nostr_expiration" formatted="false">Baigia galioti</string>
+    <string name="clip_nostr_oneDay" formatted="false">Po 24 valandų</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Po 7 dienų</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Po 30 dienų</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Po 90 dienų</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Įrašo galiojimas baigiasi. Vaizdo failas lieka įkėlimo serveryje.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Laukiame parašo…</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Skelbiama…</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Įkėlimo serveriai</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· Pasirinkta: {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Ruošiamas failas…</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Laukiama įkėlimo patvirtinimo. Patikrinkite pasirašymo programą arba naršyklės plėtinį.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Nepavyko išsiųsti užklausos pasirašymo programai. Nė viena prijungta relay jos nepriėmė.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Baigėsi įkėlimo patvirtinimo laikas. Atidarykite pasirašymo programą ir bandykite dar kartą.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Nepavyko pasirašyti įkėlimo patvirtinimo. Patikrinkite pasirašymo programos leidimus.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Jungiamasi prie įkėlimo serverio…</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Peržiūros paveikslėlis</string>
+    <string name="clip_nostr_videoFile" formatted="false">Vaizdo įrašas</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Serverio klaida arba atmetimas (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Nepavyko prisijungti. Serveris gali būti nepasiekiamas arba gali blokuoti įkėlimus iš šios naršyklės.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">Jokio atsakymo ar pažangos per nustatytą laiką.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Naršyklė nutraukė perdavimą. Laikykite ekraną įjungtą ir pasilikite šiame puslapyje, tada bandykite dar kartą.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Įkėlimo galutinis taškas peradresavo užklausą.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Nepavyko patvirtinti serverio atsakymo kaip įkėlimo patvirtinimo.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Vaizdo įrašo įkėlimas</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Įkeliamas peržiūros vaizdas</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Laukiama serverio patvirtinimo…</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Liko apie {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Patvirtinkite parašą programoje arba naršyklės plėtinyje.</string>
+    <string name="clip_nostr_publishing" formatted="false">Siunčiame savo įrašą į relay…</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Įkelti nepavyko. Bandykite dar kartą.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Pasirašymo patvirtinimo laikas baigėsi. Atidarykite pasirašymo programą ir bandykite dar kartą. Įkeltas vaizdo įrašas saugomas.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Nepavyko pasirašyti pranešimo. Galite bandyti dar kartą naudodami įkeltą vaizdo įrašą.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Nepavyko paskelbti įrašo. Galite bandyti dar kartą naudodami įkeltą vaizdo įrašą.</string>
+    <string name="clip_nostr_published" formatted="false">Paskelbtas vaizdo įrašas</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Jūsų įrašas pasiekė {count} relay ir matomas NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Žiūrėkite NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Atlikta</string>
+    <string name="clip_nostr_unavailable" formatted="false">Nepavyko atidaryti publikavimo puslapio.</string>
+    <string name="clip_panel_all" formatted="false">Taikyti visiems</string>
+    <string name="clip_panel_strength" formatted="false">Intensyvumas</string>
+    <string name="clip_panel_exposure" formatted="false">Ekspozicija</string>
+    <string name="clip_panel_listen" formatted="false">Groti dainą</string>
+    <string name="clip_panel_stopListening" formatted="false">Sustabdyti atkūrimą</string>
+    <string name="clip_panel_replace" formatted="false">Pakeiskite</string>
+    <string name="clip_panel_removeMusic" formatted="false">Pašalinti muziką</string>
+    <string name="clip_panel_musicStart" formatted="false">Pradinis taškas dainoje</string>
+    <string name="clip_panel_startAt" formatted="false">Prasideda nuo {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">vilkite, kad judėtumėte</string>
+    <string name="clip_panel_original" formatted="false">Originalus garsas</string>
+    <string name="clip_panel_pickSong" formatted="false">Pasirinkite dainą</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A arba WAV iš failų.</string>
+    <string name="clip_look_normal" formatted="false">Normalus</string>
+    <string name="clip_look_vivid" formatted="false">Ryškus</string>
+    <string name="clip_look_dusk" formatted="false">Sutemos</string>
+    <string name="clip_look_warm" formatted="false">Šiltas</string>
+    <string name="clip_look_cool" formatted="false">Šaltas</string>
+    <string name="clip_look_pastel" formatted="false">Pastelinė</string>
+    <string name="clip_look_film" formatted="false">Filmas</string>
+    <string name="clip_look_retro" formatted="false">Retro</string>
+    <string name="clip_look_mono" formatted="false">B&amp;W</string>
+    <string name="clip_look_noir" formatted="false">Noir</string>
+    <string name="clip_look_split" formatted="false">RGB padalintas</string>
+    <string name="clip_look_duotone" formatted="false">Duotone</string>
+    <string name="clip_text_tabFont" formatted="false">Šriftas</string>
+    <string name="clip_text_tabColor" formatted="false">Spalva</string>
+    <string name="clip_text_tabStyle" formatted="false">Stilius</string>
+    <string name="clip_text_tabBlend" formatted="false">Maišymas</string>
+    <string name="clip_text_tabMotion" formatted="false">Judėjimas</string>
+    <string name="clip_text_bgColor" formatted="false">Fonas</string>
+    <string name="clip_text_opacity" formatted="false">Neskaidrumas</string>
+    <string name="clip_text_highlighter" formatted="false">Žymeklis</string>
+    <string name="clip_text_neon" formatted="false">Neoninis</string>
+    <string name="clip_text_frosted" formatted="false">Apšalęs</string>
+    <string name="clip_blend_normal" formatted="false">Normalus</string>
+    <string name="clip_blend_difference" formatted="false">Skirtumas</string>
+    <string name="clip_blend_exclusion" formatted="false">Išskyrimas</string>
+    <string name="clip_blend_overlay" formatted="false">Perdanga</string>
+    <string name="clip_blend_screen" formatted="false">Ekranas</string>
+    <string name="clip_blend_multiply" formatted="false">Daugyba</string>
+    <string name="clip_blend_hint" formatted="false">Skirtumo ir išskyrimo režimai invertuoja spalvas pagal vaizdą už teksto.</string>
+    <string name="clip_anim_none" formatted="false">Nėra</string>
+    <string name="clip_anim_pop" formatted="false">Pop</string>
+    <string name="clip_anim_fade" formatted="false">Išblukti</string>
+    <string name="clip_anim_slide_up" formatted="false">Slinkimas aukštyn</string>
+    <string name="clip_anim_typewriter" formatted="false">Rašomąja mašinėle</string>
+    <string name="clip_overlay_image" formatted="false">Vaizdas</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Nepavyko įkelti šio vaizdo.</string>
+    <string name="clip_overlay_effects" formatted="false">Efektai</string>
+    <string name="clip_keyframe_add" formatted="false">Pagrindinis kadras</string>
+    <string name="clip_keyframe_remove" formatted="false">Šalinti kadrą</string>
+    <string name="clip_keyframe_prev" formatted="false">Ankstesnis pagrindinis kadras</string>
+    <string name="clip_keyframe_next" formatted="false">Kitas pagrindinis kadras</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Išvalyti visus pagrindinius kadrus</string>
+    <string name="clip_keyframe_cleared" formatted="false">Pagrindiniai kadrai išvalyti</string>
+    <string name="clip_layer_forward" formatted="false">Pirmyn</string>
+    <string name="clip_layer_backward" formatted="false">Atgal</string>
+</resources>

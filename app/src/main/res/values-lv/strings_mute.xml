@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Citas darbības</string>
+    <string name="channel_mute">Apklusināt</string>
+    <string name="channel_unmute">Atcelt apklusināšanu</string>
+    <string name="channel_mute_title">Apklusināt %1$s?</string>
+    <string name="channel_mute_body">Tu vairs neredzēsi šī kanāla video, īsos video un komentārus. Tavs apklusināto saraksts tiek publicēts Nostr, tāpēc arī citas lietotnes to ievēro.</string>
+    <string name="channel_muted_notice">Tu esi apklusinājis šo kanālu. Tā video tavās plūsmās ir paslēpti.</string>
+    <string name="channel_cancel">Atcelt</string>
+    <string name="main_muted">Kanāls apklusināts</string>
+    <string name="main_unmuted">Apklusināšana atcelta</string>
+    <string name="main_mute_failed">Neizdevās atjaunināt apklusināto sarakstu. Mēģini vēlreiz.</string>
+</resources>

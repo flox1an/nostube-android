@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Ďalšie akcie</string>
+    <string name="channel_mute">Stlmiť</string>
+    <string name="channel_unmute">Zrušiť stlmenie</string>
+    <string name="channel_mute_title">Stlmiť %1$s?</string>
+    <string name="channel_mute_body">Už neuvidíte videá, shorts ani komentáre tohto kanála. Váš zoznam stlmených sa zverejňuje na Nostri, takže ho rešpektujú aj iné aplikácie.</string>
+    <string name="channel_muted_notice">Tento kanál ste stlmili. Jeho videá sú vo vašich kanáloch skryté.</string>
+    <string name="channel_cancel">Zrušiť</string>
+    <string name="main_muted">Kanál stlmený</string>
+    <string name="main_unmuted">Stlmenie zrušené</string>
+    <string name="main_mute_failed">Zoznam stlmených sa nepodarilo aktualizovať. Skúste to znova.</string>
+</resources>

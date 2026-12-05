@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_more_actions">Flere handlinger</string>
+    <string name="channel_mute">Skjul</string>
+    <string name="channel_unmute">Vis igen</string>
+    <string name="channel_mute_title">Skjul %1$s?</string>
+    <string name="channel_mute_body">Du ser ikke længere deres videoer, shorts eller kommentarer. Din liste over skjulte konti udgives på Nostr, så andre apps også respekterer den.</string>
+    <string name="channel_muted_notice">Du har skjult denne kanal. Dens videoer er skjult i dine feeds.</string>
+    <string name="channel_cancel">Annuller</string>
+    <string name="main_muted">Kanal skjult</string>
+    <string name="main_unmuted">Kanal vises igen</string>
+    <string name="main_mute_failed">Listen over skjulte konti kunne ikke opdateres. Prøv igen.</string>
+</resources>

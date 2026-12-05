@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from values/clip_strings.xml. -->
+<resources>
+    <string name="clip_camera" formatted="false">Камера</string>
+    <string name="clip_camera_unavailable" formatted="false">Камера недоступна</string>
+    <string name="clip_camera_retry" formatted="false">Повторить</string>
+    <string name="clip_camera_denied" formatted="false">Разрешите этому сайту доступ к камере и микрофону в настройках браузера. Вы по-прежнему можете загружать видео из галереи.</string>
+    <string name="clip_camera_failed" formatted="false">Не удалось запустить камеру. Закройте другие приложения, использующие её, и повторите попытку.</string>
+    <string name="clip_camera_length" formatted="false">Длительность видео</string>
+    <string name="clip_camera_lengthValue" formatted="false">{used} из {max}</string>
+    <string name="clip_camera_restart" formatted="false">Удалить все дубли</string>
+    <string name="clip_camera_flip" formatted="false">Переключить камеру</string>
+    <string name="clip_camera_recordSpeed" formatted="false">Скорость записи</string>
+    <string name="clip_camera_upload" formatted="false">Загрузить</string>
+    <string name="clip_camera_record" formatted="false">Записать</string>
+    <string name="clip_camera_stop" formatted="false">Остановить запись</string>
+    <string name="clip_camera_cancelCountdown" formatted="false">Отменить обратный отсчёт</string>
+    <string name="clip_camera_deleteLast" formatted="false">Удалить последний клип</string>
+    <string name="clip_camera_toEditor" formatted="false">Перейти к монтажу</string>
+    <string name="clip_camera_hint" formatted="false">Нажмите или удерживайте · Проведите для выбора фильтра</string>
+    <string name="clip_camera_recording" formatted="false">Идёт запись</string>
+    <string name="clip_camera_saved" formatted="false">Клип {n} сохранён</string>
+    <string name="clip_camera_startFailed" formatted="false">Не удалось начать запись.</string>
+    <string name="clip_camera_saveFailed" formatted="false">Не удалось сохранить запись.</string>
+    <string name="clip_camera_timerOn" formatted="false">Таймер: {n} с</string>
+    <string name="clip_camera_timerOff" formatted="false">Таймер выключен</string>
+    <string name="clip_camera_musicTip" formatted="false">Совет: записывайте в наушниках, чтобы музыка не записалась дважды.</string>
+    <string name="clip_camera_deleteLastTitle" formatted="false">Удалить последний клип?</string>
+    <string name="clip_camera_deleteLastText" formatted="false">Последний записанный клип ({length}) будет удалён.</string>
+    <string name="clip_camera_restartTitle" formatted="false">Начать заново?</string>
+    <string name="clip_camera_restartText" formatted="false">Все клипы этого видео будут удалены.</string>
+    <string name="clip_camera_exposure" formatted="false">Экспозиция</string>
+    <string name="clip_speed" formatted="false">Скорость</string>
+    <string name="clip_filter" formatted="false">Фильтры</string>
+    <string name="clip_style" formatted="false">Стиль</string>
+    <string name="clip_style_colour" formatted="false">Цвет</string>
+    <string name="clip_style_motion" formatted="false">Движение</string>
+    <string name="clip_style_template" formatted="false">Шаблон</string>
+    <string name="clip_style_templateHint" formatted="false">Цвет и движение одним нажатием. Всё можно настроить.</string>
+    <string name="clip_motion_none" formatted="false">Нет</string>
+    <string name="clip_motion_zoomin" formatted="false">Приближение</string>
+    <string name="clip_motion_zoomout" formatted="false">Отдаление</string>
+    <string name="clip_motion_shake" formatted="false">Встряска</string>
+    <string name="clip_motion_glitch" formatted="false">Глитч</string>
+    <string name="clip_motion_flash" formatted="false">Вспышка</string>
+    <string name="clip_motion_whip" formatted="false">Рывок</string>
+    <string name="clip_motion_blur" formatted="false">Размытие</string>
+    <string name="clip_motion_punch" formatted="false">Толчок</string>
+    <string name="clip_motion_pulse" formatted="false">Пульсация</string>
+    <string name="clip_motion_swing" formatted="false">Качание</string>
+    <string name="clip_motion_slide" formatted="false">Появление сдвигом</string>
+    <string name="clip_motion_drop" formatted="false">Падение</string>
+    <string name="clip_motion_vhs" formatted="false">VHS</string>
+    <string name="clip_motion_chroma" formatted="false">Хроматика</string>
+    <string name="clip_motion_pixelate" formatted="false">Пикселизация</string>
+    <string name="clip_motion_strobe" formatted="false">Стробоскоп</string>
+    <string name="clip_transition_title" formatted="false">Переход</string>
+    <string name="clip_transition_hint" formatted="false">Во время перехода клипы ненадолго накладываются друг на друга.</string>
+    <string name="clip_transition_none" formatted="false">Склейка</string>
+    <string name="clip_transition_whip" formatted="false">Рывок</string>
+    <string name="clip_transition_slide" formatted="false">Сдвиг</string>
+    <string name="clip_transition_zoom" formatted="false">Масштабирование</string>
+    <string name="clip_transition_dissolve" formatted="false">Растворение</string>
+    <string name="clip_transition_flash" formatted="false">Вспышка</string>
+    <string name="clip_transition_glitch" formatted="false">Глитч</string>
+    <string name="clip_template_clean" formatted="false">Чистый</string>
+    <string name="clip_template_flash" formatted="false">Вспышки</string>
+    <string name="clip_template_whip" formatted="false">Рывок</string>
+    <string name="clip_template_shake" formatted="false">Встряска</string>
+    <string name="clip_timer" formatted="false">Таймер</string>
+    <string name="clip_music" formatted="false">Музыка</string>
+    <string name="clip_music_add" formatted="false">Добавить музыку</string>
+    <string name="clip_delete" formatted="false">Удалить</string>
+    <string name="clip_discard" formatted="false">Отбросить</string>
+    <string name="clip_cancel" formatted="false">Отмена</string>
+    <string name="clip_done" formatted="false">Готово</string>
+    <string name="clip_import_unreadable" formatted="false">Не удалось прочитать: {names}</string>
+    <string name="clip_import_tooLong" formatted="false">Максимальная длительность видео — {max} с. Остальная часть обрезана.</string>
+    <string name="clip_music_unreadable" formatted="false">Не удалось прочитать аудиофайл. Попробуйте MP3, M4A или WAV.</string>
+    <string name="clip_editor" formatted="false">Редактировать</string>
+    <string name="clip_editor_moreClips" formatted="false">Записать ещё клипы</string>
+    <string name="clip_editor_undo" formatted="false">Отменить</string>
+    <string name="clip_editor_next" formatted="false">Далее</string>
+    <string name="clip_annotation_title" formatted="false">Текст и голос</string>
+    <string name="clip_annotation_export" formatted="false">Экспорт</string>
+    <string name="clip_annotation_position" formatted="false">Позиция воспроизведения</string>
+    <string name="clip_annotation_elements" formatted="false">Элементы ({count})</string>
+    <string name="clip_annotation_empty" formatted="false">Добавьте текст, стикер или озвучку.</string>
+    <string name="clip_annotation_start" formatted="false">Начало элемента</string>
+    <string name="clip_annotation_end" formatted="false">Конец элемента</string>
+    <string name="clip_annotation_tools" formatted="false">Редактировать элемент</string>
+    <string name="clip_annotation_back" formatted="false">Назад к тексту и голосу</string>
+    <string name="clip_editor_play" formatted="false">Воспроизвести</string>
+    <string name="clip_editor_pause" formatted="false">Пауза</string>
+    <string name="clip_editor_clips" formatted="false">Клипы</string>
+    <string name="clip_editor_trimStart" formatted="false">Начало клипа</string>
+    <string name="clip_editor_trimEnd" formatted="false">Конец клипа</string>
+    <string name="clip_editor_startAt" formatted="false">Начало: {time}</string>
+    <string name="clip_editor_endAt" formatted="false">Конец: {time}</string>
+    <string name="clip_editor_tools" formatted="false">Редактировать клип</string>
+    <string name="clip_editor_split" formatted="false">Разделить</string>
+    <string name="clip_editor_earlier" formatted="false">Раньше</string>
+    <string name="clip_editor_later" formatted="false">Позже</string>
+    <string name="clip_editor_clipSpeed" formatted="false">Скорость этого клипа</string>
+    <string name="clip_editor_clip" formatted="false">Клип {n}, {length}</string>
+    <string name="clip_editor_clipOf" formatted="false">Клип {n} из {count}</string>
+    <string name="clip_editor_addFromGallery" formatted="false">Добавить видео из галереи</string>
+    <string name="clip_editor_tooShort" formatted="false">Выбранный фрагмент слишком короткий.</string>
+    <string name="clip_editor_splitHint" formatted="false">Нажмите на клип, чтобы выбрать место разделения.</string>
+    <string name="clip_editor_deleted" formatted="false">Клип {n} удалён</string>
+    <string name="clip_editor_speedTooLong" formatted="false">При скорости {speed} видео будет длиннее {max} с. Сначала обрежьте клип.</string>
+    <string name="clip_editor_tooLong" formatted="false">Видео будет длиннее {max} с. Сначала обрежьте клип.</string>
+    <string name="clip_editor_styleTitle" formatted="false">Стиль · клип {n}</string>
+    <string name="clip_editor_styleAll" formatted="false">Стиль применён ко всем клипам</string>
+    <string name="clip_editor_musicRemoved" formatted="false">Музыка удалена</string>
+    <string name="clip_editor_redo" formatted="false">Повторить действие</string>
+    <string name="clip_editor_film" formatted="false">Всё видео</string>
+    <string name="clip_editor_duplicated" formatted="false">Клип продублирован</string>
+    <string name="clip_text" formatted="false">Текст</string>
+    <string name="clip_text_add" formatted="false">Добавить текст</string>
+    <string name="clip_text_edit" formatted="false">Редактировать</string>
+    <string name="clip_text_remove" formatted="false">Удалить текст</string>
+    <string name="clip_text_placeholder" formatted="false">Введите текст</string>
+    <string name="clip_text_style" formatted="false">Стиль текста</string>
+    <string name="clip_text_color" formatted="false">Цвет текста</string>
+    <string name="clip_text_target" formatted="false">Что окрасить</string>
+    <string name="clip_text_letters" formatted="false">Буквы</string>
+    <string name="clip_text_custom" formatted="false">Свой цвет</string>
+    <string name="clip_text_plain" formatted="false">Обычный</string>
+    <string name="clip_text_box" formatted="false">Подложка</string>
+    <string name="clip_text_outline" formatted="false">Контур</string>
+    <string name="clip_sticker" formatted="false">Стикер</string>
+    <string name="clip_overlay_tools" formatted="false">Редактировать текст или стикер</string>
+    <string name="clip_overlay_hint" formatted="false">Перетащите для перемещения · сведите или разведите пальцы для изменения размера и поворота · задайте время ниже</string>
+    <string name="clip_overlay_removed" formatted="false">Удалено</string>
+    <string name="clip_voice" formatted="false">Голос</string>
+    <string name="clip_voice_recording" formatted="false">Идёт запись … нажмите, чтобы остановить</string>
+    <string name="clip_voice_denied" formatted="false">Разрешите этому сайту доступ к микрофону, чтобы записать озвучку.</string>
+    <string name="clip_voice_failed" formatted="false">Не удалось записать озвучку.</string>
+    <string name="clip_voice_added" formatted="false">Озвучка добавлена</string>
+    <string name="clip_voice_remove" formatted="false">Удалить озвучку</string>
+    <string name="clip_voice_removed" formatted="false">Озвучка удалена</string>
+    <string name="clip_volume" formatted="false">Громкость</string>
+    <string name="clip_volume_mute" formatted="false">Выключить звук клипа</string>
+    <string name="clip_volume_unmute" formatted="false">Включить звук клипа</string>
+    <string name="clip_volume_muted" formatted="false">звук выключен</string>
+    <string name="clip_volume_all" formatted="false">Громкость применена ко всем клипам</string>
+    <string name="clip_frame" formatted="false">Кадр</string>
+    <string name="clip_frame_zoom" formatted="false">Масштаб</string>
+    <string name="clip_frame_rotate" formatted="false">Повернуть на 90°</string>
+    <string name="clip_frame_reset" formatted="false">Сбросить</string>
+    <string name="clip_frame_hint" formatted="false">Перетащите изображение для перемещения · сведите или разведите пальцы для изменения масштаба</string>
+    <string name="clip_freeze" formatted="false">Стоп-кадр</string>
+    <string name="clip_freeze_added" formatted="false">Стоп-кадр добавлен</string>
+    <string name="clip_freeze_failed" formatted="false">Не удалось создать стоп-кадр.</string>
+    <string name="clip_duplicate" formatted="false">Дублировать</string>
+    <string name="clip_music_synced" formatted="false">Склейки подстроены под ритм</string>
+    <string name="clip_panel_syncBeats" formatted="false">Монтаж под ритм</string>
+    <string name="clip_export_title" formatted="false">Создание видео</string>
+    <string name="clip_export_keepOpen" formatted="false">Не закрывайте приложение.</string>
+    <string name="clip_export_cancelled" formatted="false">Экспорт отменён.</string>
+    <string name="clip_export_failed" formatted="false">Не удалось экспортировать видео. {reason} Ваши клипы сохранены.</string>
+    <string name="clip_export_empty" formatted="false">Шкала времени пуста.</string>
+    <string name="clip_export_missing" formatted="false">Одна из записей отсутствует или пуста.</string>
+    <string name="clip_export_noVideo" formatted="false">Этот браузер не может создавать видео в формате MP4.</string>
+    <string name="clip_export_noAudio" formatted="false">Этот браузер не может экспортировать звук в MP4.</string>
+    <string name="clip_export_clipUnreadable" formatted="false">Этот браузер не может прочитать один из клипов.</string>
+    <string name="clip_export_soundUnreadable" formatted="false">Этот браузер не может прочитать звук одного из клипов.</string>
+    <string name="clip_export_musicUnreadable" formatted="false">Этот браузер не может прочитать музыку.</string>
+    <string name="clip_export_emptyResult" formatted="false">Экспортированный файл пуст.</string>
+    <string name="clip_result_video" formatted="false">Готовое видео</string>
+    <string name="clip_result_back" formatted="false">Вернуться к монтажу</string>
+    <string name="clip_result_title" formatted="false">Ваше видео готово</string>
+    <string name="clip_result_share" formatted="false">Поделиться</string>
+    <string name="clip_result_save" formatted="false">Сохранить</string>
+    <string name="clip_result_new" formatted="false">Новое видео</string>
+    <string name="clip_result_saving" formatted="false">Сохранение видео.</string>
+    <string name="clip_result_shareFailed" formatted="false">Не удалось поделиться видео.</string>
+    <string name="clip_result_newTitle" formatted="false">Создать новое видео?</string>
+    <string name="clip_result_newText" formatted="false">Клипы этого видео будут удалены. Если хотите сохранить видео, сначала сохраните его или поделитесь им.</string>
+    <string name="clip_nostr_action" formatted="false">Опубликовать видео</string>
+    <string name="clip_nostr_change" formatted="false">Сменить подключение</string>
+    <string name="clip_nostr_resume" formatted="false">Продолжить с сохранённым подключением</string>
+    <string name="clip_nostr_disconnect" formatted="false">Отключить сохранённую сессию</string>
+    <string name="clip_nostr_disconnected" formatted="false">Подключение удалено. Теперь вы можете войти снова.</string>
+    <string name="clip_nostr_extensionTitle" formatted="false">Расширение браузера</string>
+    <string name="clip_nostr_extensionHint" formatted="false">Войдите с помощью приложения для подписи, установленного в этом браузере.</string>
+    <string name="clip_nostr_connectTitle" formatted="false">Nostr Connect</string>
+    <string name="clip_nostr_extension" formatted="false">Использовать расширение браузера</string>
+    <string name="clip_nostr_noOutbox" formatted="false">У {name} нет сервера для публикации. Добавьте ретранслятор для записи в приложении Nostr и откройте эту страницу заново.</string>
+    <string name="clip_nostr_destinations" formatted="false">Сведения о серверах</string>
+    <string name="clip_nostr_outbox" formatted="false">Ретрансляторы для записи (outbox)</string>
+    <string name="clip_nostr_inbox" formatted="false">Ретрансляторы для чтения (inbox)</string>
+    <string name="clip_nostr_none" formatted="false">Не настроены</string>
+    <string name="clip_nostr_addTag" formatted="false">Добавить</string>
+    <string name="clip_nostr_removeTag" formatted="false">Удалить тег {tag}</string>
+    <string name="clip_nostr_bunker" formatted="false">Ссылка Bunker</string>
+    <string name="clip_nostr_connect" formatted="false">Войти по ссылке</string>
+    <string name="clip_nostr_advanced" formatted="false">Дополнительные способы входа</string>
+    <string name="clip_nostr_signInTitle" formatted="false">Войти через Nostr</string>
+    <string name="clip_nostr_scan" formatted="false">Отсканируйте QR-код приложением для подписи.</string>
+    <string name="clip_nostr_qr" formatted="false">QR-код Nostr Connect</string>
+    <string name="clip_nostr_openSigner" formatted="false">Открыть приложение для подписи</string>
+    <string name="clip_nostr_copy" formatted="false">Скопировать ссылку для подключения</string>
+    <string name="clip_nostr_pairLink" formatted="false">Ссылка Nostr Connect</string>
+    <string name="clip_nostr_copied" formatted="false">Ссылка скопирована. Откройте её в приложении для подписи.</string>
+    <string name="clip_nostr_auth" formatted="false">Открыть подтверждение в браузере</string>
+    <string name="clip_nostr_connecting" formatted="false">Подключение …</string>
+    <string name="clip_nostr_finding" formatted="false">Поиск вашего профиля и серверов загрузки …</string>
+    <string name="clip_nostr_account" formatted="false">Вы вошли как {name}</string>
+    <string name="clip_nostr_noServers" formatted="false">У {name} нет сервера загрузки. Добавьте сервер Blossom в приложении Nostr и откройте эту страницу заново.</string>
+    <string name="clip_nostr_extensionFailed" formatted="false">Не удалось подключиться к расширению браузера. Вы также можете войти с помощью QR-кода.</string>
+    <string name="clip_nostr_connectFailed" formatted="false">Не удалось войти. Отсканируйте QR-код ещё раз или проверьте ссылку.</string>
+    <string name="clip_nostr_videoTitle" formatted="false">Название</string>
+    <string name="clip_nostr_titleRequired" formatted="false">Укажите название видео.</string>
+    <string name="clip_nostr_description" formatted="false">Описание (необязательно)</string>
+    <string name="clip_nostr_tags" formatted="false">Теги (необязательно)</string>
+    <string name="clip_nostr_tagsHint" formatted="false">Например, путешествия</string>
+    <string name="clip_nostr_public" formatted="false">После загрузки ваше видео станет общедоступным в Nostr.</string>
+    <string name="clip_nostr_submit" formatted="false">Опубликовать</string>
+    <string name="clip_nostr_contentWarning" formatted="false">Добавить предупреждение о содержимом</string>
+    <string name="clip_nostr_warningReason" formatted="false">Причина предупреждения (необязательно)</string>
+    <string name="clip_nostr_enableExpiration" formatted="false">Установить срок действия публикации</string>
+    <string name="clip_nostr_expiration" formatted="false">Срок действия истекает</string>
+    <string name="clip_nostr_oneDay" formatted="false">Через 24 часа</string>
+    <string name="clip_nostr_oneWeek" formatted="false">Через 7 дней</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">Через 30 дней</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">Через 90 дней</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Срок действия публикации истечёт. Видеофайл останется на сервере загрузки.</string>
+    <string name="clip_nostr_waitingSignature" formatted="false">Ожидание подписи …</string>
+    <string name="clip_nostr_waitingPublish" formatted="false">Публикация …</string>
+    <string name="clip_nostr_uploadTargets" formatted="false">Серверы загрузки</string>
+    <string name="clip_nostr_selectedServers" formatted="false">· выбрано: {count}</string>
+    <string name="clip_nostr_uploadPreparing" formatted="false">Подготовка файла …</string>
+    <string name="clip_nostr_uploadApproval" formatted="false">Ожидание подтверждения загрузки. Проверьте приложение для подписи или расширение браузера.</string>
+    <string name="clip_nostr_signerRelayUnavailable" formatted="false">Не удалось отправить запрос в приложение для подписи. Ни один из подключённых ретрансляторов его не принял.</string>
+    <string name="clip_nostr_approvalTimeout" formatted="false">Время ожидания подтверждения загрузки истекло. Откройте приложение для подписи и повторите попытку.</string>
+    <string name="clip_nostr_approvalFailed" formatted="false">Не удалось подписать подтверждение загрузки. Проверьте разрешения в приложении для подписи.</string>
+    <string name="clip_nostr_uploadConnecting" formatted="false">Подключение к серверу загрузки …</string>
+    <string name="clip_nostr_uploadIssue" formatted="false">{server} ({file}) · {reason}</string>
+    <string name="clip_nostr_previewImage" formatted="false">Изображение для предпросмотра</string>
+    <string name="clip_nostr_videoFile" formatted="false">Видео</string>
+    <string name="clip_nostr_uploadHttp" formatted="false">Ошибка сервера или отказ (HTTP {status})</string>
+    <string name="clip_nostr_uploadNetwork" formatted="false">Не удалось подключиться. Возможно, сервер недоступен или блокирует загрузки из этого браузера.</string>
+    <string name="clip_nostr_uploadTimeout" formatted="false">За отведённое время не получен ответ и загрузка не продвинулась.</string>
+    <string name="clip_nostr_uploadInterrupted" formatted="false">Браузер прервал передачу. Не выключайте экран и не покидайте эту страницу, затем повторите попытку.</string>
+    <string name="clip_nostr_uploadRedirected" formatted="false">Сервер загрузки перенаправил запрос.</string>
+    <string name="clip_nostr_uploadBadResponse" formatted="false">Не удалось проверить, подтверждает ли ответ сервера загрузку.</string>
+    <string name="clip_nostr_videoUpload" formatted="false">Загрузка видео</string>
+    <string name="clip_nostr_thumbnailUpload" formatted="false">Загрузка изображения для предпросмотра</string>
+    <string name="clip_nostr_uploadConfirming" formatted="false">Ожидание подтверждения сервера …</string>
+    <string name="clip_nostr_uploadRemaining" formatted="false">Осталось примерно {time}</string>
+    <string name="clip_nostr_signing" formatted="false">Подтвердите подпись в приложении или расширении браузера.</string>
+    <string name="clip_nostr_publishing" formatted="false">Отправка публикации на ретрансляторы …</string>
+    <string name="clip_nostr_uploadFailed" formatted="false">Не удалось загрузить. Повторите попытку.</string>
+    <string name="clip_nostr_signTimeout" formatted="false">Время ожидания подтверждения подписи истекло. Откройте приложение для подписи и повторите попытку. Загруженное видео сохранено.</string>
+    <string name="clip_nostr_signFailed" formatted="false">Не удалось подписать публикацию. Вы можете повторить попытку с загруженным видео.</string>
+    <string name="clip_nostr_publishFailed" formatted="false">Не удалось опубликовать запись. Вы можете повторить попытку с загруженным видео.</string>
+    <string name="clip_nostr_published" formatted="false">Видео опубликовано</string>
+    <string name="clip_nostr_publishedNote" formatted="false">Публикация отправлена на ретрансляторы ({count}) и видна в NosTube.</string>
+    <string name="clip_nostr_view" formatted="false">Смотреть в NosTube</string>
+    <string name="clip_nostr_done" formatted="false">Готово</string>
+    <string name="clip_nostr_unavailable" formatted="false">Не удалось открыть страницу публикации.</string>
+    <string name="clip_panel_all" formatted="false">Применить ко всем</string>
+    <string name="clip_panel_strength" formatted="false">Интенсивность</string>
+    <string name="clip_panel_exposure" formatted="false">Экспозиция</string>
+    <string name="clip_panel_listen" formatted="false">Воспроизвести трек</string>
+    <string name="clip_panel_stopListening" formatted="false">Остановить воспроизведение</string>
+    <string name="clip_panel_replace" formatted="false">Заменить</string>
+    <string name="clip_panel_removeMusic" formatted="false">Удалить музыку</string>
+    <string name="clip_panel_musicStart" formatted="false">Начальная точка трека</string>
+    <string name="clip_panel_startAt" formatted="false">Начало: {time}</string>
+    <string name="clip_panel_moveSection" formatted="false">перетащите для перемещения</string>
+    <string name="clip_panel_original" formatted="false">Исходный звук</string>
+    <string name="clip_panel_pickSong" formatted="false">Выбрать трек</string>
+    <string name="clip_panel_formats" formatted="false">MP3, M4A или WAV из ваших файлов.</string>
+    <string name="clip_look_normal" formatted="false">Обычный</string>
+    <string name="clip_look_vivid" formatted="false">Яркий</string>
+    <string name="clip_look_dusk" formatted="false">Сумерки</string>
+    <string name="clip_look_warm" formatted="false">Тёплый</string>
+    <string name="clip_look_cool" formatted="false">Холодный</string>
+    <string name="clip_look_pastel" formatted="false">Пастель</string>
+    <string name="clip_look_film" formatted="false">Плёнка</string>
+    <string name="clip_look_retro" formatted="false">Ретро</string>
+    <string name="clip_look_mono" formatted="false">Чёрно-белый</string>
+    <string name="clip_look_noir" formatted="false">Нуар</string>
+    <string name="clip_look_split" formatted="false">Разделение RGB</string>
+    <string name="clip_look_duotone" formatted="false">Двухцветный</string>
+    <string name="clip_text_tabFont" formatted="false">Шрифт</string>
+    <string name="clip_text_tabColor" formatted="false">Цвет</string>
+    <string name="clip_text_tabStyle" formatted="false">Стиль</string>
+    <string name="clip_text_tabBlend" formatted="false">Наложение</string>
+    <string name="clip_text_tabMotion" formatted="false">Движение</string>
+    <string name="clip_text_bgColor" formatted="false">Фон</string>
+    <string name="clip_text_opacity" formatted="false">Непрозрачность</string>
+    <string name="clip_text_highlighter" formatted="false">Маркер</string>
+    <string name="clip_text_neon" formatted="false">Неон</string>
+    <string name="clip_text_frosted" formatted="false">Матовое стекло</string>
+    <string name="clip_blend_normal" formatted="false">Обычный</string>
+    <string name="clip_blend_difference" formatted="false">Разница</string>
+    <string name="clip_blend_exclusion" formatted="false">Исключение</string>
+    <string name="clip_blend_overlay" formatted="false">Перекрытие</string>
+    <string name="clip_blend_screen" formatted="false">Экран</string>
+    <string name="clip_blend_multiply" formatted="false">Умножение</string>
+    <string name="clip_blend_hint" formatted="false">Режимы «Разница» и «Исключение» инвертируют цвета с учётом видео под текстом.</string>
+    <string name="clip_anim_none" formatted="false">Нет</string>
+    <string name="clip_anim_pop" formatted="false">Всплывание</string>
+    <string name="clip_anim_fade" formatted="false">Плавное появление</string>
+    <string name="clip_anim_slide_up" formatted="false">Сдвиг вверх</string>
+    <string name="clip_anim_typewriter" formatted="false">Печатная машинка</string>
+    <string name="clip_overlay_image" formatted="false">Изображение</string>
+    <string name="clip_overlay_imageFailed" formatted="false">Не удалось загрузить изображение.</string>
+    <string name="clip_overlay_effects" formatted="false">Эффекты</string>
+    <string name="clip_keyframe_add" formatted="false">Ключевой кадр</string>
+    <string name="clip_keyframe_remove" formatted="false">Удалить кадр</string>
+    <string name="clip_keyframe_prev" formatted="false">Предыдущий ключевой кадр</string>
+    <string name="clip_keyframe_next" formatted="false">Следующий ключевой кадр</string>
+    <string name="clip_keyframe_clearAll" formatted="false">Удалить все ключевые кадры</string>
+    <string name="clip_keyframe_cleared" formatted="false">Ключевые кадры удалены</string>
+    <string name="clip_layer_forward" formatted="false">Вперёд</string>
+    <string name="clip_layer_backward" formatted="false">Назад</string>
+</resources>
