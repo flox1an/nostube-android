@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Motivo de la advertencia (opcional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Establecer una caducidad para la publicación</string>
     <string name="clip_nostr_expiration" formatted="false">Caduca</string>
-    <string name="clip_nostr_oneDay" formatted="false">A las 24 horas</string>
-    <string name="clip_nostr_oneWeek" formatted="false">A los 7 días</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">A los 30 días</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">A los 90 días</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 horas</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 días</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 días</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 días</string>
     <string name="clip_nostr_expirationNote" formatted="false">La publicación caduca. El archivo de vídeo permanece en el servidor de subida.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Esperando la firma …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publicando …</string>

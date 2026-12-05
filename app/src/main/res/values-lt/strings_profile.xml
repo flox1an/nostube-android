@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Redaguoti profilį</string>
+    <string name="profile_edit_title">Redaguoti profilį</string>
+    <string name="profile_edit_back">Atgal</string>
+    <string name="profile_edit_save">Išsaugoti</string>
+    <string name="profile_saved">Profilis išsaugotas</string>
+    <string name="profile_edit_load_failed">Nepavyko įkelti profilio. Patikrinkite ryšį.</string>
+    <string name="profile_edit_retry">Bandyti dar kartą</string>
+    <string name="profile_edit_choose_picture">Keisti profilio nuotrauką</string>
+    <string name="profile_edit_choose_banner">Keisti reklamjuostę</string>
+    <string name="profile_edit_no_upload_server">Pirmiausia nustatymuose pridėkite Blossom įkėlimo serverį.</string>
+    <string name="profile_edit_upload_failed">Nepavyko įkelti paveikslėlio. Bandykite dar kartą.</string>
+    <string name="profile_edit_save_failed">Nepavyko išsaugoti profilio. Bandykite dar kartą.</string>
+    <string name="profile_edit_changed_elsewhere">Jūsų profilis buvo pakeistas kitoje programėlėje. Įkelkite iš naujo, kad matytumėte naujausią versiją.</string>
+    <string name="profile_edit_display_name">Rodomas vardas</string>
+    <string name="profile_edit_name">Naudotojo vardas</string>
+    <string name="profile_edit_about">Apie</string>
+    <string name="profile_edit_website">Svetainė</string>
+    <string name="profile_edit_nip05">Nostr adresas (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning adresas</string>
+    <string name="profile_edit_picture">Profilio nuotraukos URL</string>
+    <string name="profile_edit_banner">Reklamjuostės URL</string>
+    <string name="profile_edit_invalid_url">Įveskite galiojančią http(s) nuorodą.</string>
+    <string name="profile_edit_invalid_address">Naudokite formatą vardas@domenas.com.</string>
+</resources>

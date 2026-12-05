@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Powód ostrzeżenia (opcjonalnie)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Ustaw wygaśnięcie wpisu</string>
     <string name="clip_nostr_expiration" formatted="false">Wygasa</string>
-    <string name="clip_nostr_oneDay" formatted="false">Po 24 godzinach</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Po 7 dniach</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Po 30 dniach</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Po 90 dniach</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 godziny</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dni</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dni</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dni</string>
     <string name="clip_nostr_expirationNote" formatted="false">Wpis wygaśnie. Plik wideo pozostanie na serwerze przesyłania.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Czekanie na podpis …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publikowanie …</string>

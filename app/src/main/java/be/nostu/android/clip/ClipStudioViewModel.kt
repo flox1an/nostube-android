@@ -15,7 +15,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
 
-enum class StudioScreen { Camera, Editor, Result }
+enum class StudioScreen { Camera, Editor, Publish }
 enum class EditorMode { Cut, Annotate }
 
 data class ClipToast(val text: String, val action: String? = null, val run: (() -> Unit)? = null, val id: Long = System.nanoTime())
@@ -62,6 +62,8 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
         private set
     var result by mutableStateOf<ExportResult?>(null)
         private set
+    /** The project state [result] was rendered from; a different state makes the export stale. */
+    private var renderedFrom: ClipProject? = null
 
     /** Playhead inside the active segment's source (Cut) or film seconds (Annotate). */
     var head by mutableStateOf<Double?>(null)
@@ -172,12 +174,15 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun resetProject() {
+        exportJob?.cancel()
+        exportFailed = false
         sources.values.forEach { it.file.delete() }
         tracks.values.forEach { it.file.delete() }
         voiceFiles.values.forEach { it.delete() }
         sources.clear(); thumbs.clear(); tracks.clear(); voiceFiles.clear()
         result?.file?.delete()
         result = null
+        renderedFrom = null
         project = ClipProject()
         selectedElementId = null
         editorMode = EditorMode.Cut
@@ -484,9 +489,25 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
 
     // ── Export ───────────────────────────────────────────────────────────────
 
+    /** Rendering inputs only: undo history and the selected clip don't change the film. */
+    private fun ClipProject.renderKey() = copy(activeId = null, history = emptyList(), future = emptyList())
+
+    /** True when [result] still matches the current project (and the music/voice files it used). */
+    val resultIsCurrent: Boolean get() = result != null && renderedFrom == project.renderKey()
+
+    /**
+     * Opens the publish step and renders in the background so the user can fill in title and tags meanwhile.
+     * An earlier render is reused only if the project hasn't changed since.
+     */
+    fun openPublish() {
+        screen = StudioScreen.Publish
+        if (!resultIsCurrent) export()
+    }
+
     fun export() {
         if (exportJob?.isActive == true) return
         exporting = ExportState(0f)
+        val snapshot = project.renderKey()
         exportJob = viewModelScope.launch {
             try {
                 val used = project.segments.map { sources.getValue(it.sourceId) }.distinct()
@@ -494,22 +515,30 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
                 val file = ClipExporter.export(context, project, sources.toMap(), tracks.toMap(), voiceFiles.toMap()) { p -> exporting = ExportState(p) }
                 result?.file?.delete()
                 result = ExportResult(file, project.filmLength, size.width, size.height)
+                renderedFrom = snapshot
                 publish.onNewResult()
-                screen = StudioScreen.Result
             } catch (e: CancellationException) {
-                showToast(clipString(context, "export.cancelled"))
                 throw e
             } catch (e: Exception) {
                 android.util.Log.e("ClipExport", "Export failed", e)
-                showToast(clipString(context, "export.failed", "reason" to "").replace(Regex("\\s+"), " "))
+                exportFailed = true
             } finally {
                 exporting = null
             }
         }
     }
 
-    fun cancelExport() { exportJob?.cancel() }
-    fun backToEditor() { head = null; timelineVersion++; seekNonce++; screen = StudioScreen.Editor }
+    var exportFailed by mutableStateOf(false)
+        private set
+
+    fun retryExport() { exportFailed = false; export() }
+
+    /** Back from publish: stop a render in flight, the user is about to change the film anyway. */
+    fun backToEditor() {
+        exportJob?.cancel()
+        exportFailed = false
+        head = null; timelineVersion++; seekNonce++; screen = StudioScreen.Editor
+    }
     fun newVideo() { resetProject(); screen = StudioScreen.Camera }
 
     override fun onCleared() {

@@ -126,4 +126,56 @@ object BlurHashDecoder {
 
     private fun signPow(value: Float, exp: Float): Float =
         kotlin.math.abs(value).pow(exp).withSign(value)
+
+    /**
+     * Encodes [pixels] (ARGB, row-major, [width]x[height]) into a BlurHash with [componentsX]x[componentsY]
+     * components, per the reference algorithm (woltapp/blurhash). Pass a small bitmap (~32px): cost is
+     * O(pixels x components).
+     */
+    fun encode(pixels: IntArray, width: Int, height: Int, componentsX: Int = 4, componentsY: Int = 3): String {
+        require(componentsX in 1..9 && componentsY in 1..9 && pixels.size == width * height)
+        val factors = Array(componentsX * componentsY) { FloatArray(3) }
+        for (j in 0 until componentsY) for (i in 0 until componentsX) {
+            val normalisation = if (i == 0 && j == 0) 1f else 2f
+            var r = 0f; var g = 0f; var b = 0f
+            for (y in 0 until height) {
+                val by = cos(PI * j * y / height).toFloat()
+                for (x in 0 until width) {
+                    val basis = by * cos(PI * i * x / width).toFloat()
+                    val p = pixels[y * width + x]
+                    r += basis * srgbToLinear((p shr 16) and 0xFF)
+                    g += basis * srgbToLinear((p shr 8) and 0xFF)
+                    b += basis * srgbToLinear(p and 0xFF)
+                }
+            }
+            val scale = normalisation / (width * height)
+            factors[j * componentsX + i].apply { this[0] = r * scale; this[1] = g * scale; this[2] = b * scale }
+        }
+        val sb = StringBuilder()
+        sb.append(encode83((componentsX - 1) + (componentsY - 1) * 9, 1))
+        val ac = factors.drop(1)
+        val maxValue = if (ac.isNotEmpty()) {
+            // Reference takes the max of the raw (signed) AC values, not their magnitudes, and floors.
+            val actualMax = ac.maxOf { f -> maxOf(f[0], f[1], f[2]) }
+            val quantised = kotlin.math.floor(actualMax * 166f - 0.5f).toInt().coerceIn(0, 82)
+            sb.append(encode83(quantised, 1))
+            (quantised + 1) / 166f
+        } else {
+            sb.append(encode83(0, 1)); 1f
+        }
+        val dc = factors[0]
+        sb.append(encode83((linearToSrgb(dc[0]) shl 16) + (linearToSrgb(dc[1]) shl 8) + linearToSrgb(dc[2]), 4))
+        for (f in ac) {
+            fun q(v: Float) = kotlin.math.floor(signPow(v / maxValue, 0.5f) * 9f + 9.5f).toInt().coerceIn(0, 18)
+            sb.append(encode83(q(f[0]) * 19 * 19 + q(f[1]) * 19 + q(f[2]), 2))
+        }
+        return sb.toString()
+    }
+
+    private fun encode83(value: Int, length: Int): String {
+        val out = CharArray(length)
+        var v = value
+        for (i in length - 1 downTo 0) { out[i] = CHARS[v % 83]; v /= 83 }
+        return String(out)
+    }
 }

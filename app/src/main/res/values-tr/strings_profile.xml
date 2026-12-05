@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Profili düzenle</string>
+    <string name="profile_edit_title">Profili düzenle</string>
+    <string name="profile_edit_back">Geri</string>
+    <string name="profile_edit_save">Kaydet</string>
+    <string name="profile_saved">Profil kaydedildi</string>
+    <string name="profile_edit_load_failed">Profiliniz yüklenemedi. Bağlantınızı kontrol edin.</string>
+    <string name="profile_edit_retry">Tekrar dene</string>
+    <string name="profile_edit_choose_picture">Profil fotoğrafını değiştir</string>
+    <string name="profile_edit_choose_banner">Kapak görselini değiştir</string>
+    <string name="profile_edit_no_upload_server">Önce Ayarlar’dan bir Blossom yükleme sunucusu ekleyin.</string>
+    <string name="profile_edit_upload_failed">Görsel yüklenemedi. Tekrar deneyin.</string>
+    <string name="profile_edit_save_failed">Profiliniz kaydedilemedi. Tekrar deneyin.</string>
+    <string name="profile_edit_changed_elsewhere">Profiliniz başka bir uygulamada değiştirildi. En son sürüm için yeniden yükleyin.</string>
+    <string name="profile_edit_display_name">Görünen ad</string>
+    <string name="profile_edit_name">Kullanıcı adı</string>
+    <string name="profile_edit_about">Hakkında</string>
+    <string name="profile_edit_website">Web sitesi</string>
+    <string name="profile_edit_nip05">Nostr adresi (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning adresi</string>
+    <string name="profile_edit_picture">Profil fotoğrafı URL’si</string>
+    <string name="profile_edit_banner">Kapak görseli URL’si</string>
+    <string name="profile_edit_invalid_url">Geçerli bir http(s) bağlantısı girin.</string>
+    <string name="profile_edit_invalid_address">ad@alanadi.com biçimini kullanın.</string>
+</resources>

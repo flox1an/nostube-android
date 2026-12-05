@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Uredi profil</string>
+    <string name="profile_edit_title">Uredi profil</string>
+    <string name="profile_edit_back">Nazaj</string>
+    <string name="profile_edit_save">Shrani</string>
+    <string name="profile_saved">Profil shranjen</string>
+    <string name="profile_edit_load_failed">Profila ni bilo mogoče naložiti. Preveri povezavo.</string>
+    <string name="profile_edit_retry">Poskusi znova</string>
+    <string name="profile_edit_choose_picture">Spremeni profilno sliko</string>
+    <string name="profile_edit_choose_banner">Spremeni pasico</string>
+    <string name="profile_edit_no_upload_server">Najprej v Nastavitvah dodaj strežnik za nalaganje Blossom.</string>
+    <string name="profile_edit_upload_failed">Nalaganje slike ni uspelo. Poskusi znova.</string>
+    <string name="profile_edit_save_failed">Profila ni bilo mogoče shraniti. Poskusi znova.</string>
+    <string name="profile_edit_changed_elsewhere">Tvoj profil je bil spremenjen v drugi aplikaciji. Znova naloži za najnovejšo različico.</string>
+    <string name="profile_edit_display_name">Prikazno ime</string>
+    <string name="profile_edit_name">Uporabniško ime</string>
+    <string name="profile_edit_about">O meni</string>
+    <string name="profile_edit_website">Spletna stran</string>
+    <string name="profile_edit_nip05">Nostr naslov (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning naslov</string>
+    <string name="profile_edit_picture">URL profilne slike</string>
+    <string name="profile_edit_banner">URL pasice</string>
+    <string name="profile_edit_invalid_url">Vnesi veljavno povezavo http(s).</string>
+    <string name="profile_edit_invalid_address">Uporabi obliko ime@domena.com.</string>
+</resources>

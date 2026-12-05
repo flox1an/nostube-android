@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Modifier le profil</string>
+    <string name="profile_edit_title">Modifier le profil</string>
+    <string name="profile_edit_back">Retour</string>
+    <string name="profile_edit_save">Enregistrer</string>
+    <string name="profile_saved">Profil enregistré</string>
+    <string name="profile_edit_load_failed">Impossible de charger votre profil. Vérifiez votre connexion.</string>
+    <string name="profile_edit_retry">Réessayer</string>
+    <string name="profile_edit_choose_picture">Changer la photo de profil</string>
+    <string name="profile_edit_choose_banner">Changer la bannière</string>
+    <string name="profile_edit_no_upload_server">Ajoutez d’abord un serveur d’envoi Blossom dans les paramètres.</string>
+    <string name="profile_edit_upload_failed">Échec de l’envoi de l’image. Réessayez.</string>
+    <string name="profile_edit_save_failed">Impossible d’enregistrer votre profil. Réessayez.</string>
+    <string name="profile_edit_changed_elsewhere">Votre profil a été modifié dans une autre appli. Rechargez pour obtenir la dernière version.</string>
+    <string name="profile_edit_display_name">Nom affiché</string>
+    <string name="profile_edit_name">Nom d’utilisateur</string>
+    <string name="profile_edit_about">À propos</string>
+    <string name="profile_edit_website">Site web</string>
+    <string name="profile_edit_nip05">Adresse Nostr (NIP-05)</string>
+    <string name="profile_edit_lud16">Adresse Lightning</string>
+    <string name="profile_edit_picture">URL de la photo de profil</string>
+    <string name="profile_edit_banner">URL de la bannière</string>
+    <string name="profile_edit_invalid_url">Saisissez un lien http(s) valide.</string>
+    <string name="profile_edit_invalid_address">Utilisez le format nom@domaine.com.</string>
+</resources>

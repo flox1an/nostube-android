@@ -9,6 +9,7 @@ import be.nostu.android.core.nostr.BlossomClient
 import be.nostu.android.core.nostr.NostrKinds
 import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.UnsignedNostrEvent
+import be.nostu.android.core.nostr.VideoItem
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -31,9 +32,10 @@ data class UploadedVideo(
     val type: String,
     val image: String? = null,
     val fallbacks: List<String> = emptyList(),
+    val blurhash: String? = null,
 )
 
-data class PublishedInfo(val link: String, val relays: Int)
+data class PublishedInfo(val video: VideoItem, val relays: Int)
 
 /** What must survive closing and reopening the publish sheet for one exported film. */
 class ClipPublishState {
@@ -88,6 +90,7 @@ object ClipEvent {
             add("dim ${width}x$height")
             add("duration ${durationSeconds.toLong()}")
             video.image?.let { add("image $it") }
+            video.blurhash?.let { add("blurhash $it") }
             video.fallbacks.forEach { add("fallback $it") }
         }
         val tags = buildList<List<String>> {
@@ -118,6 +121,7 @@ object ClipUploader {
         pubkey: String,
         file: File,
         thumbnail: File?,
+        blurhash: String?,
         servers: List<String>,
         onProgress: (phase: String, fraction: Float) -> Unit,
         onFailure: (UploadFailure) -> Unit,
@@ -145,6 +149,7 @@ object ClipUploader {
         UploadedVideo(
             url = primary.url, sha256 = primary.sha256, size = if (primary.size > 0) primary.size else file.length(), type = "video/mp4",
             image = image, fallbacks = results.drop(1).map { it.second.url }.distinct().filter { it != primary.url },
+            blurhash = blurhash,
         )
     }
 

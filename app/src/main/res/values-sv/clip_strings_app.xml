@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Stäng</string>
+    <string name="clip_preview_open" formatted="false">Spela upp förhandsvisning</string>
+    <string name="clip_preview_hint" formatted="false">Tryck för att se den i helskärm innan du publicerar.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Logga in med Amber eller en Nostr-nyckel i Inställningar för att publicera.</string>
+</resources>

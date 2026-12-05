@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Varoituksen syy (valinnainen)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Aseta julkaisulle vanhenemisaika</string>
     <string name="clip_nostr_expiration" formatted="false">Vanhenee</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 tunnin kuluttua</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 päivän kuluttua</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 päivän kuluttua</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 päivän kuluttua</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 tuntia</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 päivää</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 päivää</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 päivää</string>
     <string name="clip_nostr_expirationNote" formatted="false">Julkaisu vanhenee. Videotiedosto säilyy latauspalvelimella.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Odotetaan allekirjoitusta …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Julkaistaan …</string>

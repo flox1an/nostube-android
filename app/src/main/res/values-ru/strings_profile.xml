@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Редактировать профиль</string>
+    <string name="profile_edit_title">Редактировать профиль</string>
+    <string name="profile_edit_back">Назад</string>
+    <string name="profile_edit_save">Сохранить</string>
+    <string name="profile_saved">Профиль сохранён</string>
+    <string name="profile_edit_load_failed">Не удалось загрузить профиль. Проверьте подключение.</string>
+    <string name="profile_edit_retry">Повторить</string>
+    <string name="profile_edit_choose_picture">Сменить фото профиля</string>
+    <string name="profile_edit_choose_banner">Сменить баннер</string>
+    <string name="profile_edit_no_upload_server">Сначала добавьте сервер загрузки Blossom в Настройках.</string>
+    <string name="profile_edit_upload_failed">Не удалось загрузить изображение. Попробуйте ещё раз.</string>
+    <string name="profile_edit_save_failed">Не удалось сохранить профиль. Попробуйте ещё раз.</string>
+    <string name="profile_edit_changed_elsewhere">Ваш профиль изменили в другом приложении. Обновите, чтобы получить последнюю версию.</string>
+    <string name="profile_edit_display_name">Отображаемое имя</string>
+    <string name="profile_edit_name">Имя пользователя</string>
+    <string name="profile_edit_about">О себе</string>
+    <string name="profile_edit_website">Сайт</string>
+    <string name="profile_edit_nip05">Адрес Nostr (NIP-05)</string>
+    <string name="profile_edit_lud16">Адрес Lightning</string>
+    <string name="profile_edit_picture">URL фото профиля</string>
+    <string name="profile_edit_banner">URL баннера</string>
+    <string name="profile_edit_invalid_url">Введите корректную ссылку http(s).</string>
+    <string name="profile_edit_invalid_address">Используйте формат имя@домен.com.</string>
+</resources>

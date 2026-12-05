@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Затвори</string>
+    <string name="clip_preview_open" formatted="false">Пусни прегледа</string>
+    <string name="clip_preview_hint" formatted="false">Докосни, за да го гледаш на цял екран преди публикуване.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Влез с Amber или Nostr ключ в Настройки, за да публикуваш.</string>
+</resources>

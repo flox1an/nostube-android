@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Orsak till varning (valfritt)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Ange när inlägget ska upphöra</string>
     <string name="clip_nostr_expiration" formatted="false">Upphör</string>
-    <string name="clip_nostr_oneDay" formatted="false">Efter 24 timmar</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Efter 7 dagar</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Efter 30 dagar</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Efter 90 dagar</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 timmar</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dagar</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dagar</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dagar</string>
     <string name="clip_nostr_expirationNote" formatted="false">Inlägget upphör. Videofilen finns kvar på uppladdningsservern.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Väntar på signatur …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publicerar …</string>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Editează profilul</string>
+    <string name="profile_edit_title">Editează profilul</string>
+    <string name="profile_edit_back">Înapoi</string>
+    <string name="profile_edit_save">Salvează</string>
+    <string name="profile_saved">Profil salvat</string>
+    <string name="profile_edit_load_failed">Profilul nu a putut fi încărcat. Verifică conexiunea.</string>
+    <string name="profile_edit_retry">Reîncearcă</string>
+    <string name="profile_edit_choose_picture">Schimbă fotografia de profil</string>
+    <string name="profile_edit_choose_banner">Schimbă bannerul</string>
+    <string name="profile_edit_no_upload_server">Adaugă mai întâi un server de încărcare Blossom în Setări.</string>
+    <string name="profile_edit_upload_failed">Încărcarea imaginii a eșuat. Încearcă din nou.</string>
+    <string name="profile_edit_save_failed">Profilul nu a putut fi salvat. Încearcă din nou.</string>
+    <string name="profile_edit_changed_elsewhere">Profilul tău a fost modificat în altă aplicație. Reîncarcă pentru cea mai nouă versiune.</string>
+    <string name="profile_edit_display_name">Nume afișat</string>
+    <string name="profile_edit_name">Nume de utilizator</string>
+    <string name="profile_edit_about">Despre</string>
+    <string name="profile_edit_website">Site web</string>
+    <string name="profile_edit_nip05">Adresă Nostr (NIP-05)</string>
+    <string name="profile_edit_lud16">Adresă Lightning</string>
+    <string name="profile_edit_picture">URL fotografie de profil</string>
+    <string name="profile_edit_banner">URL banner</string>
+    <string name="profile_edit_invalid_url">Introdu un link http(s) valid.</string>
+    <string name="profile_edit_invalid_address">Folosește formatul nume@domeniu.com.</string>
+</resources>

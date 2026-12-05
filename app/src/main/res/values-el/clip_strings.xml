@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Λόγος προειδοποίησης (προαιρετικό)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Ορισμός λήξης για τη δημοσίευση</string>
     <string name="clip_nostr_expiration" formatted="false">Λήγει</string>
-    <string name="clip_nostr_oneDay" formatted="false">Μετά από 24 ώρες</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Μετά από 7 ημέρες</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Μετά από 30 ημέρες</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Μετά από 90 ημέρες</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 ώρες</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 ημέρες</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 ημέρες</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 ημέρες</string>
     <string name="clip_nostr_expirationNote" formatted="false">Η δημοσίευση λήγει. Το αρχείο βίντεο παραμένει στον διακομιστή μεταφόρτωσης.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Αναμονή για υπογραφή …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Δημοσίευση …</string>

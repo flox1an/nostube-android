@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Причина предупреждения (необязательно)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Установить срок действия публикации</string>
     <string name="clip_nostr_expiration" formatted="false">Срок действия истекает</string>
-    <string name="clip_nostr_oneDay" formatted="false">Через 24 часа</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Через 7 дней</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Через 30 дней</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Через 90 дней</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 часа</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 дней</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 дней</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 дней</string>
     <string name="clip_nostr_expirationNote" formatted="false">Срок действия публикации истечёт. Видеофайл останется на сервере загрузки.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Ожидание подписи …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Публикация …</string>

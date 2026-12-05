@@ -7,6 +7,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -195,7 +196,7 @@ fun SliderRow(label: String, value: Float, range: ClosedFloatingPointRange<Float
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(92.dp))
         Slider(
-            value = value, onValueChange = onChange, onValueChangeFinished = onFinish, valueRange = range, modifier = Modifier.weight(1f),
+            value = value, onValueChange = onChange, onValueChangeFinished = onFinish, valueRange = range, modifier = Modifier.weight(1f).systemGestureExclusion(),
             colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
         )
         Text(valueText, color = Muted, fontSize = 13.sp, textAlign = TextAlign.End, modifier = Modifier.width(44.dp))

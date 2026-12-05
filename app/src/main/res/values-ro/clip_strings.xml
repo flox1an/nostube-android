@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Motivul avertizării (opțional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Setează expirarea postării</string>
     <string name="clip_nostr_expiration" formatted="false">Expiră</string>
-    <string name="clip_nostr_oneDay" formatted="false">După 24 de ore</string>
-    <string name="clip_nostr_oneWeek" formatted="false">După 7 zile</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">După 30 de zile</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">După 90 de zile</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 de ore</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 zile</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 de zile</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 de zile</string>
     <string name="clip_nostr_expirationNote" formatted="false">Postarea expiră. Fișierul video rămâne pe serverul de încărcare.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Se așteaptă semnătura …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Se publică …</string>

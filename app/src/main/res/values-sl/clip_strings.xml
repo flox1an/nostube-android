@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Razlog za opozorilo (neobvezno)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Nastavi potek veljavnosti objave</string>
     <string name="clip_nostr_expiration" formatted="false">Poteče</string>
-    <string name="clip_nostr_oneDay" formatted="false">Čez 24 ur</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Čez 7 dni</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Čez 30 dni</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Čez 90 dni</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 ur</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dni</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dni</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dni</string>
     <string name="clip_nostr_expirationNote" formatted="false">Objava poteče. Videodatoteka ostane na strežniku za nalaganje.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Čakanje na podpis …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Objavljanje …</string>

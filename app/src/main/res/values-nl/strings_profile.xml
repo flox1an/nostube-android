@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Profiel bewerken</string>
+    <string name="profile_edit_title">Profiel bewerken</string>
+    <string name="profile_edit_back">Terug</string>
+    <string name="profile_edit_save">Opslaan</string>
+    <string name="profile_saved">Profiel opgeslagen</string>
+    <string name="profile_edit_load_failed">Je profiel kon niet worden geladen. Controleer je verbinding.</string>
+    <string name="profile_edit_retry">Opnieuw proberen</string>
+    <string name="profile_edit_choose_picture">Profielfoto wijzigen</string>
+    <string name="profile_edit_choose_banner">Banner wijzigen</string>
+    <string name="profile_edit_no_upload_server">Voeg eerst een Blossom-uploadserver toe in Instellingen.</string>
+    <string name="profile_edit_upload_failed">Afbeelding uploaden mislukt. Probeer het opnieuw.</string>
+    <string name="profile_edit_save_failed">Je profiel kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="profile_edit_changed_elsewhere">Je profiel is in een andere app gewijzigd. Laad opnieuw voor de nieuwste versie.</string>
+    <string name="profile_edit_display_name">Weergavenaam</string>
+    <string name="profile_edit_name">Gebruikersnaam</string>
+    <string name="profile_edit_about">Over</string>
+    <string name="profile_edit_website">Website</string>
+    <string name="profile_edit_nip05">Nostr-adres (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning-adres</string>
+    <string name="profile_edit_picture">URL van profielfoto</string>
+    <string name="profile_edit_banner">URL van banner</string>
+    <string name="profile_edit_invalid_url">Voer een geldige http(s)-link in.</string>
+    <string name="profile_edit_invalid_address">Gebruik de vorm naam@domein.com.</string>
+</resources>

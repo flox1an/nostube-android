@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">警告原因（選填）</string>
     <string name="clip_nostr_enableExpiration" formatted="false">設定貼文到期時間</string>
     <string name="clip_nostr_expiration" formatted="false">到期時間</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 小時後</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 天後</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 天後</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 天後</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 小時</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 天</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 天</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 天</string>
     <string name="clip_nostr_expirationNote" formatted="false">貼文會到期，但影片檔案仍會保留在上傳伺服器上。</string>
     <string name="clip_nostr_waitingSignature" formatted="false">等待簽署…</string>
     <string name="clip_nostr_waitingPublish" formatted="false">發布中…</string>

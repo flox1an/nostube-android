@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">A figyelmeztetés oka (nem kötelező)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Lejárat beállítása a bejegyzéshez</string>
     <string name="clip_nostr_expiration" formatted="false">Lejárat</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 óra múlva</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 nap múlva</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 nap múlva</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 nap múlva</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 óra</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 nap</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 nap</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 nap</string>
     <string name="clip_nostr_expirationNote" formatted="false">A bejegyzés lejár. A videófájl a feltöltési szerveren marad.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Várakozás az aláírásra …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Közzététel …</string>

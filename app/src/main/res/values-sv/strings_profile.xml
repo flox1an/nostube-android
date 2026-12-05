@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Redigera profil</string>
+    <string name="profile_edit_title">Redigera profil</string>
+    <string name="profile_edit_back">Tillbaka</string>
+    <string name="profile_edit_save">Spara</string>
+    <string name="profile_saved">Profilen sparad</string>
+    <string name="profile_edit_load_failed">Det gick inte att läsa in din profil. Kontrollera anslutningen.</string>
+    <string name="profile_edit_retry">Försök igen</string>
+    <string name="profile_edit_choose_picture">Byt profilbild</string>
+    <string name="profile_edit_choose_banner">Byt banner</string>
+    <string name="profile_edit_no_upload_server">Lägg först till en Blossom-uppladdningsserver i Inställningar.</string>
+    <string name="profile_edit_upload_failed">Bilduppladdningen misslyckades. Försök igen.</string>
+    <string name="profile_edit_save_failed">Det gick inte att spara din profil. Försök igen.</string>
+    <string name="profile_edit_changed_elsewhere">Din profil har ändrats i en annan app. Ladda om för att få den senaste versionen.</string>
+    <string name="profile_edit_display_name">Visningsnamn</string>
+    <string name="profile_edit_name">Användarnamn</string>
+    <string name="profile_edit_about">Om</string>
+    <string name="profile_edit_website">Webbplats</string>
+    <string name="profile_edit_nip05">Nostr-adress (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning-adress</string>
+    <string name="profile_edit_picture">URL till profilbild</string>
+    <string name="profile_edit_banner">URL till banner</string>
+    <string name="profile_edit_invalid_url">Ange en giltig http(s)-länk.</string>
+    <string name="profile_edit_invalid_address">Använd formatet namn@doman.com.</string>
+</resources>

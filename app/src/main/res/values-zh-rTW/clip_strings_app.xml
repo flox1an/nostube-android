@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">關閉</string>
+    <string name="clip_preview_open" formatted="false">播放預覽</string>
+    <string name="clip_preview_hint" formatted="false">輕觸即可在發布前以全螢幕觀看。</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">請在設定中使用 Amber 或 Nostr 金鑰登入後發布。</string>
+</resources>

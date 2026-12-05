@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Motiu de l\'avís (opcional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Defineix una caducitat per a la publicació</string>
     <string name="clip_nostr_expiration" formatted="false">Caduca</string>
-    <string name="clip_nostr_oneDay" formatted="false">Al cap de 24 hores</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Al cap de 7 dies</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Al cap de 30 dies</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Al cap de 90 dies</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 hores</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dies</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dies</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dies</string>
     <string name="clip_nostr_expirationNote" formatted="false">La publicació caduca. El fitxer de vídeo es queda al servidor de càrrega.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Esperant la signatura …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publicant …</string>

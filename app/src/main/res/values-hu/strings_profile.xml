@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Profil szerkesztése</string>
+    <string name="profile_edit_title">Profil szerkesztése</string>
+    <string name="profile_edit_back">Vissza</string>
+    <string name="profile_edit_save">Mentés</string>
+    <string name="profile_saved">Profil elmentve</string>
+    <string name="profile_edit_load_failed">Nem sikerült betölteni a profilodat. Ellenőrizd a kapcsolatot.</string>
+    <string name="profile_edit_retry">Újra</string>
+    <string name="profile_edit_choose_picture">Profilkép módosítása</string>
+    <string name="profile_edit_choose_banner">Borítókép módosítása</string>
+    <string name="profile_edit_no_upload_server">Előbb adj hozzá egy Blossom feltöltőszervert a Beállításokban.</string>
+    <string name="profile_edit_upload_failed">A kép feltöltése sikertelen. Próbáld újra.</string>
+    <string name="profile_edit_save_failed">Nem sikerült menteni a profilodat. Próbáld újra.</string>
+    <string name="profile_edit_changed_elsewhere">A profilodat egy másik alkalmazásban módosították. Töltsd újra a legfrissebb verzióért.</string>
+    <string name="profile_edit_display_name">Megjelenített név</string>
+    <string name="profile_edit_name">Felhasználónév</string>
+    <string name="profile_edit_about">Bemutatkozás</string>
+    <string name="profile_edit_website">Weboldal</string>
+    <string name="profile_edit_nip05">Nostr-cím (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning-cím</string>
+    <string name="profile_edit_picture">Profilkép URL-je</string>
+    <string name="profile_edit_banner">Borítókép URL-je</string>
+    <string name="profile_edit_invalid_url">Adj meg egy érvényes http(s) linket.</string>
+    <string name="profile_edit_invalid_address">Használd a nev@domain.com formátumot.</string>
+</resources>

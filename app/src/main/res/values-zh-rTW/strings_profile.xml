@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">編輯個人檔案</string>
+    <string name="profile_edit_title">編輯個人檔案</string>
+    <string name="profile_edit_back">返回</string>
+    <string name="profile_edit_save">儲存</string>
+    <string name="profile_saved">已儲存個人檔案</string>
+    <string name="profile_edit_load_failed">無法載入你的個人檔案，請檢查網路連線。</string>
+    <string name="profile_edit_retry">重試</string>
+    <string name="profile_edit_choose_picture">更換大頭貼</string>
+    <string name="profile_edit_choose_banner">更換橫幅</string>
+    <string name="profile_edit_no_upload_server">請先在設定中新增 Blossom 上傳伺服器。</string>
+    <string name="profile_edit_upload_failed">圖片上傳失敗，請再試一次。</string>
+    <string name="profile_edit_save_failed">無法儲存你的個人檔案，請再試一次。</string>
+    <string name="profile_edit_changed_elsewhere">你的個人檔案已在其他 App 中變更。請重新載入以取得最新版本。</string>
+    <string name="profile_edit_display_name">顯示名稱</string>
+    <string name="profile_edit_name">使用者名稱</string>
+    <string name="profile_edit_about">關於</string>
+    <string name="profile_edit_website">網站</string>
+    <string name="profile_edit_nip05">Nostr 地址 (NIP-05)</string>
+    <string name="profile_edit_lud16">閃電地址</string>
+    <string name="profile_edit_picture">大頭貼 URL</string>
+    <string name="profile_edit_banner">橫幅 URL</string>
+    <string name="profile_edit_invalid_url">請輸入有效的 http(s) 連結。</string>
+    <string name="profile_edit_invalid_address">請使用 name@domain.com 格式。</string>
+</resources>

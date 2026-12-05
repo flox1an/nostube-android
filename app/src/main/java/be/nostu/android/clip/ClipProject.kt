@@ -13,7 +13,7 @@ const val HOLD_MS = 350L
 const val FREEZE_SECONDS = 2.0
 const val TRANSITION_SECONDS = 0.3
 
-val SPEEDS = listOf(0.5f, 1f, 2f, 3f)
+val SPEEDS = listOf(0.5f, 1f, 1.5f, 2f, 3f)
 val TRANSITIONS = listOf("none", "whip", "slide", "zoom", "dissolve", "flash", "glitch")
 val MOTIONS = listOf(
     "none", "zoomin", "zoomout", "punch", "pulse", "slide", "drop", "swing",

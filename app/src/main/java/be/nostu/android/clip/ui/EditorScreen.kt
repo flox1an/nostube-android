@@ -16,6 +16,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -470,10 +471,10 @@ fun EditorScreen(
                         }
                     }
                 }
-                Pill(ct(if (annotating) "annotation.export" else "editor.next"), primary = true) {
+                Pill(ct("editor.next"), primary = true) {
                     player.pause()
                     tray = EditorTray.None
-                    if (annotating) vm.export() else vm.switchEditorMode(EditorMode.Annotate)
+                    if (annotating) vm.openPublish() else vm.switchEditorMode(EditorMode.Annotate)
                 }
             }
 
@@ -718,7 +719,7 @@ fun EditorScreen(
                         onValueChange = { player.pause(); seekFilm(it.toDouble()); vm.head = it.toDouble() },
                         valueRange = 0f..max(0.01f, project.filmLength.toFloat()),
                         colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
-                        modifier = Modifier.weight(1f).height(32.dp),
+                        modifier = Modifier.weight(1f).height(32.dp).systemGestureExclusion(),
                     )
                     Text("${formatDuration(filmTime)} / ${formatDuration(project.filmLength)}", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(start = 6.dp))
                 }
@@ -959,6 +960,8 @@ fun EditorScreen(
                     segment = active,
                     onPeek = { peekHead = it },
                     onPreviewHead = { if (it != null) player.pause() },
+                    // Leave the paused player on the scrubbed frame instead of where it was before.
+                    onScrubEnd = { seekToHead() },
                     onCommit = { start, end -> player.pause(); vm.commitTrim(active, start, end) },
                 )
 
@@ -991,7 +994,7 @@ fun EditorScreen(
                                 onValueChangeFinished = { vm.setVolumeForActive(liveVol) },
                                 valueRange = 0f..100f,
                                 colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).systemGestureExclusion(),
                             )
                             Text("${(liveVol * 100).toInt()}", color = Muted, fontSize = 12.sp, modifier = Modifier.width(30.dp))
                             TextButton(onClick = { vm.applyVolumeToAll() }) { Text(ct("panel.all"), color = RecordRedText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
@@ -1011,7 +1014,7 @@ fun EditorScreen(
                                 onValueChangeFinished = { vm.setFrameForActive(active.frame.copy(scale = liveScale)) },
                                 valueRange = 100f..300f,
                                 colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).systemGestureExclusion(),
                             )
                             Text("${formatNumber(liveScale.toDouble(), 1)}×", color = Muted, fontSize = 12.sp, modifier = Modifier.width(34.dp))
                             TextButton(onClick = { liveScale = 1f; vm.setFrameForActive(DEFAULT_FRAME) }) { Text(ct("frame.reset"), color = RecordRedText, fontSize = 12.sp) }
@@ -1213,7 +1216,6 @@ fun EditorScreen(
         }
 
         ClipToastHost(vm, Modifier.align(Alignment.TopCenter))
-        vm.exporting?.let { ExportOverlay(it.progress, onCancel = { vm.cancelExport() }) }
     }
 }
 
@@ -1309,22 +1311,6 @@ private fun MiniTrackBar(
     }
 }
 
-@Composable
-private fun ExportOverlay(progress: Float, onCancel: () -> Unit) {
-    val view = LocalView.current
-    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.86f)).clickable(enabled = false) {}, contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(ct("export.title"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Box(Modifier.width(240.dp).height(6.dp).clip(CircleShape).background(Veil)) {
-                Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0.02f, 1f)).clip(CircleShape).background(RecordRed))
-            }
-            Text("${(progress * 100).toInt()} % · ${ct("export.keepOpen")}", color = Muted, fontSize = 13.sp)
-            Pill(ct("cancel"), onClick = onCancel)
-        }
-    }
-}
-
 /** Source filmstrip with draggable start/end handles bounded by segment.min..segment.max (split halves stay independent). */
 @Composable
 private fun TrimBar(
@@ -1332,6 +1318,7 @@ private fun TrimBar(
     segment: Segment,
     onPeek: (Double?) -> Unit,
     onPreviewHead: (Double?) -> Unit,
+    onScrubEnd: () -> Unit,
     onCommit: (Double, Double) -> Unit,
 ) {
     val density = LocalDensity.current
@@ -1343,7 +1330,8 @@ private fun TrimBar(
     val handleWidth = 14.dp
     val span = (segment.max - segment.min).coerceAtLeast(0.01)
 
-    BoxWithConstraints(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp)) {
+    // Trim handles sit at the screen edge; exclude the bar from the system back swipe so dragging them doesn't navigate away.
+    BoxWithConstraints(Modifier.fillMaxWidth().height(56.dp).systemGestureExclusion().padding(horizontal = 16.dp)) {
         val trackWidth = maxWidth - handleWidth * 2
         val trackPx = with(density) { trackWidth.toPx() }
         val handlePx = with(density) { handleWidth.toPx() }
@@ -1392,6 +1380,7 @@ private fun TrimBar(
                             vm.head = if (kind == 0) dStart else dEnd
                         }
                         onPreviewHead(vm.head)
+                        // Show the frame under the finger for handles and the playhead alike.
                         onPeek(vm.head)
                     }
                     update(down.position.x)
@@ -1403,6 +1392,7 @@ private fun TrimBar(
                     }
                     onPeek(null)
                     if (kind != 2 && (dStart != seg.start || dEnd != seg.end)) onCommit(dStart, dEnd)
+                    else if (kind == 2) onScrubEnd()
                 }
             },
         )
@@ -1428,7 +1418,7 @@ private fun ElementTimingBar(
     var dEnd by remember(start, end) { mutableDoubleStateOf(end) }
     val handleWidth = 14.dp
 
-    BoxWithConstraints(Modifier.fillMaxWidth().height(42.dp).padding(horizontal = 16.dp)) {
+    BoxWithConstraints(Modifier.fillMaxWidth().height(42.dp).systemGestureExclusion().padding(horizontal = 16.dp)) {
         val trackWidth = maxWidth - handleWidth * 2
         val trackPx = with(density) { trackWidth.toPx() }
         val handlePx = with(density) { handleWidth.toPx() }

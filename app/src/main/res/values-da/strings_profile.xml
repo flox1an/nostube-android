@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Rediger profil</string>
+    <string name="profile_edit_title">Rediger profil</string>
+    <string name="profile_edit_back">Tilbage</string>
+    <string name="profile_edit_save">Gem</string>
+    <string name="profile_saved">Profil gemt</string>
+    <string name="profile_edit_load_failed">Din profil kunne ikke indlæses. Tjek din forbindelse.</string>
+    <string name="profile_edit_retry">Prøv igen</string>
+    <string name="profile_edit_choose_picture">Skift profilbillede</string>
+    <string name="profile_edit_choose_banner">Skift banner</string>
+    <string name="profile_edit_no_upload_server">Tilføj først en Blossom-uploadserver i Indstillinger.</string>
+    <string name="profile_edit_upload_failed">Upload af billede mislykkedes. Prøv igen.</string>
+    <string name="profile_edit_save_failed">Din profil kunne ikke gemmes. Prøv igen.</string>
+    <string name="profile_edit_changed_elsewhere">Din profil er ændret i en anden app. Genindlæs for at få den nyeste version.</string>
+    <string name="profile_edit_display_name">Visningsnavn</string>
+    <string name="profile_edit_name">Brugernavn</string>
+    <string name="profile_edit_about">Om</string>
+    <string name="profile_edit_website">Websted</string>
+    <string name="profile_edit_nip05">Nostr-adresse (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning-adresse</string>
+    <string name="profile_edit_picture">URL til profilbillede</string>
+    <string name="profile_edit_banner">URL til banner</string>
+    <string name="profile_edit_invalid_url">Angiv et gyldigt http(s)-link.</string>
+    <string name="profile_edit_invalid_address">Brug formatet navn@domæne.com.</string>
+</resources>

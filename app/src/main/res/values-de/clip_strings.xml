@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Grund der Warnung (optional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Beitrag automatisch ablaufen lassen</string>
     <string name="clip_nostr_expiration" formatted="false">Läuft ab</string>
-    <string name="clip_nostr_oneDay" formatted="false">Nach 24 Stunden</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Nach 7 Tagen</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Nach 30 Tagen</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Nach 90 Tagen</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 Stunden</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 Tage</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 Tage</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 Tage</string>
     <string name="clip_nostr_expirationNote" formatted="false">Die Frist gilt für den Beitrag. Die Videodatei bleibt auf dem Upload-Server.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Signatur ausstehend …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Wird veröffentlicht …</string>

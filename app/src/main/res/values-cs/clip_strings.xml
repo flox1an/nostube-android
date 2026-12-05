@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Důvod varování (volitelné)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Nastavte vypršení platnosti příspěvku</string>
     <string name="clip_nostr_expiration" formatted="false">Platnost vyprší</string>
-    <string name="clip_nostr_oneDay" formatted="false">Po 24 hodinách</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Po 7 dnech</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Po 30 dnech</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Po 90 dnech</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 hodin</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dní</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dní</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dní</string>
     <string name="clip_nostr_expirationNote" formatted="false">Platnost příspěvku vyprší. Video soubor zůstane na nahrávacím serveru.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Čekání na podpis…</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publikování…</string>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Muuda profiili</string>
+    <string name="profile_edit_title">Muuda profiili</string>
+    <string name="profile_edit_back">Tagasi</string>
+    <string name="profile_edit_save">Salvesta</string>
+    <string name="profile_saved">Profiil salvestatud</string>
+    <string name="profile_edit_load_failed">Profiili laadimine ebaõnnestus. Kontrolli ühendust.</string>
+    <string name="profile_edit_retry">Proovi uuesti</string>
+    <string name="profile_edit_choose_picture">Muuda profiilipilti</string>
+    <string name="profile_edit_choose_banner">Muuda bännerit</string>
+    <string name="profile_edit_no_upload_server">Lisa esmalt seadetes Blossomi üleslaadimisserver.</string>
+    <string name="profile_edit_upload_failed">Pildi üleslaadimine ebaõnnestus. Proovi uuesti.</string>
+    <string name="profile_edit_save_failed">Profiili salvestamine ebaõnnestus. Proovi uuesti.</string>
+    <string name="profile_edit_changed_elsewhere">Sinu profiili muudeti teises rakenduses. Laadi uuesti, et näha uusimat versiooni.</string>
+    <string name="profile_edit_display_name">Kuvatav nimi</string>
+    <string name="profile_edit_name">Kasutajanimi</string>
+    <string name="profile_edit_about">Minust</string>
+    <string name="profile_edit_website">Veebisait</string>
+    <string name="profile_edit_nip05">Nostri aadress (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightningi aadress</string>
+    <string name="profile_edit_picture">Profiilipildi URL</string>
+    <string name="profile_edit_banner">Bänneri URL</string>
+    <string name="profile_edit_invalid_url">Sisesta kehtiv http(s)-link.</string>
+    <string name="profile_edit_invalid_address">Kasuta vormingut nimi@domeen.com.</string>
+</resources>

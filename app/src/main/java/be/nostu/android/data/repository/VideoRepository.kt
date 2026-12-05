@@ -66,6 +66,9 @@ import java.util.concurrent.ConcurrentHashMap
 
 data class PublishedVideo(val item: VideoItem, val relayCount: Int)
 
+/** The user's kind 0 on relays is newer than the version the editor loaded; reload before saving. */
+class ProfileChangedElsewhere : IllegalStateException("Profile changed elsewhere")
+
 data class ChannelPlaylist(
     val id: String,
     val pubkey: String,
@@ -2003,6 +2006,110 @@ class VideoRepository(
                 _pendingZapVideoIds.value = _pendingZapVideoIds.value - video.id
             }
         }
+    }
+
+    /** Loads the newest own kind 0 from the configured read and metadata relays. */
+    suspend fun fetchOwnProfile(): Result<ProfileMetadata?> = runCatching {
+        val pubkey = signerManager.account.value.pubkeyHex ?: error("Sign in to edit your profile")
+        val event = fetchOwnProfileEvent(pubkey) ?: return@runCatching null
+        val profile = parseProfileEvent(event) ?: error("Profile metadata is invalid")
+        db.profileDao().upsert(profile)
+        profile.toDomain()
+    }
+
+    fun isValidProfileField(key: String, input: String): Boolean {
+        val value = input.trim()
+        if (value.isEmpty()) return true
+        return when (key) {
+            "picture", "banner", "website" -> {
+                val uri = runCatching { java.net.URI(value) }.getOrNull()
+                uri != null && uri.scheme?.lowercase() in listOf("http", "https") &&
+                    !uri.host.isNullOrBlank() && uri.userInfo == null
+            }
+            "nip05", "lud16" -> Regex("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9](?:[A-Za-z0-9\\-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9\\-]*[A-Za-z0-9])?)*$").matches(value)
+            else -> true
+        }
+    }
+
+    /**
+     * Publishes edited fields over the latest kind 0, preserving other metadata.
+     * [baseCreatedAt] is the created_at of the version the form was filled from (0 = none existed): if relays now
+     * hold a newer profile, fail with [ProfileChangedElsewhere] rather than overwrite edits made in another client.
+     */
+    suspend fun publishProfile(profile: ProfileMetadata, baseCreatedAt: Long): Result<Unit> = runCatching {
+        val account = signerManager.account.value
+        val pubkey = account.pubkeyHex
+        check(pubkey != null && account.canSign && pubkey == profile.pubkey) { "Sign in to edit your profile" }
+
+        val fields = mapOf(
+            "name" to profile.name,
+            "display_name" to profile.displayName,
+            "about" to profile.about,
+            "picture" to profile.picture,
+            "banner" to profile.banner,
+            "website" to profile.website,
+            "nip05" to profile.nip05,
+            "lud16" to profile.lud16
+        ).mapValues { (_, value) -> value?.trim().orEmpty() }
+        for (key in listOf("picture", "banner", "website", "nip05", "lud16")) {
+            require(isValidProfileField(key, fields.getValue(key))) { "Invalid $key" }
+        }
+
+        val existing = fetchOwnProfileEvent(pubkey)
+        if ((existing?.createdAt ?: 0L) > baseCreatedAt) throw ProfileChangedElsewhere()
+        val metadata = if (existing == null) mutableMapOf() else {
+            val obj = json.parseToJsonElement(existing.content) as? JsonObject
+                ?: error("Profile metadata is invalid")
+            obj.toMutableMap()
+        }
+        fields.forEach { (key, value) ->
+            if (value.isEmpty()) metadata.remove(key)
+            else metadata[key] = kotlinx.serialization.json.JsonPrimitive(value)
+        }
+        check(signerManager.account.value.pubkeyHex == pubkey && signerManager.account.value.canSign) {
+            "Account changed while editing profile"
+        }
+        val signed = signerManager.signEvent(
+            UnsignedNostrEvent(
+                pubkey = pubkey,
+                createdAt = maxOf(System.currentTimeMillis() / 1000L, (existing?.createdAt ?: 0L) + 1L),
+                kind = NostrKinds.METADATA,
+                tags = existing?.tags.orEmpty(),
+                content = JsonObject(metadata).toString()
+            )
+        ) ?: error("Signing profile failed")
+        ensureOwnRelayListSynced(pubkey)
+        val targets = (outboxPublishRelays() + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        relayPool.connectEphemeralRelays(targets)
+        kotlinx.coroutines.withTimeoutOrNull(3_000L) {
+            relayPool.relayStates.first { states -> targets.all { states[relayPool.normalizeRelayUrl(it)] != RelayConnectionState.CONNECTING } }
+        }
+        check(relayPool.publish(signed, targetRelays = targets) > 0) { "No relay is connected" }
+        db.profileDao().upsert(parseProfileEvent(signed) ?: error("Published profile metadata is invalid"))
+    }
+
+    private suspend fun fetchOwnProfileEvent(pubkey: String): NostrEvent? {
+        val relays = (relayPool.configuredReadRelayUrls() + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        relayPool.connectEphemeralRelays(relays)
+        kotlinx.coroutines.withTimeoutOrNull(3_000L) {
+            relayPool.relayStates.first { states -> relays.any { states[relayPool.normalizeRelayUrl(it)] == RelayConnectionState.CONNECTED } }
+        }
+        check(relays.any { relayPool.relayStates.value[relayPool.normalizeRelayUrl(it)] == RelayConnectionState.CONNECTED }) {
+            "No relay is connected"
+        }
+        var newest: NostrEvent? = null
+        relayPool.subscribe(
+            filters = listOf(NostrFilter(authors = listOf(pubkey), kinds = listOf(NostrKinds.METADATA), limit = 1)),
+            relayUrls = relays,
+            closeOnEose = true,
+            eoseTimeoutMs = 4_000L,
+            waitForAllEose = true
+        ).collect { (_, event) ->
+            val current = newest
+            if (current == null || event.createdAt > current.createdAt ||
+                (event.createdAt == current.createdAt && event.id < current.id)) newest = event
+        }
+        return newest
     }
 
     fun enqueueProfileFetch(pubkey: String, force: Boolean = false) {

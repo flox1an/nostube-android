@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">警告原因（可选）</string>
     <string name="clip_nostr_enableExpiration" formatted="false">设置帖文过期时间</string>
     <string name="clip_nostr_expiration" formatted="false">过期时间</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 小时后</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 天后</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 天后</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 天后</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 小时</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 天</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 天</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 天</string>
     <string name="clip_nostr_expirationNote" formatted="false">帖文会过期，视频文件仍会保留在上传服务器上。</string>
     <string name="clip_nostr_waitingSignature" formatted="false">等待签名…</string>
     <string name="clip_nostr_waitingPublish" formatted="false">正在发布…</string>

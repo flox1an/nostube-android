@@ -55,7 +55,7 @@ class ClipCoreTest {
     @Test(expected = IllegalArgumentException::class)
     fun invalidSpeedThrows() {
         val project = ClipProject().addSegment(Segment("s1", "src1", duration = 5.0))
-        project.setSpeed("s1", 1.5f)
+        project.setSpeed("s1", 1.25f)
     }
 
     @Test

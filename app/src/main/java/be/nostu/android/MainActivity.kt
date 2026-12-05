@@ -48,6 +48,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -80,6 +81,7 @@ import be.nostu.android.ui.screens.ChannelScreen
 import be.nostu.android.ui.screens.HomeScreen
 import be.nostu.android.ui.screens.LibraryScreen
 import be.nostu.android.ui.screens.SearchScreen
+import be.nostu.android.ui.screens.ProfileEditorScreen
 import be.nostu.android.ui.screens.SettingsScreen
 import be.nostu.android.ui.screens.ShortsScreen
 import be.nostu.android.ui.screens.SubscriptionsScreen
@@ -99,6 +101,7 @@ enum class MainTab(@StringRes val label: Int, val icon: ImageVector) {
 sealed interface OverlayRoute {
     data object Search : OverlayRoute
     data object Settings : OverlayRoute
+    data object ProfileEditor : OverlayRoute
     data class Channel(val pubkey: String) : OverlayRoute
 }
 
@@ -220,6 +223,9 @@ private fun NosTubeAppRoot(
     var currentTab by remember { mutableStateOf(MainTab.HOME) }
     var overlayRoute by remember { mutableStateOf<OverlayRoute?>(null) }
     var channelShortsViewer by remember { mutableStateOf<Pair<List<VideoItem>, Int>?>(null) }
+    var justPublishedShort by remember { mutableStateOf<VideoItem?>(null) }
+    // Pinning the new short is for the jump right after publishing; leaving the Shorts tab returns to the normal feed.
+    LaunchedEffect(currentTab) { if (currentTab != MainTab.SHORTS) justPublishedShort = null }
     var showShortsTrustWarning by remember { mutableStateOf(false) }
     var zapTargetVideo by remember { mutableStateOf<VideoItem?>(null) }
     var zapCelebration by remember { mutableStateOf<ZapConfirmationEvent?>(null) }
@@ -359,8 +365,27 @@ private fun NosTubeAppRoot(
                         onLaunchAmberLogin = {
                             amberLauncher.launch(app.signerManager.buildAmberGetPublicKeyIntent())
                         },
-                        onBack = { overlayRoute = null }
+                        onEditProfile = { overlayRoute = OverlayRoute.ProfileEditor },
+                        onBack = { overlayRoute = null },
+                        blossomProbe = { url -> app.blossomClient.isReachable(url) }
                     )
+
+                    is OverlayRoute.ProfileEditor -> if (account.canSign && account.pubkeyHex != null) {
+                        ProfileEditorScreen(
+                            pubkey = account.pubkeyHex!!,
+                            repository = app.videoRepository,
+                            blossomClient = app.blossomClient,
+                            signerManager = app.signerManager,
+                            blossomServers = settings.blossomServers,
+                            onBack = { overlayRoute = OverlayRoute.Settings },
+                            onSaved = {
+                                overlayRoute = OverlayRoute.Settings
+                                scope.launch { snackbarHostState.showSnackbar(context.getString(R.string.profile_saved)) }
+                            }
+                        )
+                    } else {
+                        LaunchedEffect(account.canSign, account.pubkeyHex) { overlayRoute = OverlayRoute.Settings }
+                    }
 
                     is OverlayRoute.Channel -> ChannelScreen(
                         pubkey = route.pubkey,
@@ -480,8 +505,13 @@ private fun NosTubeAppRoot(
                                     trustDetails = trustDetails
                                 )
                             }
+                            // A just-published short goes first, even before the feed's relay subscription has picked it up.
+                            val published = justPublishedShort
+                            val shortsList = if (published == null) shortsFilterResult.videos
+                            else listOf(published) + shortsFilterResult.videos.filterNot { it.id == published.id }
+                            key(published?.id) {
                             ShortsScreen(
-                                shorts = shortsFilterResult.videos,
+                                shorts = shortsList,
                                 profiles = profiles,
                                 subscribedPubkeys = subscribedSet,
                                 likedVideoKeys = likedVideoKeys,
@@ -510,6 +540,7 @@ private fun NosTubeAppRoot(
                                 onShare = onShareVideo,
                                 onPrefetchEngagement = { app.videoRepository.prefetchEngagement(it) }
                             )
+                            }
                         }
 
                         MainTab.UPLOAD -> ClipStudioScreen(
@@ -519,6 +550,10 @@ private fun NosTubeAppRoot(
                             signerManager = app.signerManager,
                             videoRepository = app.videoRepository,
                             onOpenSettings = { overlayRoute = OverlayRoute.Settings },
+                            onPublished = { video ->
+                                justPublishedShort = video
+                                currentTab = MainTab.SHORTS
+                            },
                             onExit = { currentTab = MainTab.HOME }
                         )
 

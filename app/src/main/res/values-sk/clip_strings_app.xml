@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Zavrieť</string>
+    <string name="clip_preview_open" formatted="false">Prehrať náhľad</string>
+    <string name="clip_preview_hint" formatted="false">Ťuknutím si ho pred zverejnením pozriete na celej obrazovke.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Na zverejnenie sa v Nastaveniach prihláste cez Amber alebo kľúčom Nostr.</string>
+</resources>

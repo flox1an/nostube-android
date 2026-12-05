@@ -2,6 +2,7 @@ package be.nostu.android.clip.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -123,7 +124,7 @@ private fun Waveform(track: MusicTrack, start: Double, window: Double, onStart: 
     val limit = max(0.0, track.duration - window)
     val currentStart by rememberUpdatedState(start)
     Canvas(
-        Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(8.dp)).background(Veil)
+        Modifier.fillMaxWidth().height(64.dp).systemGestureExclusion().clip(RoundedCornerShape(8.dp)).background(Veil)
             .pointerInput(track.id, limit) {
                 var value = 0.0
                 detectHorizontalDragGestures(

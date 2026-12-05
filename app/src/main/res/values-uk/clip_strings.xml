@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Причина попередження (необов’язково)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Установити термін дії допису</string>
     <string name="clip_nostr_expiration" formatted="false">Термін дії спливає</string>
-    <string name="clip_nostr_oneDay" formatted="false">Через 24 години</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Через 7 днів</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Через 30 днів</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Через 90 днів</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 години</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 днів</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 днів</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 днів</string>
     <string name="clip_nostr_expirationNote" formatted="false">Термін дії допису спливе. Відеофайл залишиться на сервері завантаження.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Очікування підпису …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Публікація …</string>

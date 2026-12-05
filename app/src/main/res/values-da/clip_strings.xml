@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Årsag til advarsel (valgfrit)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Angiv udløb for opslaget</string>
     <string name="clip_nostr_expiration" formatted="false">Udløber</string>
-    <string name="clip_nostr_oneDay" formatted="false">Efter 24 timer</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Efter 7 dage</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Efter 30 dage</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Efter 90 dage</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 timer</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dage</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dage</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dage</string>
     <string name="clip_nostr_expirationNote" formatted="false">Opslaget udløber. Videofilen bliver på uploadserveren.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Venter på signatur …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Udgiver …</string>

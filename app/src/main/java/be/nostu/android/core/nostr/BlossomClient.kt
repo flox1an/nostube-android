@@ -40,6 +40,18 @@ class BlossomClient(
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
+    /**
+     * Reachability probe for the settings indicator: any HTTP answer from the server root means it is up
+     * (Blossom servers often 404 on `/`). Only network failures count as down.
+     */
+    suspend fun isReachable(serverUrl: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching {
+            okHttpClient.newBuilder().callTimeout(5, TimeUnit.SECONDS).build()
+                .newCall(Request.Builder().url(serverUrl.trimEnd('/') + "/").head().build())
+                .execute().use { true }
+        }.getOrDefault(false)
+    }
+
     suspend fun uploadUri(
         contentResolver: ContentResolver,
         uri: Uri,

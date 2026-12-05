@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">警告の理由（任意）</string>
     <string name="clip_nostr_enableExpiration" formatted="false">投稿に有効期限を設定</string>
     <string name="clip_nostr_expiration" formatted="false">有効期限</string>
-    <string name="clip_nostr_oneDay" formatted="false">24時間後</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7日後</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30日後</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90日後</string>
+    <string name="clip_nostr_oneDay" formatted="false">24時間</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7日</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30日</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90日</string>
     <string name="clip_nostr_expirationNote" formatted="false">投稿の有効期限が切れても、動画ファイルはアップロードサーバーに残ります。</string>
     <string name="clip_nostr_waitingSignature" formatted="false">署名を待機中 …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">投稿中 …</string>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">プロフィールを編集</string>
+    <string name="profile_edit_title">プロフィールを編集</string>
+    <string name="profile_edit_back">戻る</string>
+    <string name="profile_edit_save">保存</string>
+    <string name="profile_saved">プロフィールを保存しました</string>
+    <string name="profile_edit_load_failed">プロフィールを読み込めませんでした。接続を確認してください。</string>
+    <string name="profile_edit_retry">再試行</string>
+    <string name="profile_edit_choose_picture">プロフィール画像を変更</string>
+    <string name="profile_edit_choose_banner">バナーを変更</string>
+    <string name="profile_edit_no_upload_server">先に設定で Blossom アップロードサーバーを追加してください。</string>
+    <string name="profile_edit_upload_failed">画像をアップロードできませんでした。もう一度お試しください。</string>
+    <string name="profile_edit_save_failed">プロフィールを保存できませんでした。もう一度お試しください。</string>
+    <string name="profile_edit_changed_elsewhere">プロフィールが別のアプリで変更されました。最新の内容を読み込み直してください。</string>
+    <string name="profile_edit_display_name">表示名</string>
+    <string name="profile_edit_name">ユーザー名</string>
+    <string name="profile_edit_about">自己紹介</string>
+    <string name="profile_edit_website">ウェブサイト</string>
+    <string name="profile_edit_nip05">Nostr アドレス (NIP-05)</string>
+    <string name="profile_edit_lud16">ライトニングアドレス</string>
+    <string name="profile_edit_picture">プロフィール画像の URL</string>
+    <string name="profile_edit_banner">バナーの URL</string>
+    <string name="profile_edit_invalid_url">有効な http(s) リンクを入力してください。</string>
+    <string name="profile_edit_invalid_address">name@domain.com の形式で入力してください。</string>
+</resources>

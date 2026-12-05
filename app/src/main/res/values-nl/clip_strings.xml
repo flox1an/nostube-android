@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Reden voor waarschuwing (optioneel)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Een vervaldatum voor het bericht instellen</string>
     <string name="clip_nostr_expiration" formatted="false">Vervalt</string>
-    <string name="clip_nostr_oneDay" formatted="false">Na 24 uur</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Na 7 dagen</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Na 30 dagen</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Na 90 dagen</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 uur</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dagen</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dagen</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dagen</string>
     <string name="clip_nostr_expirationNote" formatted="false">Het bericht vervalt. Het videobestand blijft op de uploadserver staan.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Wachten op handtekening …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publiceren …</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Aizvērt</string>
+    <string name="clip_preview_open" formatted="false">Atskaņot priekšskatījumu</string>
+    <string name="clip_preview_hint" formatted="false">Pieskaries, lai pirms publicēšanas skatītos pilnekrānā.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Lai publicētu, iestatījumos piesakies ar Amber vai Nostr atslēgu.</string>
+</resources>

@@ -60,6 +60,7 @@ object ImgproxyUrlBuilder {
         blossomFallbackServers: List<String> = emptyList()
     ): String? {
         if (!rawThumbnailUrl.isNullOrBlank()) {
+            if (isLocalTestUrl(rawThumbnailUrl)) return rawThumbnailUrl
             val extractedThumb = ContentSafety.extractBlossomHash(rawThumbnailUrl)
             if (extractedThumb != null) {
                 val hints = listOfNotNull(rawThumbnailUrl) + blossomFallbackServers
@@ -94,6 +95,7 @@ object ImgproxyUrlBuilder {
     /** Routes Blossom profile avatars through `profile-avatar-v1` (160x160 WebP). */
     fun resolveAvatarUrl(rawAvatarUrl: String?, pubkey: String? = null): String? {
         if (rawAvatarUrl.isNullOrBlank()) return null
+        if (isLocalTestUrl(rawAvatarUrl)) return rawAvatarUrl
         val extracted = ContentSafety.extractBlossomHash(rawAvatarUrl) ?: return rawAvatarUrl
         return presetThumbnailUrl(
             preset = Preset.PROFILE_AVATAR,
@@ -103,6 +105,10 @@ object ImgproxyUrlBuilder {
             authorPubkey = pubkey
         )
     }
+
+    /** A local test Blossom server (debug + adb reverse) is unreachable for the public imgproxy: load it directly. */
+    private fun isLocalTestUrl(url: String): Boolean =
+        allowLocalhostMedia && runCatching { java.net.URI(url).host }.getOrNull() == "localhost"
 
     private fun normalizeHostHint(input: String): String? {
         val trimmed = input.trim()

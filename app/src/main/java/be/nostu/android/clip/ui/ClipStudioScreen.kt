@@ -26,8 +26,8 @@ import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.data.repository.VideoRepository
 
 /**
- * Full-bleed Clip Studio host: Camera -> Editor -> Result + Nostr PublishSheet.
- * Mirrors the 1:1 Clip web app lifecycle natively inside NosTube Android.
+ * Full-bleed Clip Studio host for the NosTube upload tab: Camera -> Editor -> Publish
+ * (the film renders in the background while the post is filled in).
  */
 @UnstableApi
 @Composable
@@ -38,11 +38,11 @@ fun ClipStudioScreen(
     signerManager: SignerManager,
     videoRepository: VideoRepository,
     onOpenSettings: () -> Unit,
+    onPublished: (be.nostu.android.core.nostr.VideoItem) -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
     vm: ClipStudioViewModel = viewModel(),
 ) {
-    var publishOpen by remember { mutableStateOf(false) }
     var pendingMusicCallback by remember { mutableStateOf<Pair<AudioSettings, (AudioSettings?) -> Unit>?>(null) }
 
     val videoPicker = rememberLauncherForActivityResult(
@@ -69,10 +69,9 @@ fun ClipStudioScreen(
         audioPicker.launch(arrayOf("audio/*"))
     }
 
-    BackHandler(enabled = !publishOpen) {
+    // Publish handles its own back (it may be uploading); everything else steps back through the studio.
+    BackHandler(enabled = vm.screen != StudioScreen.Publish) {
         when {
-            vm.exporting != null -> vm.cancelExport()
-            vm.screen == StudioScreen.Result -> vm.backToEditor()
             vm.screen == StudioScreen.Editor && vm.editorMode == EditorMode.Annotate -> vm.switchEditorMode(EditorMode.Cut)
             vm.screen == StudioScreen.Editor -> vm.goCamera()
             else -> onExit()
@@ -94,9 +93,19 @@ fun ClipStudioScreen(
                 pickMusic = pickMusic,
             )
 
-            StudioScreen.Result -> ResultScreen(
+            StudioScreen.Publish -> PublishScreen(
                 vm = vm,
-                onPublish = { publishOpen = true },
+                account = account,
+                blossomServers = blossomServers,
+                blossomClient = blossomClient,
+                signerManager = signerManager,
+                videoRepository = videoRepository,
+                onOpenSettings = onOpenSettings,
+                onDone = { video ->
+                    // Published: the project is done. Clear it so the next visit starts at the camera.
+                    vm.newVideo()
+                    onPublished(video)
+                },
             )
         }
 
@@ -104,21 +113,5 @@ fun ClipStudioScreen(
             ClipToastHost(vm)
         }
         ClipConfirmHost(vm)
-
-        if (publishOpen && vm.result != null) {
-            PublishSheet(
-                vm = vm,
-                account = account,
-                blossomServers = blossomServers,
-                blossomClient = blossomClient,
-                signerManager = signerManager,
-                videoRepository = videoRepository,
-                onOpenSettings = {
-                    publishOpen = false
-                    onOpenSettings()
-                },
-                onDismiss = { publishOpen = false },
-            )
-        }
     }
 }

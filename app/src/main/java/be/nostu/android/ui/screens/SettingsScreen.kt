@@ -39,6 +39,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -53,6 +55,7 @@ import be.nostu.android.R
 import be.nostu.android.NosTubeApplication
 import be.nostu.android.core.nostr.AccountState
 import be.nostu.android.core.nostr.BlossomServerConfig
+import be.nostu.android.core.nostr.allowLocalhostMedia
 import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.NsfwFilterMode
 import be.nostu.android.core.nostr.RelayConfig
@@ -80,8 +83,10 @@ fun SettingsScreen(
     signerManager: SignerManager,
     preferences: AppPreferences,
     onLaunchAmberLogin: () -> Unit,
+    onEditProfile: () -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    blossomProbe: suspend (String) -> Boolean = { false },
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -138,6 +143,11 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (account.canSign) {
+                            OutlinedButton(onClick = onEditProfile, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.profile_edit))
+                            }
+                        }
                         OutlinedButton(
                             onClick = { signerManager.logout() },
                             modifier = Modifier.fillMaxWidth()
@@ -324,9 +334,10 @@ fun SettingsScreen(
                 IconButton(
                     onClick = {
                         val url = newRelayUrl.trim()
-                        if (url.startsWith("wss://")) {
+                        val isLocalTest = allowLocalhostMedia && url.startsWith("ws://localhost:")
+                        if (url.startsWith("wss://") || isLocalTest) {
                             scope.launch {
-                                val updated = settings.relays + RelayConfig(url, url.removePrefix("wss://"))
+                                val updated = settings.relays + RelayConfig(url, url.substringAfter("://"))
                                 preferences.setRelays(updated.distinctBy { it.url })
                                 newRelayUrl = ""
                             }
@@ -342,8 +353,22 @@ fun SettingsScreen(
 
             // 4. Blossom Servers
             Text(stringResource(R.string.settings_blossom_servers), style = MaterialTheme.typography.titleMedium)
+            // Same dot as relays: probed on open and whenever the list changes (no persistent connection to watch).
+            val blossomReachable = remember { mutableStateMapOf<String, Boolean>() }
+            LaunchedEffect(settings.blossomServers.map { it.url }) {
+                settings.blossomServers.forEach { srv ->
+                    launch { blossomReachable[srv.url] = blossomProbe(srv.url) }
+                }
+            }
             settings.blossomServers.forEach { srv ->
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    val dotColor = when (blossomReachable[srv.url]) {
+                        true -> RelayEmerald
+                        false -> LiveCrimson
+                        null -> RelayAmber
+                    }
+                    Box(modifier = Modifier.size(9.dp).clip(CircleShape).background(dotColor))
+                    Spacer(Modifier.width(10.dp))
                     Text(srv.url, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     IconButton(
                         onClick = {
@@ -368,9 +393,10 @@ fun SettingsScreen(
                 IconButton(
                     onClick = {
                         val url = newBlossomUrl.trim().trimEnd('/')
-                        if (url.startsWith("https://")) {
+                        val isLocalTest = allowLocalhostMedia && url.startsWith("http://localhost:")
+                        if (url.startsWith("https://") || isLocalTest) {
                             scope.launch {
-                                val updated = settings.blossomServers + BlossomServerConfig(url, url.removePrefix("https://"))
+                                val updated = settings.blossomServers + BlossomServerConfig(url, url.substringAfter("://"))
                                 preferences.setBlossomServers(updated.distinctBy { it.url })
                                 newBlossomUrl = ""
                             }

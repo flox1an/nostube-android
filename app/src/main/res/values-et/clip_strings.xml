@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Hoiatuse põhjus (valikuline)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Määra postitusele aegumine</string>
     <string name="clip_nostr_expiration" formatted="false">Aegub</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 tunni pärast</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 päeva pärast</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 päeva pärast</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 päeva pärast</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 tundi</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 päeva</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 päeva</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 päeva</string>
     <string name="clip_nostr_expirationNote" formatted="false">Postitus aegub. Videofail jääb üleslaadimisserverisse.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Ootan allkirja …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Avaldan …</string>

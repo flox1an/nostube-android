@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">编辑资料</string>
+    <string name="profile_edit_title">编辑资料</string>
+    <string name="profile_edit_back">返回</string>
+    <string name="profile_edit_save">保存</string>
+    <string name="profile_saved">资料已保存</string>
+    <string name="profile_edit_load_failed">无法加载你的资料，请检查网络连接。</string>
+    <string name="profile_edit_retry">重试</string>
+    <string name="profile_edit_choose_picture">更换头像</string>
+    <string name="profile_edit_choose_banner">更换横幅</string>
+    <string name="profile_edit_no_upload_server">请先在设置中添加 Blossom 上传服务器。</string>
+    <string name="profile_edit_upload_failed">图片上传失败，请重试。</string>
+    <string name="profile_edit_save_failed">无法保存你的资料，请重试。</string>
+    <string name="profile_edit_changed_elsewhere">你的资料已在其他应用中更改。请重新加载以获取最新版本。</string>
+    <string name="profile_edit_display_name">显示名称</string>
+    <string name="profile_edit_name">用户名</string>
+    <string name="profile_edit_about">简介</string>
+    <string name="profile_edit_website">网站</string>
+    <string name="profile_edit_nip05">Nostr 地址 (NIP-05)</string>
+    <string name="profile_edit_lud16">闪电地址</string>
+    <string name="profile_edit_picture">头像 URL</string>
+    <string name="profile_edit_banner">横幅 URL</string>
+    <string name="profile_edit_invalid_url">请输入有效的 http(s) 链接。</string>
+    <string name="profile_edit_invalid_address">请使用 name@domain.com 格式。</string>
+</resources>

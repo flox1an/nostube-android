@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Kapat</string>
+    <string name="clip_preview_open" formatted="false">Önizlemeyi oynat</string>
+    <string name="clip_preview_hint" formatted="false">Paylaşmadan önce tam ekran izlemek için dokunun.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Yayınlamak için Ayarlar’dan Amber veya bir Nostr anahtarıyla giriş yapın.</string>
+</resources>

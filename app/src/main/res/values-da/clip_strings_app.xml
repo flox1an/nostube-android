@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Luk</string>
+    <string name="clip_preview_open" formatted="false">Afspil forhåndsvisning</string>
+    <string name="clip_preview_hint" formatted="false">Tryk for at se den i fuld skærm, før du poster.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Log ind med Amber eller en Nostr-nøgle i Indstillinger for at udgive.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_edit_title">Edit profile</string>
+    <string name="profile_edit_back">Back</string>
+    <string name="profile_edit_save">Save</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_edit_load_failed">Couldn\'t load your profile. Check your connection.</string>
+    <string name="profile_edit_retry">Retry</string>
+    <string name="profile_edit_choose_picture">Change profile picture</string>
+    <string name="profile_edit_choose_banner">Change banner</string>
+    <string name="profile_edit_no_upload_server">Add a Blossom upload server in Settings first.</string>
+    <string name="profile_edit_upload_failed">Image upload failed. Try again.</string>
+    <string name="profile_edit_save_failed">Couldn\'t save your profile. Try again.</string>
+    <string name="profile_edit_changed_elsewhere">Your profile was changed in another app. Reload to get the latest version.</string>
+    <string name="profile_edit_display_name">Display name</string>
+    <string name="profile_edit_name">Username</string>
+    <string name="profile_edit_about">About</string>
+    <string name="profile_edit_website">Website</string>
+    <string name="profile_edit_nip05">Nostr address (NIP-05)</string>
+    <string name="profile_edit_lud16">Lightning address</string>
+    <string name="profile_edit_picture">Profile picture URL</string>
+    <string name="profile_edit_banner">Banner URL</string>
+    <string name="profile_edit_invalid_url">Enter a valid http(s) link.</string>
+    <string name="profile_edit_invalid_address">Use the format name@domain.com.</string>
+</resources>

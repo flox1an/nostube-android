@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Motivo dell’avviso (facoltativo)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Imposta una scadenza per il post</string>
     <string name="clip_nostr_expiration" formatted="false">Scade</string>
-    <string name="clip_nostr_oneDay" formatted="false">Dopo 24 ore</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Dopo 7 giorni</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Dopo 30 giorni</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Dopo 90 giorni</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 ore</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 giorni</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 giorni</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 giorni</string>
     <string name="clip_nostr_expirationNote" formatted="false">Il post scade. Il file video resta sul server di caricamento.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">In attesa della firma …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Pubblicazione …</string>

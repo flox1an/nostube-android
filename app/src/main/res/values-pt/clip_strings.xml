@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Motivo do aviso (opcional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Definir uma expiração para a publicação</string>
     <string name="clip_nostr_expiration" formatted="false">Expira</string>
-    <string name="clip_nostr_oneDay" formatted="false">Após 24 horas</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Após 7 dias</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Após 30 dias</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Após 90 dias</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 horas</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dias</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dias</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dias</string>
     <string name="clip_nostr_expirationNote" formatted="false">A publicação expira. O arquivo de vídeo permanece no servidor de envio.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Aguardando assinatura …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publicando …</string>

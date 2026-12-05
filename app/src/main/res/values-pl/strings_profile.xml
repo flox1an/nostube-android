@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit">Edytuj profil</string>
+    <string name="profile_edit_title">Edytuj profil</string>
+    <string name="profile_edit_back">Wstecz</string>
+    <string name="profile_edit_save">Zapisz</string>
+    <string name="profile_saved">Profil zapisany</string>
+    <string name="profile_edit_load_failed">Nie udało się wczytać profilu. Sprawdź połączenie.</string>
+    <string name="profile_edit_retry">Spróbuj ponownie</string>
+    <string name="profile_edit_choose_picture">Zmień zdjęcie profilowe</string>
+    <string name="profile_edit_choose_banner">Zmień baner</string>
+    <string name="profile_edit_no_upload_server">Najpierw dodaj serwer przesyłania Blossom w Ustawieniach.</string>
+    <string name="profile_edit_upload_failed">Przesyłanie obrazu nie powiodło się. Spróbuj ponownie.</string>
+    <string name="profile_edit_save_failed">Nie udało się zapisać profilu. Spróbuj ponownie.</string>
+    <string name="profile_edit_changed_elsewhere">Twój profil został zmieniony w innej aplikacji. Odśwież, aby zobaczyć najnowszą wersję.</string>
+    <string name="profile_edit_display_name">Wyświetlana nazwa</string>
+    <string name="profile_edit_name">Nazwa użytkownika</string>
+    <string name="profile_edit_about">O mnie</string>
+    <string name="profile_edit_website">Strona internetowa</string>
+    <string name="profile_edit_nip05">Adres Nostr (NIP-05)</string>
+    <string name="profile_edit_lud16">Adres Lightning</string>
+    <string name="profile_edit_picture">URL zdjęcia profilowego</string>
+    <string name="profile_edit_banner">URL banera</string>
+    <string name="profile_edit_invalid_url">Wpisz prawidłowy link http(s).</string>
+    <string name="profile_edit_invalid_address">Użyj formatu nazwa@domena.com.</string>
+</resources>

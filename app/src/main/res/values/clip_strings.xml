@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Reason for warning (optional)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Set an expiration for the post</string>
     <string name="clip_nostr_expiration" formatted="false">Expires</string>
-    <string name="clip_nostr_oneDay" formatted="false">After 24 hours</string>
-    <string name="clip_nostr_oneWeek" formatted="false">After 7 days</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">After 30 days</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">After 90 days</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 hours</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 days</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 days</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 days</string>
     <string name="clip_nostr_expirationNote" formatted="false">The post expires. The video file stays on the upload server.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Waiting for signature …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publishing …</string>

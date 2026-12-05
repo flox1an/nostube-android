@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NosTube-only Clip Studio strings (not generated from the Clip web app). -->
+<resources>
+    <string name="clip_close" formatted="false">Lukk</string>
+    <string name="clip_preview_open" formatted="false">Spill av forhåndsvisning</string>
+    <string name="clip_preview_hint" formatted="false">Trykk for å se den i fullskjerm før du publiserer.</string>
+    <string name="clip_nostr_signInToPublish" formatted="false">Logg på med Amber eller en Nostr-nøkkel i Innstillinger for å publisere.</string>
+</resources>

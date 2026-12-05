@@ -3,6 +3,9 @@ package be.nostu.android.core.nostr
 import kotlinx.serialization.Serializable
 import java.net.URI
 
+/** True only in debug builds: lets a local test relay/Blossom server on localhost through the URL guards. */
+val allowLocalhostMedia: Boolean = be.nostu.android.BuildConfig.DEBUG
+
 enum class NsfwFilterMode {
     HIDE,
     WARNING,
@@ -94,7 +97,11 @@ object ContentSafety {
         if (scheme != "http" && scheme != "https") return false
         if (!uri.userInfo.isNullOrEmpty()) return false
         val host = uri.host?.lowercase()?.trim('[', ']') ?: return false
-        if (host.isEmpty() || host == "localhost" || host.endsWith(".localhost")) return false
+        if (host.isEmpty()) return false
+        // Debug builds may play from a local test Blossom server reached via `adb reverse` (localhost with an explicit
+        // port only); loopback IPs and portless localhost stay blocked, and release never takes this path.
+        if (allowLocalhostMedia && host == "localhost" && uri.port > 0) return true
+        if (host == "localhost" || host.endsWith(".localhost")) return false
 
         // IPv4 private / loopback / CGNAT / multicast checks
         val ipv4 = parseIpv4(host)

@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Įspėjimo priežastis (neprivaloma)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Nustatykite įrašo galiojimo laiką</string>
     <string name="clip_nostr_expiration" formatted="false">Baigia galioti</string>
-    <string name="clip_nostr_oneDay" formatted="false">Po 24 valandų</string>
-    <string name="clip_nostr_oneWeek" formatted="false">Po 7 dienų</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">Po 30 dienų</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">Po 90 dienų</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 valandos</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 dienos</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 dienų</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 dienų</string>
     <string name="clip_nostr_expirationNote" formatted="false">Įrašo galiojimas baigiasi. Vaizdo failas lieka įkėlimo serveryje.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Laukiame parašo…</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Skelbiama…</string>

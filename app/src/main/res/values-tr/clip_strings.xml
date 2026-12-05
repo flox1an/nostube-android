@@ -222,10 +222,10 @@
     <string name="clip_nostr_warningReason" formatted="false">Uyarı nedeni (isteğe bağlı)</string>
     <string name="clip_nostr_enableExpiration" formatted="false">Gönderiye son kullanma tarihi ayarla</string>
     <string name="clip_nostr_expiration" formatted="false">Sona erme</string>
-    <string name="clip_nostr_oneDay" formatted="false">24 saat sonra</string>
-    <string name="clip_nostr_oneWeek" formatted="false">7 gün sonra</string>
-    <string name="clip_nostr_thirtyDays" formatted="false">30 gün sonra</string>
-    <string name="clip_nostr_ninetyDays" formatted="false">90 gün sonra</string>
+    <string name="clip_nostr_oneDay" formatted="false">24 saat</string>
+    <string name="clip_nostr_oneWeek" formatted="false">7 gün</string>
+    <string name="clip_nostr_thirtyDays" formatted="false">30 gün</string>
+    <string name="clip_nostr_ninetyDays" formatted="false">90 gün</string>
     <string name="clip_nostr_expirationNote" formatted="false">Gönderinin süresi dolar. Video dosyası yükleme sunucusunda kalır.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">İmza bekleniyor …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Yayınlanıyor …</string>
