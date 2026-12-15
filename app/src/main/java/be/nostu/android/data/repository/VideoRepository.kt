@@ -106,6 +106,19 @@ class VideoRepository(
     private val authorVideosFetchedAt = ConcurrentHashMap<String, Long>()
     private val channelExtrasMap = ConcurrentHashMap<String, MutableStateFlow<ChannelExtras>>()
     private val pendingVideoEntities = ConcurrentHashMap<String, VideoEntity>()
+    // Re-decoding the four JSON columns of every row on every Room emission dominated feed mapping.
+    // Keyed by video id and validated against the column text, so a row rewrite misses and old entries age out.
+    private data class DecodedVideoJson(
+        val hashtagsJson: String,
+        val variantsJson: String,
+        val subtitlesJson: String,
+        val chaptersJson: String,
+        val hashtags: List<String>,
+        val variants: List<VideoVariant>,
+        val subtitles: List<VideoSubtitle>,
+        val chapters: List<VideoChapter>,
+    )
+    private val decodedJsonCache = android.util.LruCache<String, DecodedVideoJson>(512)
     private var videoFlushJob: Job? = null
     private var profileBatchJob: Job? = null
     private var feedSubscriptionJob: Job? = null
@@ -1046,7 +1059,7 @@ class VideoRepository(
         engagementBatchJob = scope.launch {
             delay(150L)
             while (pendingEngagementVideos.isNotEmpty()) {
-                val batch = pendingEngagementVideos.values.take(4)
+                val batch = pendingEngagementVideos.values.take(12)
                 batch.forEach { pendingEngagementVideos.remove(it.id) }
                 val toFetch = batch.filter { inFlightEngagementVideoIds.add(it.id) }
                 if (toFetch.isNotEmpty()) {
@@ -1133,8 +1146,7 @@ class VideoRepository(
                                 filters = filters,
                                 relayUrls = plan.commonRelays,
                                 closeOnEose = true,
-                                eoseTimeoutMs = 5_500L,
-                                waitForAllEose = true
+                                eoseTimeoutMs = 2_500L
                             ).collect { (_, ev) ->
                                 processEvent(ev)
                             }
@@ -1155,7 +1167,7 @@ class VideoRepository(
                                 relayPool.count(
                                     filters = countFilters,
                                     relayUrls = plan.commonRelays,
-                                    timeoutMs = 3_500L
+                                    timeoutMs = 800L
                                 )
                             }.getOrDefault(emptyMap())
                             val maxCount = counts.values.maxOrNull() ?: 0
@@ -1177,8 +1189,7 @@ class VideoRepository(
                                 filters = filters,
                                 relayUrls = listOf(relayUrl),
                                 closeOnEose = true,
-                                eoseTimeoutMs = 4_500L,
-                                waitForAllEose = true
+                                eoseTimeoutMs = 2_000L
                             ).collect { (_, ev) ->
                                 processEvent(ev)
                             }
@@ -2183,29 +2194,52 @@ class VideoRepository(
         commentCount = commentCount
     )
 
-    private fun VideoEntity.toDomain(): VideoItem = VideoItem(
-        id = id,
-        kind = kind,
-        dTag = dTag,
-        pubkey = pubkey,
-        title = title,
-        description = description,
-        thumbnailUrl = thumbnailUrl,
-        blurhash = blurhash,
-        durationSeconds = durationSeconds,
-        publishedAt = publishedAt,
-        createdAt = createdAt,
-        hashtags = runCatching { json.decodeFromString<List<String>>(hashtagsJson) }.getOrDefault(emptyList()),
-        variants = runCatching { json.decodeFromString<List<VideoVariant>>(variantsJson) }.getOrDefault(emptyList()),
-        subtitles = runCatching { json.decodeFromString<List<VideoSubtitle>>(subtitlesJson) }.getOrDefault(emptyList()),
-        chapters = runCatching { json.decodeFromString<List<VideoChapter>>(chaptersJson) }.getOrDefault(emptyList()),
-        contentWarning = contentWarning,
-        isShort = isShort,
-        relayUrl = relayUrl,
-        zapTotalSats = zapTotalSats,
-        reactionCount = reactionCount,
-        commentCount = commentCount
-    )
+    private fun VideoEntity.decodedJson(): DecodedVideoJson {
+        val cached = decodedJsonCache.get(id)
+        if (cached != null &&
+            cached.hashtagsJson == hashtagsJson &&
+            cached.variantsJson == variantsJson &&
+            cached.subtitlesJson == subtitlesJson &&
+            cached.chaptersJson == chaptersJson
+        ) return cached
+        return DecodedVideoJson(
+            hashtagsJson = hashtagsJson,
+            variantsJson = variantsJson,
+            subtitlesJson = subtitlesJson,
+            chaptersJson = chaptersJson,
+            hashtags = runCatching { json.decodeFromString<List<String>>(hashtagsJson) }.getOrDefault(emptyList()),
+            variants = runCatching { json.decodeFromString<List<VideoVariant>>(variantsJson) }.getOrDefault(emptyList()),
+            subtitles = runCatching { json.decodeFromString<List<VideoSubtitle>>(subtitlesJson) }.getOrDefault(emptyList()),
+            chapters = runCatching { json.decodeFromString<List<VideoChapter>>(chaptersJson) }.getOrDefault(emptyList()),
+        ).also { decodedJsonCache.put(id, it) }
+    }
+
+    private fun VideoEntity.toDomain(): VideoItem {
+        val decoded = decodedJson()
+        return VideoItem(
+            id = id,
+            kind = kind,
+            dTag = dTag,
+            pubkey = pubkey,
+            title = title,
+            description = description,
+            thumbnailUrl = thumbnailUrl,
+            blurhash = blurhash,
+            durationSeconds = durationSeconds,
+            publishedAt = publishedAt,
+            createdAt = createdAt,
+            hashtags = decoded.hashtags,
+            variants = decoded.variants,
+            subtitles = decoded.subtitles,
+            chapters = decoded.chapters,
+            contentWarning = contentWarning,
+            isShort = isShort,
+            relayUrl = relayUrl,
+            zapTotalSats = zapTotalSats,
+            reactionCount = reactionCount,
+            commentCount = commentCount
+        )
+    }
 
     private fun ProfileEntity.toDomain(): ProfileMetadata = ProfileMetadata(
         pubkey = pubkey,

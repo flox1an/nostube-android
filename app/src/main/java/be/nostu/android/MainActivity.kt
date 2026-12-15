@@ -122,7 +122,8 @@ class MainActivity : ComponentActivity() {
                 else -> 2
             }
 
-            val settings by app.preferences.settings.collectAsState(initial = UserSettings())
+            val settingsFlow = remember { app.preferences.settings }
+            val settings by settingsFlow.collectAsState(initial = UserSettings())
 
             NosTubeTheme(
                 themeMode = settings.themeMode,
@@ -197,17 +198,24 @@ private fun NosTubeAppRoot(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val homeVideos by app.videoRepository.observeHomeVideos(settings.hideNsfw).collectAsState(initial = emptyList())
-    val shorts by app.videoRepository.observeShorts(settings.hideNsfw).collectAsState(initial = emptyList())
-    val profiles by app.videoRepository.observeProfilesMap().collectAsState(initial = emptyMap())
-    val watchHistory by app.videoRepository.observeWatchHistory().collectAsState(initial = emptyList())
-    val subscribedList by app.videoRepository.observeSubscribedPubkeys().collectAsState(initial = emptyList())
-    val watchLaterIds by app.videoRepository.observeWatchLaterIds().collectAsState(initial = emptyList())
+    val homeVideosFlow = remember(settings.hideNsfw) { app.videoRepository.observeHomeVideos(settings.hideNsfw) }
+    val shortsFlow = remember(settings.hideNsfw) { app.videoRepository.observeShorts(settings.hideNsfw) }
+    val profilesFlow = remember { app.videoRepository.observeProfilesMap() }
+    val watchHistoryFlow = remember { app.videoRepository.observeWatchHistory() }
+    val subscribedListFlow = remember { app.videoRepository.observeSubscribedPubkeys() }
+    val watchLaterIdsFlow = remember { app.videoRepository.observeWatchLaterIds() }
+    val downloadsFlow = remember { app.offlineDownloadManager.observeDownloads() }
+    val homeVideos by homeVideosFlow.collectAsState(initial = emptyList())
+    val shorts by shortsFlow.collectAsState(initial = emptyList())
+    val profiles by profilesFlow.collectAsState(initial = emptyMap())
+    val watchHistory by watchHistoryFlow.collectAsState(initial = emptyList())
+    val subscribedList by subscribedListFlow.collectAsState(initial = emptyList())
+    val watchLaterIds by watchLaterIdsFlow.collectAsState(initial = emptyList())
     val likedVideoKeys by app.videoRepository.likedVideoKeys.collectAsState()
     val pendingZapVideoIds by app.videoRepository.pendingZapVideoIds.collectAsState()
     val zappedVideoIds by app.videoRepository.zappedVideoIds.collectAsState()
     val videoEngagement by app.videoRepository.videoEngagement.collectAsState()
-    val downloads by app.offlineDownloadManager.observeDownloads().collectAsState(initial = emptyList())
+    val downloads by downloadsFlow.collectAsState(initial = emptyList())
     val relayStates by app.relayPool.relayStates.collectAsState()
     val activeBrowseSource by app.videoRepository.activeBrowseSource.collectAsState()
     val favoriteRelayUrls by app.videoRepository.favoriteRelayUrls.collectAsState()
