@@ -28,6 +28,14 @@ Minimum Android version is 8.0 (API 26).
 
 See [ANDROID_RELEASE.md](ANDROID_RELEASE.md) for signed release builds and Zapstore publishing.
 
+## Source
+
+Public repository on Nostr Git: <https://gitworkshop.dev/npub1klr0dy2ul2dx9llk58czvpx73rprcmrvd5dc7ck8esg8f8es06qs427gxc/relay.ngit.dev/nostube-android>
+
+```sh
+git clone nostr://npub1klr0dy2ul2dx9llk58czvpx73rprcmrvd5dc7ck8esg8f8es06qs427gxc/relay.ngit.dev/nostube-android
+```
+
 ## Translations
 
 UI text lives in Android string resources: `app/src/main/res/values/` holds the English source and `values-<locale>/` the translations. The per-app language picker (Android 13+, Settings, Apps, NosTube, Language) is generated from those folders, so adding a language means adding its `values-<locale>/` folder with `strings_app.xml`, `strings_feed.xml`, `strings_watch.xml` and `clip_strings.xml`. Keep every key and placeholder (`%1$s`, `{n}`) identical to the English files.

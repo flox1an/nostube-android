@@ -2,7 +2,7 @@
 # First-time setup (C1 certificate proof):  zsp
 # Publish a release:                        zsp publish zapstore.yaml
 
-repository: https://forgejo.tail238b01.ts.net/flox/nostube-android
+repository: https://gitworkshop.dev/npub1klr0dy2ul2dx9llk58czvpx73rprcmrvd5dc7ck8esg8f8es06qs427gxc/relay.ngit.dev/nostube-android
 release_source: ./dist/nostube.apk
 metadata_sources: []
 
