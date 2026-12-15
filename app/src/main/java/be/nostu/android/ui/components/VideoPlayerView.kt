@@ -75,6 +75,7 @@ import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.Nip71Parser
 import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.TimelineZap
+import be.nostu.android.player.PlaybackProgress
 import be.nostu.android.player.PlayerUiState
 import be.nostu.android.ui.theme.ArchivalOffWhite
 import be.nostu.android.ui.theme.LightningGold
@@ -97,6 +98,7 @@ import kotlinx.coroutines.delay
 fun VideoPlayerSurface(
     exoPlayer: ExoPlayer,
     state: PlayerUiState,
+    progress: PlaybackProgress,
     timelineZaps: List<TimelineZap> = emptyList(),
     profiles: Map<String, ProfileMetadata> = emptyMap(),
     onTogglePlayPause: () -> Unit,
@@ -142,9 +144,9 @@ fun VideoPlayerSurface(
         }
     }
 
-    val durationMs = state.durationMs.coerceAtLeast(1L)
-    val currentSec = state.positionMs / 1000L
-    val currentFraction = if (isScrubbing) scrubFraction else (state.positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
+    val durationMs = progress.durationMs.coerceAtLeast(1L)
+    val currentSec = progress.positionMs / 1000L
+    val currentFraction = if (isScrubbing) scrubFraction else (progress.positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
     val activeChapter = remember(state.activeVideo?.chapters, currentSec) {
         state.activeVideo?.chapters?.lastOrNull { it.startSeconds <= currentSec }
     }
@@ -469,9 +471,9 @@ fun VideoPlayerSurface(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        val displayPos = if (isScrubbing) (scrubFraction * durationMs).toLong() else state.positionMs
+                        val displayPos = if (isScrubbing) (scrubFraction * durationMs).toLong() else progress.positionMs
                         Text(
-                            text = "${Nip71Parser.formatDuration(displayPos / 1000)} / ${Nip71Parser.formatDuration(state.durationMs / 1000)}",
+                            text = "${Nip71Parser.formatDuration(displayPos / 1000)} / ${Nip71Parser.formatDuration(progress.durationMs / 1000)}",
                             style = MaterialTheme.typography.labelMedium.merge(TabularNumeralStyle),
                             color = ArchivalOffWhite
                         )

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +42,7 @@ import be.nostu.android.core.nostr.MixedFeedLayout
 import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.data.local.DownloadEntity
+import be.nostu.android.data.local.OwnUpload
 import be.nostu.android.data.local.WatchHistoryEntity
 import be.nostu.android.ui.components.NosTubeTab
 import be.nostu.android.ui.components.NosTubeTabRow
@@ -63,6 +65,9 @@ fun LibraryScreen(
     onDownload: (VideoItem) -> Unit,
     onDeleteDownload: (String) -> Unit,
     onShare: (VideoItem) -> Unit,
+    /** Own uploads whose post expires, so their files can be removed from the Blossom servers. */
+    expiringUploads: List<OwnUpload> = emptyList(),
+    onCleanExpired: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
@@ -95,6 +100,9 @@ fun LibraryScreen(
             contentPadding = PaddingValues(top = 10.dp, bottom = 96.dp),
             modifier = Modifier.weight(1f)
         ) {
+            if (expiringUploads.isNotEmpty()) {
+                item { ExpiringUploadsSection(expiringUploads, onCleanExpired) }
+            }
             when (selectedTab) {
                 0 -> {
                     val historyVideos = watchHistory.mapNotNull { allVideosMap[it.videoId] }
@@ -207,6 +215,38 @@ fun LibraryScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExpiringUploadsSection(uploads: List<OwnUpload>, onCleanNow: () -> Unit) {
+    val now = System.currentTimeMillis() / 1000L
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 6.dp)
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.library_expiring_title), style = MaterialTheme.typography.titleSmall)
+            uploads.sortedBy { it.expiresAt }.forEach { upload ->
+                val hoursLeft = (upload.expiresAt - now) / 3600L
+                Text(
+                    text = "${upload.title} · " + if (hoursLeft <= 0) {
+                        stringResource(R.string.library_expiring_expired)
+                    } else {
+                        stringResource(R.string.library_expiring_in, hoursLeft)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
+            if (uploads.any { it.expiresAt <= now }) {
+                Button(onClick = onCleanNow) { Text(stringResource(R.string.library_clean_now)) }
             }
         }
     }

@@ -34,6 +34,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 
+/**
+ * Playback position, refreshed every 500 ms. Kept apart from [PlayerUiState] so only the player
+ * surfaces that show it recompose with it — the app root reads [PlayerUiState] and would otherwise
+ * recompose twice a second for the whole time something plays.
+ */
+data class PlaybackProgress(
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L
+)
+
 data class PlayerUiState(
     val activeVideo: VideoItem? = null,
     val isExpanded: Boolean = false,
@@ -41,9 +51,6 @@ data class PlayerUiState(
     val isPlaying: Boolean = false,
     val isBuffering: Boolean = false,
     val firstFrameRendered: Boolean = false,
-    val positionMs: Long = 0L,
-    val durationMs: Long = 0L,
-    val bufferedPositionMs: Long = 0L,
     val playbackSpeed: Float = 1.0f,
     val selectedVariantIndex: Int = 0,
     val activeUrlHost: String? = null,
@@ -72,6 +79,9 @@ class VideoPlayerManager(
 
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState.asStateFlow()
+
+    private val _progress = MutableStateFlow(PlaybackProgress())
+    val progress: StateFlow<PlaybackProgress> = _progress.asStateFlow()
 
     private var urlLadder: List<String> = emptyList()
     private var currentLadderIndex: Int = 0
@@ -138,12 +148,8 @@ class VideoPlayerManager(
                     }
 
                     override fun onPlaybackStateChanged(playbackState: Int) {
-                        _uiState.update {
-                            it.copy(
-                                isBuffering = playbackState == Player.STATE_BUFFERING,
-                                durationMs = player.duration.coerceAtLeast(0L)
-                            )
-                        }
+                        _uiState.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING) }
+                        _progress.update { it.copy(durationMs = player.duration.coerceAtLeast(0L)) }
                     }
 
                     override fun onRenderedFirstFrame() {
@@ -324,7 +330,7 @@ class VideoPlayerManager(
 
     fun seekTo(positionMs: Long) {
         exoPlayer.seekTo(positionMs.coerceAtLeast(0L))
-        _uiState.update { it.copy(positionMs = positionMs.coerceAtLeast(0L)) }
+        _progress.update { it.copy(positionMs = positionMs.coerceAtLeast(0L)) }
     }
 
     fun seekBy(deltaMs: Long) {
@@ -364,6 +370,7 @@ class VideoPlayerManager(
             exoPlayer.clearMediaItems()
         }
         _uiState.value = PlayerUiState()
+        _progress.value = PlaybackProgress()
     }
 
     private fun startProgressTicker() {
@@ -376,10 +383,7 @@ class VideoPlayerManager(
                 if (video != null && exoPlayer.playbackState != Player.STATE_IDLE) {
                     val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
                     val dur = exoPlayer.duration.coerceAtLeast(0L)
-                    val buf = exoPlayer.bufferedPosition.coerceAtLeast(0L)
-                    _uiState.update {
-                        it.copy(positionMs = pos, durationMs = dur, bufferedPositionMs = buf)
-                    }
+                    _progress.update { it.copy(positionMs = pos, durationMs = dur) }
                     tickCount++
                     if (tickCount % 10 == 0 && dur > 0L) {
                         videoRepository.saveWatchProgress(video.id, pos, dur)

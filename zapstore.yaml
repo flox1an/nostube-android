@@ -1,0 +1,42 @@
+# Zapstore publishing manifest for NosTube Android
+# First-time setup (C1 certificate proof):  zsp
+# Publish a release:                        zsp publish zapstore.yaml
+
+repository: https://forgejo.tail238b01.ts.net/flox/nostube-android
+release_source: ./dist/nostube.apk
+metadata_sources: []
+
+name: "nostube BETA"
+summary: Native Android client for NosTube — watch, create and share videos on Nostr.
+description: |
+  **nostube** is a native Android client for [nostube](https://nostu.be) — a decentralized video
+  platform on [Nostr](https://nostr.com). Videos are signed NIP-71 events and media is hosted on
+  content-addressed [Blossom](https://github.com/hzrd149/blossom) servers.
+
+  - **Playback:** Media3 ExoPlayer for MP4 and HLS, quality selection, playback speed, chapters,
+    WebVTT subtitles, double-tap seek, Picture-in-Picture, background audio and offline downloads.
+  - **Shorts:** full-screen vertical feed with neighbour preloading, looping and quick actions.
+  - **Resilient delivery:** Blossom URL ladder with automatic mirror failover and a Room cache so
+    feeds open instantly.
+  - **Social:** NIP-22 comments, NIP-25 reactions, NIP-57 zaps (NWC and LNURL), subscriptions,
+    channel pages, watch history, watch later and playlists.
+  - **Create:** record or pick a video, edit it in the built-in Clip Studio, upload to Blossom and
+    publish as a NIP-71 event.
+  - **Privacy:** no accounts required to browse; sign in with Amber (NIP-55) or a local nsec kept
+    in Android Keystore-backed encrypted storage.
+
+license: MIT
+tags:
+  - nostr
+  - video
+  - social
+  - videoplayer
+  - decentralized
+  - media
+
+icon: ./zapstore/icon.png
+images:
+  - ./zapstore/screenshots/home.webp
+  - ./zapstore/screenshots/watch.webp
+  - ./zapstore/screenshots/shorts.webp
+release_notes: ./CHANGELOG.md

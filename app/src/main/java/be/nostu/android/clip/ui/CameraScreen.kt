@@ -62,6 +62,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -84,6 +85,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -102,6 +104,7 @@ import be.nostu.android.clip.MAX_SECONDS
 import be.nostu.android.clip.MIN_CLIP
 import be.nostu.android.clip.MusicPlayer
 import be.nostu.android.clip.SPEEDS
+import be.nostu.android.clip.Segment
 import be.nostu.android.clip.clipString
 import be.nostu.android.clip.ct
 import be.nostu.android.clip.formatDuration
@@ -167,7 +170,8 @@ fun CameraScreen(
     var saving by remember { mutableStateOf(false) }
     var startedAt by remember { mutableLongStateOf(0L) }
     var pressAt by remember { mutableLongStateOf(0L) }
-    var takeSeconds by remember { mutableDoubleStateOf(0.0) }
+    // Read only inside TakeProgressBar/TakeTimer: a per-frame read in this body would recompose the whole camera screen.
+    val takeSeconds = remember { mutableDoubleStateOf(0.0) }
     var countdown by remember { mutableStateOf<Int?>(null) }
     var countdownJob by remember { mutableStateOf<Job?>(null) }
     var panel by remember { mutableStateOf(CameraPanel.None) }
@@ -223,7 +227,7 @@ fun CameraScreen(
             return
         }
         startedAt = SystemClock.elapsedRealtime()
-        takeSeconds = 0.0
+        takeSeconds.value = 0.0
         panel = CameraPanel.None
         speedOpen = false
         startMusic()
@@ -249,8 +253,8 @@ fun CameraScreen(
         if (recording == null) return@LaunchedEffect
         while (recording != null) {
             withFrameNanosCompat()
-            takeSeconds = (SystemClock.elapsedRealtime() - startedAt) / 1000.0 / vm.camera.speed
-            if (vm.remaining - takeSeconds <= 0) { stopTake(); break }
+            takeSeconds.value = (SystemClock.elapsedRealtime() - startedAt) / 1000.0 / vm.camera.speed
+            if (vm.remaining - takeSeconds.value <= 0) { stopTake(); break }
         }
     }
     DisposableEffect(Unit) {
@@ -268,7 +272,6 @@ fun CameraScreen(
     // ── UI ──
     val lookDef = lookById(settings.look)
     val used = project.filmLength
-    val liveTake = if (recording != null) takeSeconds else 0.0
     val state = when { recording != null -> "recording"; countdown != null -> "countdown"; saving -> "saving"; else -> "idle" }
     val hasTakes = project.segments.isNotEmpty()
 
@@ -361,12 +364,7 @@ fun CameraScreen(
 
         // Top: take bar + controls
         Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth().height(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                project.segments.forEach { s -> Box(Modifier.weight((s.length / MAX_SECONDS).toFloat().coerceAtLeast(0.001f)).fillMaxSize().clip(CircleShape).background(RecordRed)) }
-                if (recording != null) Box(Modifier.weight((takeSeconds / MAX_SECONDS).toFloat().coerceAtLeast(0.001f)).fillMaxSize().clip(CircleShape).background(RecordRed))
-                val rest = (1f - ((used + liveTake) / MAX_SECONDS).toFloat()).coerceAtLeast(0.0001f)
-                Box(Modifier.weight(rest).fillMaxSize().clip(CircleShape).background(Veil))
-            }
+            TakeProgressBar(project.segments, used, recording != null, takeSeconds, MAX_SECONDS)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 GlyphButton(Icons.Rounded.Close, ct("camera.restart"), enabled = recording == null) {
                     if (hasTakes) {
@@ -389,7 +387,7 @@ fun CameraScreen(
                         Text(track?.name ?: ct("music.add"), style = labelStyle.copy(fontSize = 13.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 150.dp))
                     }
                 }
-                Text(formatDuration(used + liveTake), style = labelStyle.copy(fontSize = 15.sp), modifier = Modifier.padding(end = 8.dp))
+                TakeTimer(used, recording != null, takeSeconds, labelStyle.copy(fontSize = 15.sp), Modifier.padding(end = 8.dp))
             }
         }
 
@@ -540,4 +538,39 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectVe
         change.consume()
         onFraction((change.position.y / size.height).coerceIn(0f, 1f))
     }
+}
+
+/** Take bar: reads the per-frame take clock here, so only this row recomposes while recording. */
+@Composable
+private fun TakeProgressBar(
+    segments: List<Segment>,
+    used: Double,
+    recording: Boolean,
+    takeSeconds: State<Double>,
+    maxSeconds: Double,
+) {
+    val liveTake = if (recording) takeSeconds.value else 0.0
+    Row(Modifier.fillMaxWidth().height(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        segments.forEach { s ->
+            Box(Modifier.weight((s.length / maxSeconds).toFloat().coerceAtLeast(0.001f)).fillMaxSize().clip(CircleShape).background(RecordRed))
+        }
+        if (recording) {
+            Box(Modifier.weight((liveTake / maxSeconds).toFloat().coerceAtLeast(0.001f)).fillMaxSize().clip(CircleShape).background(RecordRed))
+        }
+        val rest = (1f - ((used + liveTake) / maxSeconds).toFloat()).coerceAtLeast(0.0001f)
+        Box(Modifier.weight(rest).fillMaxSize().clip(CircleShape).background(Veil))
+    }
+}
+
+/** Film length plus the running take, formatted once per frame inside this leaf only. */
+@Composable
+private fun TakeTimer(
+    used: Double,
+    recording: Boolean,
+    takeSeconds: State<Double>,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    val liveTake = if (recording) takeSeconds.value else 0.0
+    Text(formatDuration(used + liveTake), style = style, modifier = modifier)
 }

@@ -99,4 +99,25 @@
         <item quantity="one">Zap ausstehend (%1$d sat) — Zahlung wird erwartet…</item>
         <item quantity="other">Zap ausstehend (%1$d sats) — Zahlung wird erwartet…</item>
     </plurals>
+    <string name="main_video_deleted">Video gelöscht · %1$d Dateien entfernt, %2$d abgelehnt</string>
+    <string name="main_video_delete_failed">Das Video konnte nicht gelöscht werden</string>
+    <string name="main_cleaned">%1$d abgelaufene Uploads aufgeräumt</string>
+    <string name="main_clean_failed">Abgelaufene Uploads konnten nicht aufgeräumt werden</string>
+    <string name="library_expiring_title">Ablaufende Uploads</string>
+    <string name="library_expiring_in">läuft in %1$d h ab</string>
+    <string name="library_expiring_expired">abgelaufen</string>
+    <string name="library_clean_now">Jetzt aufräumen</string>
+    <string name="settings_auto_clean_expired">Dateien abgelaufener Beiträge automatisch löschen</string>
+    <string name="settings_relays_restore">Meine Relays</string>
+    <string name="settings_relays_defaults">Standard-Relays verwenden</string>
+    <string name="settings_relays_restored">%1$d Relays aus deiner Relay-Liste übernommen</string>
+    <string name="settings_relays_restore_failed">Keine Relay-Liste (kind 10002) gefunden</string>
+    <string name="settings_relays_signin">Melde dich an, um deine Relay-Liste zu lesen</string>
+    <string name="settings_relays_defaults_set">Standard-Relays wiederhergestellt</string>
+    <string name="settings_blossom_restore">Meine Server</string>
+    <string name="settings_blossom_defaults">Standard-Server verwenden</string>
+    <string name="settings_blossom_restored">%1$d Server aus deiner Server-Liste übernommen</string>
+    <string name="settings_blossom_restore_failed">Keine Server-Liste (kind 10063) gefunden</string>
+    <string name="settings_blossom_signin">Melde dich an, um deine Server-Liste zu lesen</string>
+    <string name="settings_blossom_defaults_set">Standard-Server wiederhergestellt</string>
 </resources>

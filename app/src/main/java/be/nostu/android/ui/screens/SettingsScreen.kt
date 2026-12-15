@@ -32,6 +32,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -55,6 +57,7 @@ import be.nostu.android.R
 import be.nostu.android.NosTubeApplication
 import be.nostu.android.core.nostr.AccountState
 import be.nostu.android.core.nostr.BlossomServerConfig
+import be.nostu.android.core.nostr.DefaultNosTubeConfig
 import be.nostu.android.core.nostr.allowLocalhostMedia
 import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.NsfwFilterMode
@@ -87,6 +90,10 @@ fun SettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     blossomProbe: suspend (String) -> Boolean = { false },
+    /** Replaces the configured relays with the account's own kind 10002 list. */
+    onRestoreRelays: suspend () -> Result<List<RelayConfig>> = { Result.failure(IllegalStateException("Not available")) },
+    /** Replaces the configured Blossom servers with the account's own kind 10063 list. */
+    onRestoreBlossomServers: suspend () -> Result<List<BlossomServerConfig>> = { Result.failure(IllegalStateException("Not available")) },
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -348,6 +355,51 @@ fun SettingsScreen(
                     Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_relay))
                 }
             }
+            var restoringRelays by remember { mutableStateOf(false) }
+            var relayRestoreFailed by remember { mutableStateOf(false) }
+            var relayRestoreNote by remember { mutableStateOf<String?>(null) }
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        restoringRelays = true
+                        relayRestoreFailed = false
+                        if (!account.isLoggedIn) {
+                            relayRestoreFailed = true
+                            relayRestoreNote = context.getString(R.string.settings_relays_signin)
+                        } else {
+                            onRestoreRelays().fold(
+                                onSuccess = { relayRestoreNote = context.getString(R.string.settings_relays_restored, it.size) },
+                                onFailure = {
+                                    relayRestoreFailed = true
+                                    relayRestoreNote = context.getString(R.string.settings_relays_restore_failed)
+                                }
+                            )
+                        }
+                        restoringRelays = false
+                    }
+                },
+                enabled = !restoringRelays,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.settings_relays_restore))
+            }
+            relayRestoreNote?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            // Only offered when there was nothing to read: the defaults are a fallback, not a second way to reset.
+            if (relayRestoreFailed) {
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            preferences.setRelays(DefaultNosTubeConfig.DEFAULT_RELAYS)
+                            relayRestoreFailed = false
+                            relayRestoreNote = context.getString(R.string.settings_relays_defaults_set)
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_relays_defaults))
+                }
+            }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
@@ -406,6 +458,62 @@ fun SettingsScreen(
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_blossom_server))
                 }
+            }
+            var restoringBlossom by remember { mutableStateOf(false) }
+            var blossomRestoreFailed by remember { mutableStateOf(false) }
+            var blossomRestoreNote by remember { mutableStateOf<String?>(null) }
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        restoringBlossom = true
+                        blossomRestoreFailed = false
+                        if (!account.isLoggedIn) {
+                            blossomRestoreFailed = true
+                            blossomRestoreNote = context.getString(R.string.settings_blossom_signin)
+                        } else {
+                            onRestoreBlossomServers().fold(
+                                onSuccess = { blossomRestoreNote = context.getString(R.string.settings_blossom_restored, it.size) },
+                                onFailure = {
+                                    blossomRestoreFailed = true
+                                    blossomRestoreNote = context.getString(R.string.settings_blossom_restore_failed)
+                                }
+                            )
+                        }
+                        restoringBlossom = false
+                    }
+                },
+                enabled = !restoringBlossom,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.settings_blossom_restore))
+            }
+            blossomRestoreNote?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (blossomRestoreFailed) {
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            preferences.setBlossomServers(DefaultNosTubeConfig.DEFAULT_BLOSSOM_SERVERS)
+                            blossomRestoreFailed = false
+                            blossomRestoreNote = context.getString(R.string.settings_blossom_defaults_set)
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_blossom_defaults))
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.settings_auto_clean_expired),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f)
+                )
+                Switch(
+                    checked = settings.autoCleanExpired,
+                    onCheckedChange = { enabled -> scope.launch { preferences.setAutoCleanExpired(enabled) } },
+                    colors = SwitchDefaults.colors(checkedTrackColor = ProjectionVermilion)
+                )
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

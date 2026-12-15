@@ -18,6 +18,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
@@ -29,13 +31,28 @@ import okhttp3.WebSocketListener
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class RelayEventMessage(
     val relayUrl: String,
     val subscriptionId: String,
     val event: NostrEvent
 )
+
+/** One relay's answer to a published event (NIP-20 `OK`). */
+data class RelayPublishResult(
+    val relayUrl: String,
+    val accepted: Boolean,
+    val message: String?
+)
+
+/** No relay confirmed a published event; carries every relay's answer for the UI. */
+class PublishRelaysException(
+    val responses: List<RelayPublishResult>,
+    message: String
+) : Exception(message)
 
 /**
  * High-performance multiplexed Nostr WebSocket relay pool built on OkHttp.
@@ -67,9 +84,33 @@ class RelayPool(
 
     private val relays = ConcurrentHashMap<String, RelayConfig>()
     private val ephemeralRelays = ConcurrentHashMap.newKeySet<String>()
+    private val ephemeralLastUsed = ConcurrentHashMap<String, Long>()
     private val sockets = ConcurrentHashMap<String, WebSocket>()
     private val activeSubscriptions = ConcurrentHashMap<String, ActiveSubscription>()
     private val reconnectAttempts = ConcurrentHashMap<String, Int>()
+
+    private class PublishWaiter {
+        val pending = ConcurrentHashMap.newKeySet<String>()
+        val results = ConcurrentHashMap<String, RelayPublishResult>()
+        val signal = Channel<Unit>(Channel.CONFLATED)
+    }
+    private val publishWaiters = ConcurrentHashMap<String, PublishWaiter>()
+
+    private companion object {
+        /** An ephemeral socket no subscription targets any more is closed after this long. */
+        const val EPHEMERAL_IDLE_MS = 90_000L
+        const val EPHEMERAL_SWEEP_MS = 30_000L
+    }
+
+    init {
+        // Author relays opened for one engagement batch would otherwise stay connected and ping forever.
+        scope.launch {
+            while (true) {
+                delay(EPHEMERAL_SWEEP_MS)
+                closeIdleEphemeralRelays()
+            }
+        }
+    }
 
     private val _relayStates = MutableStateFlow<Map<String, RelayConnectionState>>(emptyMap())
     val relayStates: StateFlow<Map<String, RelayConnectionState>> = _relayStates.asStateFlow()
@@ -123,6 +164,7 @@ class RelayPool(
             if (!relays.containsKey(normalized)) {
                 ephemeralRelays.add(normalized)
             }
+            ephemeralLastUsed[normalized] = System.currentTimeMillis()
             val state = _relayStates.value[normalized]
             if (state != RelayConnectionState.CONNECTED && state != RelayConnectionState.CONNECTING) {
                 connect(normalized)
@@ -136,9 +178,24 @@ class RelayPool(
         ephemeralRelays.toList().forEach { url ->
             if (url !in normalizedKeep && !relays.containsKey(url)) {
                 ephemeralRelays.remove(url)
+                ephemeralLastUsed.remove(url)
                 sockets.remove(url)?.close(1000, "Browse closed")
                 _relayStates.update { it - url }
             }
+        }
+    }
+
+    /** Closes ephemeral sockets that no live subscription targets and that have been unused for [EPHEMERAL_IDLE_MS]. */
+    private fun closeIdleEphemeralRelays() {
+        val now = System.currentTimeMillis()
+        val targeted = activeSubscriptions.values.mapNotNull { it.targetRelays }.flatten().toSet()
+        ephemeralRelays.toList().forEach { url ->
+            if (url in targeted || relays.containsKey(url)) return@forEach
+            if (now - (ephemeralLastUsed[url] ?: now) < EPHEMERAL_IDLE_MS) return@forEach
+            ephemeralRelays.remove(url)
+            ephemeralLastUsed.remove(url)
+            sockets.remove(url)?.close(1000, "Idle")
+            _relayStates.update { it - url }
         }
     }
 
@@ -227,6 +284,16 @@ class RelayPool(
                     val count = obj["count"]?.jsonPrimitive?.intOrNull ?: return
                     countFlow.tryEmit(Triple(relayUrl, subId, count))
                 }
+                "OK" -> {
+                    if (arr.size < 3) return
+                    val eventId = arr.getOrNull(1)?.jsonPrimitive?.contentOrNull ?: return
+                    val waiter = publishWaiters[eventId] ?: return
+                    if (!waiter.pending.remove(relayUrl)) return
+                    val accepted = arr.getOrNull(2)?.jsonPrimitive?.booleanOrNull ?: false
+                    val message = arr.getOrNull(3)?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+                    waiter.results[relayUrl] = RelayPublishResult(relayUrl, accepted, message)
+                    waiter.signal.trySend(Unit)
+                }
             }
         }
     }
@@ -259,7 +326,8 @@ class RelayPool(
         relayUrls: List<String>? = null,
         closeOnEose: Boolean = false,
         eoseTimeoutMs: Long = 5_000L,
-        waitForAllEose: Boolean = false
+        waitForAllEose: Boolean = false,
+        onEose: (() -> Unit)? = null
     ): Flow<Pair<String, NostrEvent>> = callbackFlow {
         val subId = "nt_${UUID.randomUUID().toString().take(10)}"
         val seenIds = ConcurrentHashMap.newKeySet<String>()
@@ -268,6 +336,7 @@ class RelayPool(
             ?: relays.values.filter { it.read }.map { it.url }.toSet()
 
         activeSubscriptions[subId] = ActiveSubscription(filters, explicitTargets)
+        explicitTargets?.forEach { ephemeralLastUsed[it] = System.currentTimeMillis() }
         targetRelays.forEach { url ->
             sockets[url]?.let { sendReq(it, subId, filters) }
         }
@@ -280,9 +349,16 @@ class RelayPool(
             }
         }
 
-        val eoseJob = if (closeOnEose) {
+        val eoseJob = if (closeOnEose || onEose != null) {
             launch {
                 val eoseRelays = mutableSetOf<String>()
+                var notified = false
+                fun notify() {
+                    if (!notified) {
+                        notified = true
+                        onEose?.invoke()
+                    }
+                }
                 val collector = launch {
                     eoseFlow.collect { (relayUrl, id) ->
                         if (id == subId) {
@@ -298,15 +374,19 @@ class RelayPool(
                                 maxOf(1, targetRelays.size / 2)
                             }
                             if (eoseRelays.size >= threshold) {
-                                delay(if (waitForAllEose) 150L else 350L)
-                                close()
+                                notify()
+                                if (closeOnEose) {
+                                    delay(if (waitForAllEose) 150L else 350L)
+                                    close()
+                                }
                             }
                         }
                     }
                 }
                 delay(eoseTimeoutMs)
+                notify()
                 collector.cancel()
-                close()
+                if (closeOnEose) close()
             }
         } else null
 
@@ -328,6 +408,7 @@ class RelayPool(
         timeoutMs: Long = 2_500L
     ): Map<String, Int> {
         val targets = relayUrls.map { normalizeRelayUrl(it) }.distinct()
+        targets.forEach { ephemeralLastUsed[it] = System.currentTimeMillis() }
         val connectedSockets = targets.mapNotNull { url -> sockets[url]?.let { url to it } }
         if (connectedSockets.isEmpty() || filters.isEmpty()) return emptyMap()
 
@@ -382,6 +463,67 @@ class RelayPool(
             if (sent) sentCount++
         }
         return sentCount
+    }
+
+    /**
+     * Publishes [event] and waits up to [timeoutMs] for NIP-20 `OK` confirmations.
+     * Calls [onConfirmed] once when the first relay accepts; returns every relay's answer.
+     * Throws [PublishRelaysException] when no relay confirmed (carrying per-relay answers).
+     */
+    suspend fun publishAndAwait(
+        event: NostrEvent,
+        targetRelays: List<String>? = null,
+        timeoutMs: Long = 15_000L,
+        onConfirmed: (String) -> Unit = {}
+    ): List<RelayPublishResult> {
+        val payload = buildJsonArray {
+            add(JsonPrimitive("EVENT"))
+            add(json.parseToJsonElement(json.encodeToString(event)))
+        }.toString()
+
+        val targets = (targetRelays?.map { normalizeRelayUrl(it) }
+            ?: relays.values.filter { it.write }.map { it.url }).distinct()
+        if (targets.isEmpty()) throw PublishRelaysException(emptyList(), "No relays to publish to")
+
+        val waiter = PublishWaiter().apply { targets.forEach { pending.add(it) } }
+        publishWaiters[event.id] = waiter
+        try {
+            for (url in targets) {
+                val ws = sockets[url]
+                if (ws == null || !ws.send(payload)) {
+                    waiter.pending.remove(url)
+                    waiter.results[url] = RelayPublishResult(url, false, "Relay not connected")
+                }
+            }
+            var notified = false
+            fun notifyIfConfirmed() {
+                if (notified) return
+                val ok = waiter.results.values.firstOrNull { it.accepted } ?: return
+                notified = true
+                onConfirmed(ok.relayUrl)
+            }
+            val deadline = System.currentTimeMillis() + timeoutMs
+            while (waiter.pending.isNotEmpty()) {
+                val left = deadline - System.currentTimeMillis()
+                if (left <= 0L) break
+                withTimeoutOrNull(left) { waiter.signal.receive() }
+                notifyIfConfirmed()
+            }
+            notifyIfConfirmed()
+            for (url in targets) {
+                if (waiter.results[url] == null) {
+                    waiter.results[url] = RelayPublishResult(url, false, "No confirmation in time")
+                }
+            }
+            val responses = targets.map { waiter.results.getValue(it) }
+            if (responses.none { it.accepted }) {
+                val message = responses.joinToString("; ") { "${it.relayUrl}: ${it.message ?: "rejected"}" }
+                throw PublishRelaysException(responses, message)
+            }
+            return responses
+        } finally {
+            publishWaiters.remove(event.id, waiter)
+        }
     }
 
     fun normalizeRelayUrl(url: String): String =

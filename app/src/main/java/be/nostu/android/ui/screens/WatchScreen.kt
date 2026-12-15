@@ -33,19 +33,28 @@ import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,6 +77,7 @@ import be.nostu.android.core.nostr.TimelineZap
 import be.nostu.android.core.nostr.TrustScoreDetail
 import be.nostu.android.core.nostr.VideoComment
 import be.nostu.android.core.nostr.VideoItem
+import be.nostu.android.player.PlaybackProgress
 import be.nostu.android.player.PlayerUiState
 import be.nostu.android.ui.components.CommentComposerBar
 import be.nostu.android.ui.components.CommentRowItem
@@ -86,6 +96,7 @@ import be.nostu.android.ui.theme.ObsidianGround
 import be.nostu.android.ui.theme.ProjectionVermilion
 import be.nostu.android.ui.theme.TabularNumeralStyle
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.flow.StateFlow
 
 private enum class WatchTab { UP_NEXT, COMMENTS, CHAPTERS, INFO }
 
@@ -99,6 +110,7 @@ private enum class WatchTab { UP_NEXT, COMMENTS, CHAPTERS, INFO }
 fun WatchScreen(
     exoPlayer: ExoPlayer,
     state: PlayerUiState,
+    progressFlow: StateFlow<PlaybackProgress>,
     profiles: Map<String, ProfileMetadata>,
     trustDetails: Map<String, TrustScoreDetail> = emptyMap(),
     videosById: Map<String, VideoItem> = emptyMap(),
@@ -134,10 +146,14 @@ fun WatchScreen(
     onToggleWatchLater: () -> Unit,
     onDownload: () -> Unit,
     onShare: () -> Unit,
+    /** The signed-in user is the author of the playing video. */
+    canDelete: Boolean = false,
+    onDelete: (deleteBlobs: Boolean) -> Unit = {},
     onSelectRelated: (VideoItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val video = state.activeVideo ?: return
+    val progress by progressFlow.collectAsState()
     val creator = profiles[video.pubkey]
     var showQualitySheet by remember { mutableStateOf(false) }
 
@@ -159,12 +175,13 @@ fun WatchScreen(
         ?: availableTabs.firstOrNull()?.first
         ?: WatchTab.COMMENTS
 
-    val currentPosSec = state.positionMs / 1000L
+    val currentPosSec = progress.positionMs / 1000L
 
     if (state.isFullscreen) {
         VideoPlayerSurface(
             exoPlayer = exoPlayer,
             state = state,
+            progress = progress,
             timelineZaps = timelineZaps,
             profiles = profiles,
             onTogglePlayPause = onTogglePlayPause,
@@ -191,6 +208,7 @@ fun WatchScreen(
                         VideoPlayerSurface(
                             exoPlayer = exoPlayer,
                             state = state,
+                            progress = progress,
                             timelineZaps = timelineZaps,
                             profiles = profiles,
                             onTogglePlayPause = onTogglePlayPause,
@@ -228,7 +246,9 @@ fun WatchScreen(
                                     onOpenZap = onOpenZap,
                                     onToggleWatchLater = onToggleWatchLater,
                                     onDownload = onDownload,
-                                    onShare = onShare
+                                    onShare = onShare,
+                                    canDelete = canDelete,
+                                    onDelete = onDelete
                                 )
                             }
                             item {
@@ -291,6 +311,7 @@ fun WatchScreen(
                     VideoPlayerSurface(
                         exoPlayer = exoPlayer,
                         state = state,
+                        progress = progress,
                         timelineZaps = timelineZaps,
                         profiles = profiles,
                         onTogglePlayPause = onTogglePlayPause,
@@ -328,7 +349,9 @@ fun WatchScreen(
                                 onOpenZap = onOpenZap,
                                 onToggleWatchLater = onToggleWatchLater,
                                 onDownload = onDownload,
-                                onShare = onShare
+                                onShare = onShare,
+                                canDelete = canDelete,
+                                onDelete = onDelete
                             )
                         }
                         item {
@@ -445,8 +468,13 @@ private fun WatchHeaderSection(
     onOpenZap: () -> Unit,
     onToggleWatchLater: () -> Unit,
     onDownload: () -> Unit,
-    onShare: () -> Unit
+    onShare: () -> Unit,
+    canDelete: Boolean,
+    onDelete: (deleteBlobs: Boolean) -> Unit
 ) {
+    var menuOpen by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var deleteBlobs by remember { mutableStateOf(true) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -533,6 +561,23 @@ private fun WatchHeaderSection(
             ) {
                 Text(stringResource(if (isSubscribed) R.string.watch_following else R.string.watch_follow), style = MaterialTheme.typography.labelLarge)
             }
+            if (canDelete) {
+                Box {
+                    IconButton(onClick = { menuOpen = true }) {
+                        Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.watch_more_options))
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.watch_delete_video)) },
+                            leadingIcon = { Icon(Icons.Rounded.DeleteOutline, contentDescription = null) },
+                            onClick = {
+                                menuOpen = false
+                                confirmDelete = true
+                            }
+                        )
+                    }
+                }
+            }
         }
 
         Spacer(Modifier.height(8.dp))
@@ -572,6 +617,36 @@ private fun WatchHeaderSection(
                 contentDescription = stringResource(if (isDownloaded) R.string.watch_offline else R.string.watch_download),
                 active = isDownloaded,
                 onClick = onDownload
+            )
+        }
+
+        if (confirmDelete) {
+            AlertDialog(
+                onDismissRequest = { confirmDelete = false },
+                title = { Text(stringResource(R.string.watch_delete_title, video.title)) },
+                text = {
+                    Column {
+                        Text(stringResource(R.string.watch_delete_hint))
+                        Spacer(Modifier.height(12.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = deleteBlobs, onCheckedChange = { deleteBlobs = it })
+                            Text(stringResource(R.string.watch_delete_blobs), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        confirmDelete = false
+                        onDelete(deleteBlobs)
+                    }) {
+                        Text(stringResource(R.string.watch_delete_confirm), color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmDelete = false }) {
+                        Text(stringResource(R.string.settings_cancel))
+                    }
+                }
             )
         }
     }

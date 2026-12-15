@@ -9,6 +9,7 @@ import be.nostu.android.core.nostr.TrustScoreManager
 import be.nostu.android.core.nostr.ZapManager
 import be.nostu.android.data.local.AppPreferences
 import be.nostu.android.data.local.NosTubeDatabase
+import be.nostu.android.data.repository.OwnUploadCleanup
 import be.nostu.android.data.repository.VideoRepository
 import be.nostu.android.player.MediaCacheProvider
 import be.nostu.android.player.OfflineDownloadManager
@@ -131,8 +132,13 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         offlineDownloadManager = OfflineDownloadManager(this, database.downloadDao())
         playerManager = VideoPlayerManager(this, videoRepository, offlineDownloadManager)
 
+        // Build the 512 MB media cache here on IO: otherwise the first video tap opens it on the main thread.
+        appScope.launch { MediaCacheProvider.getCache(this@NosTubeApplication) }
+
         // Keep relay pool & Blossom fallback list synced with user settings
         appScope.launch {
+            // Expired own uploads: their files go from the Blossom servers (automatic runs need a local key).
+            runCatching { OwnUploadCleanup.cleanExpired(preferences, signerManager) }
             preferences.settings
                 .map { it.relays }
                 .distinctUntilChanged()

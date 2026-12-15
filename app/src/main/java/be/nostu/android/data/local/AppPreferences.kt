@@ -18,10 +18,30 @@ import be.nostu.android.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private val Context.dataStore by preferencesDataStore(name = "nostube_settings")
+
+/**
+ * One video this device uploaded: where its blobs are and when its post expires, so the files can
+ * be removed from the Blossom servers again. Only this device's publishes are recorded — a post
+ * from another client is not in here.
+ */
+@Serializable
+data class OwnUpload(
+    val eventId: String,
+    val coord: String,
+    val title: String,
+    val sha256: String,
+    val servers: List<String>,
+    val imageSha256: String? = null,
+    val imageServer: String? = null,
+    /** Unix seconds; 0 = the post never expires. */
+    val expiresAt: Long = 0L,
+    val createdAt: Long = 0L
+)
 
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.DARK,
@@ -35,7 +55,9 @@ data class UserSettings(
     val trustFilterEnabled: Boolean = true,
     val trustFilterWarningShown: Boolean = false,
     val groupPerDayEnabled: Boolean = true,
-    val savedBrowseSources: List<BrowseSource> = emptyList()
+    val savedBrowseSources: List<BrowseSource> = emptyList(),
+    val ownUploads: List<OwnUpload> = emptyList(),
+    val autoCleanExpired: Boolean = true
 ) {
     val effectiveNsfwFilter: NsfwFilterMode
         get() = ContentSafety.effectiveNsfwFilter(nsfwFilterMode, nsfwAgeConfirmed)
@@ -59,6 +81,8 @@ class AppPreferences(private val context: Context) {
         val TRUST_FILTER_WARNING_SHOWN = booleanPreferencesKey("trust_filter_warning_shown")
         val GROUP_PER_DAY_ENABLED = booleanPreferencesKey("group_per_day_enabled")
         val SAVED_BROWSE_SOURCES = stringPreferencesKey("saved_browse_sources_json")
+        val OWN_UPLOADS = stringPreferencesKey("own_uploads_json")
+        val AUTO_CLEAN_EXPIRED = booleanPreferencesKey("auto_clean_expired")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { prefs ->
@@ -75,6 +99,9 @@ class AppPreferences(private val context: Context) {
         val savedSources = prefs[Keys.SAVED_BROWSE_SOURCES]?.let {
             runCatching { json.decodeFromString<List<BrowseSource>>(it) }.getOrNull()
         } ?: emptyList()
+        val ownUploads = prefs[Keys.OWN_UPLOADS]?.let {
+            runCatching { json.decodeFromString<List<OwnUpload>>(it) }.getOrNull()
+        } ?: emptyList()
 
         UserSettings(
             themeMode = theme,
@@ -89,7 +116,9 @@ class AppPreferences(private val context: Context) {
             trustFilterEnabled = prefs[Keys.TRUST_FILTER_ENABLED] ?: true,
             trustFilterWarningShown = prefs[Keys.TRUST_FILTER_WARNING_SHOWN] ?: false,
             groupPerDayEnabled = prefs[Keys.GROUP_PER_DAY_ENABLED] ?: true,
-            savedBrowseSources = savedSources
+            savedBrowseSources = savedSources,
+            ownUploads = ownUploads,
+            autoCleanExpired = prefs[Keys.AUTO_CLEAN_EXPIRED] ?: true
         )
     }
 
@@ -154,6 +183,28 @@ class AppPreferences(private val context: Context) {
             val updated = current.filterNot { RelayBrowsing.sourceKey(it) == sourceKey }
             prefs[Keys.SAVED_BROWSE_SOURCES] = json.encodeToString(updated)
         }
+    }
+
+    suspend fun addOwnUpload(upload: OwnUpload) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.OWN_UPLOADS]?.let {
+                runCatching { json.decodeFromString<List<OwnUpload>>(it) }.getOrNull()
+            } ?: emptyList()
+            prefs[Keys.OWN_UPLOADS] = json.encodeToString(current.filterNot { it.eventId == upload.eventId } + upload)
+        }
+    }
+
+    suspend fun removeOwnUpload(eventId: String) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.OWN_UPLOADS]?.let {
+                runCatching { json.decodeFromString<List<OwnUpload>>(it) }.getOrNull()
+            } ?: emptyList()
+            prefs[Keys.OWN_UPLOADS] = json.encodeToString(current.filterNot { it.eventId == eventId })
+        }
+    }
+
+    suspend fun setAutoCleanExpired(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.AUTO_CLEAN_EXPIRED] = enabled }
     }
 
     suspend fun loadLikedKeys(pubkey: String): Set<String> {

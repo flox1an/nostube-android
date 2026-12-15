@@ -33,6 +33,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -52,9 +53,11 @@ import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.core.nostr.ZapManager
+import be.nostu.android.player.PlaybackProgress
 import be.nostu.android.ui.theme.LightningGold
 import be.nostu.android.ui.theme.ObsidianGround
 import be.nostu.android.ui.theme.TabularNumeralStyle
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -66,13 +69,17 @@ fun ZapBottomSheet(
     signerManager: SignerManager,
     relays: List<String>,
     resolveRelays: (suspend () -> List<String>)? = null,
-    currentTimestampSeconds: Long? = null,
+    /** Collected here, so the caller does not recompose with the playback position. */
+    progressFlow: StateFlow<PlaybackProgress>,
+    isPlayingVideo: Boolean = false,
     onZapInvoiceCreated: (bolt11: String, amountSats: Long, usedRelays: List<String>) -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
+    val playback by progressFlow.collectAsState()
+    val currentTimestampSeconds = if (isPlayingVideo) playback.positionMs / 1000L else null
     var selectedAmount by remember { mutableLongStateOf(100L) }
     var comment by remember { mutableStateOf("") }
     var pinToTimestamp by remember(currentTimestampSeconds) { mutableStateOf(currentTimestampSeconds != null && currentTimestampSeconds > 0L) }

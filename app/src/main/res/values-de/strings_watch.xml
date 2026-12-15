@@ -85,4 +85,10 @@
     <string name="like_label">Gefällt mir</string>
     <string name="richtext_nostr_video">▶ Nostr-Video</string>
     <string name="player_close">Player schließen</string>
+    <string name="watch_more_options">Weitere Optionen</string>
+    <string name="watch_delete_video">Video löschen</string>
+    <string name="watch_delete_title">„%1$s“ endgültig löschen?</string>
+    <string name="watch_delete_hint">Das veröffentlicht eine Nostr-Löschanfrage. Relays und Server können unabhängige Kopien behalten.</string>
+    <string name="watch_delete_blobs">Die Dateien auch von den Blossom-Servern löschen</string>
+    <string name="watch_delete_confirm">Löschen</string>
 </resources>

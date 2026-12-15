@@ -459,7 +459,7 @@ object ClipComposition {
     private fun volume(gain: Float): AudioProcessor? {
         if (gain >= 0.999f) return null
         return ChannelMixingAudioProcessor().apply {
-            for (channels in 1..2) putChannelMixingMatrix(ChannelMixingMatrix.create(channels, 2).scaleBy(gain))
+            for (channels in 1..2) putChannelMixingMatrix(ChannelMixingMatrix.createForConstantGain(channels, 2).scaleBy(gain))
         }
     }
 

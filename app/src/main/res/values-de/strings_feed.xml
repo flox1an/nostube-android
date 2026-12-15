@@ -92,6 +92,7 @@
     <string name="channel_following">Abonniert</string>
     <string name="channel_follow">Kanal folgen</string>
     <string name="channel_no_content">Noch keine öffentlichen Inhalte gefunden.</string>
+    <string name="channel_loading">Kanal wird geladen…</string>
     <string name="channel_playlists">Wiedergabelisten</string>
     <string name="channel_loading_playlist">Videos der Wiedergabeliste werden geladen…</string>
     <string name="feed_grouping_count">Heute werden %1$d zusätzliche Uploads besonders aktiver Creator gruppiert.</string>
@@ -124,6 +125,7 @@
     <string name="home_no_category_videos">Keine Videos für \"%1$s\" gefunden</string>
     <string name="home_hidden_hint">Schalte den Vertrauensfilter aus, um ungeprüfte Autoren zu sehen, oder wechsle zurück zu deinen Standard-Relays.</string>
     <string name="home_refresh_hint">Zum Aktualisieren der Relays nach unten ziehen oder aktive Filter anpassen.</string>
+    <string name="home_loading_more">Weitere Videos werden geladen…</string>
     <string name="home_show_all_videos">Alle Videos anzeigen</string>
     <string name="home_back_feed">Zurück zu „Mein Feed“</string>
     <string name="home_show_categories">Alle Kategorien anzeigen</string>

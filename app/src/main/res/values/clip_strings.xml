@@ -226,7 +226,7 @@
     <string name="clip_nostr_oneWeek" formatted="false">7 days</string>
     <string name="clip_nostr_thirtyDays" formatted="false">30 days</string>
     <string name="clip_nostr_ninetyDays" formatted="false">90 days</string>
-    <string name="clip_nostr_expirationNote" formatted="false">The post expires. The video file stays on the upload server.</string>
+    <string name="clip_nostr_expirationNote" formatted="false">The post expires. Its files are then deleted from the upload servers unless you turn that off in Settings.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Waiting for signature …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Publishing …</string>
     <string name="clip_nostr_uploadTargets" formatted="false">Upload destinations</string>
@@ -252,6 +252,9 @@
     <string name="clip_nostr_uploadRemaining" formatted="false">About {time} left</string>
     <string name="clip_nostr_signing" formatted="false">Approve the signature in your app or browser extension.</string>
     <string name="clip_nostr_publishing" formatted="false">Sending your post to the relays …</string>
+    <string name="clip_nostr_publishedWaiting" formatted="false">Published — waiting for more relays…</string>
+    <string name="clip_nostr_noRelayConfirmed" formatted="false">Video and thumbnail are uploaded and stay in this draft. Publishing failed: no relay confirmed the event. Check the details below and try again.</string>
+    <string name="clip_nostr_relayPublishIssue" formatted="false">{server}: {reason}</string>
     <string name="clip_nostr_uploadFailed" formatted="false">Upload failed. Try again.</string>
     <string name="clip_nostr_signTimeout" formatted="false">Signing approval timed out. Open your signing app and try again. The uploaded video is kept.</string>
     <string name="clip_nostr_signFailed" formatted="false">Could not sign the post. You can retry using the uploaded video.</string>
@@ -319,4 +322,5 @@
     <string name="clip_keyframe_cleared" formatted="false">Keyframes cleared</string>
     <string name="clip_layer_forward" formatted="false">Forward</string>
     <string name="clip_layer_backward" formatted="false">Backward</string>
+    <string name="clip_nostr_sanitizeFailed" formatted="false">The video still contains metadata or a location that could not be removed, so it was not uploaded.</string>
 </resources>

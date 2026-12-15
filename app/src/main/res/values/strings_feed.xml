@@ -92,6 +92,7 @@
     <string name="channel_following">Following</string>
     <string name="channel_follow">Follow Channel</string>
     <string name="channel_no_content">No public content found yet.</string>
+    <string name="channel_loading">Loading channel…</string>
     <string name="channel_playlists">Playlists</string>
     <string name="channel_loading_playlist">Loading playlist videos…</string>
     <string name="feed_grouping_count">Grouping %1$d extra uploads from prolific creators today.</string>
@@ -124,6 +125,7 @@
     <string name="home_no_category_videos">No videos found for \"%1$s\"</string>
     <string name="home_hidden_hint">Turn off the trust filter to view unverified authors, or switch back to your default relays.</string>
     <string name="home_refresh_hint">Pull to refresh relays or adjust your active filters.</string>
+    <string name="home_loading_more">Loading more videos…</string>
     <string name="home_show_all_videos">Show all videos</string>
     <string name="home_back_feed">Back to My feed</string>
     <string name="home_show_categories">Show All Categories</string>

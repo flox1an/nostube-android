@@ -23,6 +23,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,10 +36,12 @@ import androidx.compose.ui.unit.dp
 import be.nostu.android.R
 import be.nostu.android.core.nostr.Nip71Parser
 import be.nostu.android.core.nostr.ProfileMetadata
+import be.nostu.android.player.PlaybackProgress
 import be.nostu.android.player.PlayerUiState
 import be.nostu.android.ui.theme.ProjectionVermilion
 import be.nostu.android.ui.theme.TabularNumeralStyle
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Signature Criterion Screening Room persistent Mini-Player bar.
@@ -47,15 +51,17 @@ import coil3.compose.AsyncImage
 @Composable
 fun MiniPlayerBar(
     state: PlayerUiState,
+    progressFlow: StateFlow<PlaybackProgress>,
     creatorProfile: ProfileMetadata?,
     onExpand: () -> Unit,
     onTogglePlayPause: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val playback by progressFlow.collectAsState()
     val video = state.activeVideo ?: return
-    val progress = if (state.durationMs > 0L) {
-        (state.positionMs.toFloat() / state.durationMs.toFloat()).coerceIn(0f, 1f)
+    val progress = if (playback.durationMs > 0L) {
+        (playback.positionMs.toFloat() / playback.durationMs.toFloat()).coerceIn(0f, 1f)
     } else 0f
 
     Surface(
@@ -123,11 +129,11 @@ fun MiniPlayerBar(
                     )
                     val subtitle = buildString {
                         append(creatorProfile?.bestName ?: "")
-                        if (state.durationMs > 0L) {
+                        if (playback.durationMs > 0L) {
                             if (isNotEmpty()) append(" · ")
-                            append(Nip71Parser.formatDuration(state.positionMs / 1000))
+                            append(Nip71Parser.formatDuration(playback.positionMs / 1000))
                             append(" / ")
-                            append(Nip71Parser.formatDuration(state.durationMs / 1000))
+                            append(Nip71Parser.formatDuration(playback.durationMs / 1000))
                         }
                     }
                     Text(

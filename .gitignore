@@ -8,8 +8,11 @@
 /captures
 .externalNativeBuild
 .cxx
+.kotlin/
 *.jks
 *.keystore
+/dist/
+.env
 .impeccable/config.local.json
 .impeccable/mocks/
 .impeccable/questions/

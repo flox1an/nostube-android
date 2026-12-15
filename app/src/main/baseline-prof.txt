@@ -1,0 +1,28 @@
+# Baseline profile: classes on the path to the first frame after a fresh install or update.
+# Class rules (L...;) cover the class and its members. Library rules (Compose, Room, Media3, Coil)
+# come from the AARs' own baseline profiles and are merged by AGP.
+#
+# Hand-written on purpose: generating one with macrobenchmark needs a device; replace this file
+# with a generated profile when one is available.
+
+Lbe/nostu/android/NosTubeApplication;
+Lbe/nostu/android/MainActivity;
+Lbe/nostu/android/MainActivityKt;
+Lbe/nostu/android/ui/theme/ThemeKt;
+Lbe/nostu/android/ui/theme/ColorKt;
+Lbe/nostu/android/ui/theme/TypeKt;
+Lbe/nostu/android/data/local/AppPreferences;
+Lbe/nostu/android/data/local/AppPreferencesKt;
+Lbe/nostu/android/data/local/NosTubeDatabase;
+Lbe/nostu/android/data/repository/VideoRepository;
+Lbe/nostu/android/core/nostr/RelayPool;
+Lbe/nostu/android/core/nostr/SignerManager;
+Lbe/nostu/android/core/nostr/TrustScoreManager;
+Lbe/nostu/android/core/nostr/Nip71Parser;
+Lbe/nostu/android/core/nostr/ContentSafety;
+Lbe/nostu/android/player/VideoPlayerManager;
+Lbe/nostu/android/ui/screens/HomeScreenKt;
+Lbe/nostu/android/ui/components/VideoCardKt;
+Lbe/nostu/android/ui/components/MixedFeedListKt;
+Lbe/nostu/android/ui/components/MiniPlayerBarKt;
+Lbe/nostu/android/ui/components/BlurHashDecoder;

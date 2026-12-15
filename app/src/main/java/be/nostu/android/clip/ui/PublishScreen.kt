@@ -93,8 +93,11 @@ import be.nostu.android.clip.formatNumber
 import be.nostu.android.core.nostr.AccountState
 import be.nostu.android.core.nostr.BlossomClient
 import be.nostu.android.core.nostr.BlossomServerConfig
+import be.nostu.android.core.nostr.PublishRelaysException
+import be.nostu.android.core.nostr.RelayPublishResult
 import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.VideoItem
+import be.nostu.android.data.local.OwnUpload
 import be.nostu.android.data.repository.VideoRepository
 import be.nostu.android.ui.components.BlurHashDecoder
 import kotlinx.coroutines.CancellationException
@@ -148,6 +151,7 @@ fun PublishScreen(
     }
 
     var busy by remember { mutableStateOf(false) }
+    var publishConfirmed by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var transferPhase by remember { mutableStateOf<String?>(null) }
     var progress by remember { mutableStateOf<Float?>(null) }
@@ -181,6 +185,7 @@ fun PublishScreen(
         val servers = selected.toList()
         vm.publish.targets = servers
         busy = true
+        publishConfirmed = false
         issues.clear()
         status = null
         scope.launch {
@@ -214,13 +219,40 @@ fun PublishScreen(
                 val draft = ClipEvent.build(pubkey, vm.publish.identifier, fields, vm.publish.upload!!.second, film.width, film.height, film.durationSeconds)
                 stage = "publish"
                 status = "nostr.publishing"
-                val outcome = videoRepository.publishPreparedVideo(draft).getOrThrow()
-                vm.publish.published = PublishedInfo(outcome.item, outcome.relayCount)
+                val outcome = videoRepository.publishPreparedVideo(draft) { 
+                    publishConfirmed = true
+                    status = "nostr.publishedWaiting"
+                }.getOrThrow()
+                outcome.relayFailures.forEach { issues += relayIssue(context, it) }
+                val uploaded = vm.publish.upload!!.second
+                videoRepository.recordOwnUpload(
+                    OwnUpload(
+                        eventId = outcome.item.id,
+                        coord = "${outcome.item.kind}:${outcome.item.pubkey}:${outcome.item.dTag}",
+                        title = outcome.item.title,
+                        sha256 = uploaded.sha256,
+                        servers = uploaded.servers,
+                        imageSha256 = uploaded.imageSha256,
+                        imageServer = uploaded.imageServer,
+                        expiresAt = if (fields.expiresIn > 0) draft.createdAt + fields.expiresIn else 0L,
+                        createdAt = draft.createdAt,
+                    )
+                )
+                vm.publish.published = PublishedInfo(outcome.item, outcome.relayCount, outcome.relayFailures)
                 status = null
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                status = when (stage) { "render" -> "export.failed"; "publish" -> "nostr.publishFailed"; "sign" -> "nostr.signFailed"; else -> "nostr.uploadFailed" }
+                val relayFailure = e as? PublishRelaysException
+                status = when {
+                    e is UploadFailure && e.code == "sanitizeFailed" -> "nostr.sanitizeFailed"
+                    stage == "render" -> "export.failed"
+                    stage == "publish" && relayFailure != null -> "nostr.noRelayConfirmed"
+                    stage == "publish" -> "nostr.publishFailed"
+                    stage == "sign" -> "nostr.signFailed"
+                    else -> "nostr.uploadFailed"
+                }
+                relayFailure?.responses?.forEach { issues += relayIssue(context, it) }
             } finally {
                 busy = false
                 transferPhase = null
@@ -249,6 +281,7 @@ fun PublishScreen(
                     Box(Modifier.size(52.dp).background(RecordRed, CircleShape), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(28.dp)) }
                 }
                 Text(ct("nostr.publishedNote", "count" to published.relays), color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                issues.forEach { Text(it, color = RecordRedText, fontSize = 12.sp) }
                 Pill(ct("nostr.done"), primary = true, modifier = Modifier.fillMaxWidth()) { onDone(published.video) }
             } else {
                 Text(ct("nostr.account", "name" to (account.npub?.let { "${it.take(12)}…${it.takeLast(6)}" } ?: "")), color = Muted, fontSize = 13.sp)
@@ -305,7 +338,7 @@ fun PublishScreen(
                     } else LinearProgressIndicator(color = RecordRed, trackColor = Veil, modifier = Modifier.fillMaxWidth())
                 }
 
-                Pill(ct(if (busy) "nostr.waitingPublish" else "nostr.submit"), primary = true, modifier = Modifier.fillMaxWidth(), enabled = !busy && selected.isNotEmpty()) { submit() }
+                Pill(ct(if (busy) { if (publishConfirmed) "nostr.publishedWaiting" else "nostr.waitingPublish" } else "nostr.submit"), primary = true, modifier = Modifier.fillMaxWidth(), enabled = !busy && selected.isNotEmpty()) { submit() }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     Pill(ct("result.share"), icon = Icons.Rounded.Share, modifier = Modifier.weight(1f), enabled = result != null && !busy) { result?.let { share(context, it, vm) } }
                     Pill(ct("result.save"), icon = Icons.Rounded.Download, modifier = Modifier.weight(1f), enabled = result != null && !busy) { result?.let { saveToGallery(context, it, vm) } }
@@ -419,6 +452,11 @@ private fun describe(context: Context, f: UploadFailure): String {
     val reason = clipString(context, "nostr.${f.code}", "status" to (f.status ?: ""))
     val file = clipString(context, if (f.phase == "thumbnail") "nostr.previewImage" else "nostr.videoFile")
     return clipString(context, "nostr.uploadIssue", "server" to host, "file" to file, "reason" to reason) + (f.detail?.let { " · $it" } ?: "")
+}
+
+private fun relayIssue(context: Context, result: RelayPublishResult): String {
+    val host = runCatching { Uri.parse(result.relayUrl).host }.getOrNull() ?: result.relayUrl
+    return clipString(context, "nostr.relayPublishIssue", "server" to host, "reason" to (result.message ?: "rejected"))
 }
 
 private fun fileName(): String = "clip-${java.text.SimpleDateFormat("yyyyMMddHHmm", java.util.Locale.US).format(java.util.Date())}.mp4"

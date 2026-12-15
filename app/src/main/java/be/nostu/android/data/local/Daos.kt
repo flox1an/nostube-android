@@ -23,6 +23,12 @@ interface VideoDao {
     @Query("SELECT * FROM videos WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): VideoEntity?
 
+    @Query("SELECT * FROM videos WHERE pubkey = :pubkey AND kind = :kind AND dTag = :dTag ORDER BY createdAt DESC LIMIT 1")
+    suspend fun getByCoordinate(pubkey: String, kind: Int, dTag: String): VideoEntity?
+
+    @Query("DELETE FROM videos WHERE pubkey = :pubkey AND kind = :kind AND dTag = :dTag")
+    suspend fun deleteByCoordinate(pubkey: String, kind: Int, dTag: String)
+
     @Query("SELECT * FROM videos WHERE id = :id LIMIT 1")
     fun observeById(id: String): Flow<VideoEntity?>
 
@@ -46,6 +52,9 @@ interface VideoDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(video: VideoEntity)
+
+    @Query("DELETE FROM videos WHERE id = :id")
+    suspend fun deleteById(id: String)
 
     @Query("UPDATE videos SET zapTotalSats = zapTotalSats + :deltaSats WHERE id = :videoId")
     suspend fun addZapSats(videoId: String, deltaSats: Long)

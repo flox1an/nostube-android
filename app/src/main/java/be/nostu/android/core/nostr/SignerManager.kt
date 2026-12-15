@@ -195,7 +195,8 @@ class SignerManager(private val context: Context) {
 
     suspend fun signEvent(unsigned: UnsignedNostrEvent): NostrEvent? {
         val state = _account.value
-        return when (state.mode) {
+        if (!state.canSign || state.pubkeyHex == null || state.pubkeyHex != unsigned.pubkey) return null
+        val signed = when (state.mode) {
             SignerMode.LOCAL_NSEC -> {
                 val privHex = encryptedPrefs.getString("privkey_hex", null) ?: return null
                 NostrCrypto.signEvent(unsigned, privHex)
@@ -203,8 +204,23 @@ class SignerManager(private val context: Context) {
             SignerMode.AMBER_NIP55 -> {
                 signViaAmberContentResolver(unsigned, state.amberPackageName ?: "com.greenart7c3.nostrsigner")
             }
-            else -> null
-        }
+            else -> return null
+        } ?: return null
+        // A key change during approval must never publish or authorize an event.
+        val current = _account.value
+        if (!current.canSign || current.pubkeyHex != unsigned.pubkey || current.mode != state.mode) return null
+        return signed.takeIf { isValidSignature(unsigned, it, verifyCrypto = state.mode == SignerMode.AMBER_NIP55) }
+    }
+
+    private fun isValidSignature(unsigned: UnsignedNostrEvent, signed: NostrEvent, verifyCrypto: Boolean): Boolean {
+        if (signed.pubkey != unsigned.pubkey ||
+            signed.kind != unsigned.kind ||
+            signed.createdAt != unsigned.createdAt ||
+            signed.content != unsigned.content ||
+            signed.tags != unsigned.tags
+        ) return false
+        if (signed.id != NostrCrypto.computeEventId(unsigned)) return false
+        return !verifyCrypto || NostrCrypto.verifyEvent(signed)
     }
 
     private fun signViaAmberContentResolver(unsigned: UnsignedNostrEvent, pkg: String): NostrEvent? = runCatching {

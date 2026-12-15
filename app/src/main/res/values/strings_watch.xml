@@ -85,4 +85,10 @@
     <string name="like_label">Like</string>
     <string name="richtext_nostr_video">▶ Nostr video</string>
     <string name="player_close">Close player</string>
+    <string name="watch_more_options">More options</string>
+    <string name="watch_delete_video">Delete video</string>
+    <string name="watch_delete_title">Permanently delete “%1$s”?</string>
+    <string name="watch_delete_hint">This publishes a Nostr deletion request. Relays and servers may keep independent copies.</string>
+    <string name="watch_delete_blobs">Also delete the files from the Blossom servers</string>
+    <string name="watch_delete_confirm">Delete</string>
 </resources>

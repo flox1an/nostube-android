@@ -71,6 +71,7 @@ import be.nostu.android.clip.ui.ClipStudioScreen
 import be.nostu.android.core.nostr.FeedFilterPipeline
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.data.local.UserSettings
+import be.nostu.android.data.repository.OwnUploadCleanup
 import be.nostu.android.ui.components.CommentsBottomSheet
 import be.nostu.android.ui.components.MiniPlayerBar
 import be.nostu.android.ui.components.TrustFilterWarningDialog
@@ -375,7 +376,9 @@ private fun NosTubeAppRoot(
                         },
                         onEditProfile = { overlayRoute = OverlayRoute.ProfileEditor },
                         onBack = { overlayRoute = null },
-                        blossomProbe = { url -> app.blossomClient.isReachable(url) }
+                        blossomProbe = { url -> app.blossomClient.isReachable(url) },
+                        onRestoreRelays = { app.videoRepository.restoreRelaysFromOwnList() },
+                        onRestoreBlossomServers = { app.videoRepository.restoreBlossomServersFromOwnList() }
                     )
 
                     is OverlayRoute.ProfileEditor -> if (account.canSign && account.pubkeyHex != null) {
@@ -598,7 +601,19 @@ private fun NosTubeAppRoot(
                             onWatchLater = onWatchLater,
                             onDownload = onDownload,
                             onDeleteDownload = { app.offlineDownloadManager.deleteDownload(it) },
-                            onShare = onShareVideo
+                            onShare = onShareVideo,
+                            expiringUploads = settings.ownUploads.filter { it.expiresAt > 0L },
+                            onCleanExpired = {
+                                scope.launch {
+                                    val cleaned = runCatching {
+                                        OwnUploadCleanup.cleanExpired(app.preferences, app.signerManager, force = true)
+                                    }.getOrNull()
+                                    snackbarHostState.showSnackbar(
+                                        if (cleaned == null) context.getString(R.string.main_clean_failed)
+                                        else context.getString(R.string.main_cleaned, cleaned)
+                                    )
+                                }
+                            }
                         )
                     }
                 }
@@ -627,6 +642,7 @@ private fun NosTubeAppRoot(
                         if (playerState.activeVideo != null && !playerState.isExpanded) {
                             MiniPlayerBar(
                                 state = playerState,
+                                progressFlow = app.playerManager.progress,
                                 creatorProfile = profiles[playerState.activeVideo?.pubkey],
                                 onExpand = { app.playerManager.expandPlayer() },
                                 onTogglePlayPause = { app.playerManager.togglePlayPause() },
@@ -652,6 +668,7 @@ private fun NosTubeAppRoot(
                             if (playerState.activeVideo != null && !playerState.isExpanded) {
                                 MiniPlayerBar(
                                     state = playerState,
+                                    progressFlow = app.playerManager.progress,
                                     creatorProfile = profiles[playerState.activeVideo?.pubkey],
                                     onExpand = { app.playerManager.expandPlayer() },
                                     onTogglePlayPause = { app.playerManager.togglePlayPause() },
@@ -761,6 +778,7 @@ private fun NosTubeAppRoot(
                 WatchScreen(
                     exoPlayer = app.playerManager.exoPlayer,
                     state = livePlayerState,
+                    progressFlow = app.playerManager.progress,
                     profiles = profiles,
                     trustDetails = trustDetails,
                     videosById = allVideosMap,
@@ -832,6 +850,21 @@ private fun NosTubeAppRoot(
                     onToggleWatchLater = { onWatchLater(active) },
                     onDownload = { onDownload(active) },
                     onShare = { onShareVideo(active) },
+                    canDelete = account.canSign && account.pubkeyHex == active.pubkey && active.dTag != null,
+                    onDelete = { deleteBlobs ->
+                        scope.launch {
+                            app.videoRepository.deleteOwnVideo(active, deleteBlobs)
+                                .onSuccess { summary ->
+                                    app.playerManager.dismissPlayer()
+                                    snackbarHostState.showSnackbar(
+                                        context.getString(R.string.main_video_deleted, summary.blobsDeleted, summary.blobsRefused)
+                                    )
+                                }
+                                .onFailure {
+                                    snackbarHostState.showSnackbar(it.message ?: context.getString(R.string.main_video_delete_failed))
+                                }
+                        }
+                    },
                     onSelectRelated = { app.playerManager.playVideo(it, expand = true) }
                 )
             }
@@ -839,9 +872,6 @@ private fun NosTubeAppRoot(
 
         // Zap Modal Bottom Sheet
         zapTargetVideo?.let { target ->
-            val currentTs = if (playerState.activeVideo?.id == target.id) {
-                playerState.positionMs / 1000L
-            } else null
             ZapBottomSheet(
                 video = target,
                 recipientProfile = profiles[target.pubkey],
@@ -849,7 +879,8 @@ private fun NosTubeAppRoot(
                 signerManager = app.signerManager,
                 relays = settings.relays.map { it.url },
                 resolveRelays = { app.videoRepository.resolveZapRequestRelays(target) },
-                currentTimestampSeconds = currentTs,
+                progressFlow = app.playerManager.progress,
+                isPlayingVideo = playerState.activeVideo?.id == target.id,
                 onZapInvoiceCreated = { bolt11, sats, usedRelays ->
                     app.videoRepository.watchForZapReceipt(
                         video = target,

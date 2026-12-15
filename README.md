@@ -16,7 +16,7 @@ Native Android client for [Nostube](https://github.com/flox1an/nostube) (nostu.b
 
 ## Build
 
-Requirements: JDK 17 and the Android SDK (API 35). Android Studio sets both up; for the command line, point `sdk.dir` in `local.properties` at your SDK.
+Requirements: JDK 17 and the Android SDK (API 37.2). Android Studio sets both up; for the command line, point `sdk.dir` in `local.properties` at your SDK.
 
 ```sh
 ./gradlew :app:assembleDebug      # build a debug APK
@@ -25,6 +25,8 @@ Requirements: JDK 17 and the Android SDK (API 35). Android Studio sets both up; 
 ```
 
 Minimum Android version is 8.0 (API 26).
+
+See [ANDROID_RELEASE.md](ANDROID_RELEASE.md) for signed release builds and Zapstore publishing.
 
 ## Translations
 

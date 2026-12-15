@@ -226,7 +226,7 @@
     <string name="clip_nostr_oneWeek" formatted="false">7 Tage</string>
     <string name="clip_nostr_thirtyDays" formatted="false">30 Tage</string>
     <string name="clip_nostr_ninetyDays" formatted="false">90 Tage</string>
-    <string name="clip_nostr_expirationNote" formatted="false">Die Frist gilt für den Beitrag. Die Videodatei bleibt auf dem Upload-Server.</string>
+    <string name="clip_nostr_expirationNote" formatted="false">Die Frist gilt für den Beitrag. Seine Dateien werden danach von den Upload-Servern gelöscht, außer du schaltest das in den Einstellungen ab.</string>
     <string name="clip_nostr_waitingSignature" formatted="false">Signatur ausstehend …</string>
     <string name="clip_nostr_waitingPublish" formatted="false">Wird veröffentlicht …</string>
     <string name="clip_nostr_uploadTargets" formatted="false">Upload-Ziele</string>
@@ -252,6 +252,9 @@
     <string name="clip_nostr_uploadRemaining" formatted="false">Noch etwa {time}</string>
     <string name="clip_nostr_signing" formatted="false">Bestätige die Signatur in deiner App oder Browser-Erweiterung.</string>
     <string name="clip_nostr_publishing" formatted="false">Dein Beitrag wird an die Relays gesendet …</string>
+    <string name="clip_nostr_publishedWaiting" formatted="false">Veröffentlicht – warte noch auf weitere Relays…</string>
+    <string name="clip_nostr_noRelayConfirmed" formatted="false">Video und Vorschaubild sind hochgeladen und bleiben in diesem Entwurf. Veröffentlichung fehlgeschlagen: Kein Relay hat das Event bestätigt. Prüfe die Details unten und versuche es erneut.</string>
+    <string name="clip_nostr_relayPublishIssue" formatted="false">{server}: {reason}</string>
     <string name="clip_nostr_uploadFailed" formatted="false">Der Upload ist fehlgeschlagen. Versuche es erneut.</string>
     <string name="clip_nostr_signTimeout" formatted="false">Die Signatur-Freigabe ist abgelaufen. Öffne deine Signatur-App und versuche es erneut. Das hochgeladene Video bleibt erhalten.</string>
     <string name="clip_nostr_signFailed" formatted="false">Die Signatur ist fehlgeschlagen. Beim nächsten Versuch kannst du das hochgeladene Video weiterverwenden.</string>
@@ -319,4 +322,5 @@
     <string name="clip_keyframe_cleared" formatted="false">Keyframes gelöscht</string>
     <string name="clip_layer_forward" formatted="false">Vorne</string>
     <string name="clip_layer_backward" formatted="false">Hinten</string>
+    <string name="clip_nostr_sanitizeFailed" formatted="false">Das Video enthält noch Metadaten oder einen Standort, die nicht entfernt werden konnten. Es wurde nicht hochgeladen.</string>
 </resources>

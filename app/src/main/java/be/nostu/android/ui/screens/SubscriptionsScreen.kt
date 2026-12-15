@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -136,6 +138,11 @@ fun SubscriptionsScreen(
             repository.fetchAuthorVideos(effectiveSelectedCreator)
         }
     }
+
+    val creatorLoading by remember(effectiveSelectedCreator) {
+        if (effectiveSelectedCreator != null) repository.observeAuthorLoading(effectiveSelectedCreator)
+        else kotlinx.coroutines.flow.MutableStateFlow(false)
+    }.collectAsState()
 
     val subVideos = remember(rawSubVideos, selectedCreatorVideos, groupPerDayEnabled, effectiveSelectedCreator) {
         if (effectiveSelectedCreator != null) {
@@ -300,16 +307,35 @@ fun SubscriptionsScreen(
             ) {
                 if (subVideos.isEmpty()) {
                     item {
-                        Text(
-                            text = if (effectiveSelectedCreator != null) {
-                                stringResource(R.string.subs_no_creator_videos)
-                            } else {
-                                stringResource(R.string.subs_no_followed_videos)
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(24.dp)
-                        )
+                        if (effectiveSelectedCreator != null && creatorLoading) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                androidx.compose.material3.CircularProgressIndicator(
+                                    modifier = Modifier.size(20.dp),
+                                    strokeWidth = 2.dp
+                                )
+                                Spacer(Modifier.width(10.dp))
+                                Text(
+                                    text = stringResource(R.string.channel_loading),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        } else {
+                            Text(
+                                text = if (effectiveSelectedCreator != null) {
+                                    stringResource(R.string.subs_no_creator_videos)
+                                } else {
+                                    stringResource(R.string.subs_no_followed_videos)
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(24.dp)
+                            )
+                        }
                     }
                 } else {
                     mixedFeedItems(
@@ -326,6 +352,26 @@ fun SubscriptionsScreen(
                         onDownload = onDownload,
                         onShare = onShare
                     )
+                    if (effectiveSelectedCreator != null && creatorLoading) {
+                        item(key = "creator_loading_more") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                androidx.compose.material3.CircularProgressIndicator(
+                                    modifier = Modifier.size(20.dp),
+                                    strokeWidth = 2.dp
+                                )
+                                Spacer(Modifier.width(10.dp))
+                                Text(
+                                    text = stringResource(R.string.channel_loading),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

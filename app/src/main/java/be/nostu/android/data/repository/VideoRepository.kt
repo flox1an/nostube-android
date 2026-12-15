@@ -2,6 +2,9 @@ package be.nostu.android.data.repository
 
 import be.nostu.android.core.nostr.AuthorRelayList
 import be.nostu.android.core.nostr.BlossomBlobDescriptor
+import be.nostu.android.core.nostr.BlossomDeleteClient
+import be.nostu.android.core.nostr.BlossomDeleteOutcome
+import be.nostu.android.core.nostr.BlossomServerConfig
 import be.nostu.android.core.nostr.BrowseSource
 import be.nostu.android.core.nostr.ContentSafety
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
@@ -15,8 +18,10 @@ import be.nostu.android.core.nostr.NostrKinds
 import be.nostu.android.core.nostr.NostubePresetContent
 import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.RelayBrowsing
+import be.nostu.android.core.nostr.RelayConfig
 import be.nostu.android.core.nostr.RelayConnectionState
 import be.nostu.android.core.nostr.RelayPool
+import be.nostu.android.core.nostr.RelayPublishResult
 import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.TimelineZap
 import be.nostu.android.core.nostr.TimelineZapParser
@@ -27,8 +32,10 @@ import be.nostu.android.core.nostr.VideoEngagement
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.core.nostr.VideoSubtitle
 import be.nostu.android.core.nostr.VideoVariant
+import be.nostu.android.core.nostr.allowLocalhostMedia
 import be.nostu.android.data.local.AppPreferences
 import be.nostu.android.data.local.NosTubeDatabase
+import be.nostu.android.data.local.OwnUpload
 import be.nostu.android.data.local.PlaylistEntity
 import be.nostu.android.data.local.PlaylistItemEntity
 import be.nostu.android.data.local.ProfileEntity
@@ -64,7 +71,14 @@ import kotlinx.serialization.json.jsonPrimitive
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
-data class PublishedVideo(val item: VideoItem, val relayCount: Int)
+data class PublishedVideo(
+    val item: VideoItem,
+    val relayCount: Int,
+    val relayFailures: List<RelayPublishResult> = emptyList()
+)
+
+/** What a video deletion achieved: relays that took the kind 5, blobs removed, blobs a server refused. */
+data class DeletionSummary(val relays: Int, val blobsDeleted: Int, val blobsRefused: Int)
 
 /** The user's kind 0 on relays is newer than the version the editor loaded; reload before saving. */
 class ProfileChangedElsewhere : IllegalStateException("Profile changed elsewhere")
@@ -84,7 +98,8 @@ data class ChannelPlaylist(
 data class ChannelExtras(
     val playlists: List<ChannelPlaylist> = emptyList(),
     val likedVideos: List<VideoItem> = emptyList(),
-    val followingPubkeys: List<String> = emptyList()
+    val followingPubkeys: List<String> = emptyList(),
+    val isLoading: Boolean = false
 )
 
 /**
@@ -105,6 +120,7 @@ class VideoRepository(
     private val channelFetchedAt = ConcurrentHashMap<String, Long>()
     private val authorVideosFetchedAt = ConcurrentHashMap<String, Long>()
     private val channelExtrasMap = ConcurrentHashMap<String, MutableStateFlow<ChannelExtras>>()
+    private val authorLoadingMap = ConcurrentHashMap<String, MutableStateFlow<Boolean>>()
     private val pendingVideoEntities = ConcurrentHashMap<String, VideoEntity>()
     // Re-decoding the four JSON columns of every row on every Room emission dominated feed mapping.
     // Keyed by video id and validated against the column text, so a row rewrite misses and old entries age out.
@@ -119,6 +135,9 @@ class VideoRepository(
         val chapters: List<VideoChapter>,
     )
     private val decodedJsonCache = android.util.LruCache<String, DecodedVideoJson>(512)
+    // NIP-09 deletions whose target is not cached yet, held until that target arrives (web deferred-deletions).
+    private val heldDeletions = ConcurrentHashMap<String, NostrEvent>()
+    private val heldDeletionsByTarget = ConcurrentHashMap<String, MutableSet<String>>()
     private var videoFlushJob: Job? = null
     private var profileBatchJob: Job? = null
     private var feedSubscriptionJob: Job? = null
@@ -202,6 +221,127 @@ class VideoRepository(
         blossomFallbackUrls = urls
     }
 
+    private fun deletionTargetKeys(deletion: NostrEvent): Set<String> {
+        val out = LinkedHashSet<String>()
+        for (tag in deletion.tags) {
+            if (tag.size < 2) continue
+            when (tag[0]) {
+                "e" -> tag[1].takeIf { it.isNotBlank() }?.let { out.add(it) }
+                "a" -> {
+                    val parts = tag[1].split(":")
+                    val kind = parts.getOrNull(0)?.toIntOrNull()
+                    if (kind != null && parts.getOrNull(1) == deletion.pubkey) {
+                        out.add("$kind:${deletion.pubkey}:${parts.drop(2).joinToString(":")}")
+                    }
+                }
+            }
+        }
+        return out
+    }
+
+    private fun videoTargetKeys(video: VideoItem): List<String> = buildList {
+        add(video.id)
+        video.dTag?.let { add("${video.kind}:${video.pubkey}:$it") }
+    }
+
+    private fun releaseHeldDeletion(key: String, deletion: NostrEvent) {
+        heldDeletions.remove(key)
+        for (target in deletionTargetKeys(deletion)) {
+            heldDeletionsByTarget[target]?.let { keys ->
+                keys.remove(key)
+                if (keys.isEmpty()) heldDeletionsByTarget.remove(target, keys)
+            }
+        }
+    }
+
+    private suspend fun applyDeletionToTarget(deletion: NostrEvent, target: String): Boolean {
+        if (target.contains(':')) {
+            val parts = target.split(":")
+            val kind = parts.getOrNull(0)?.toIntOrNull() ?: return false
+            val pubkey = parts.getOrNull(1) ?: return false
+            val dTag = parts.drop(2).joinToString(":")
+            if (pubkey != deletion.pubkey) return false
+            val entity = db.videoDao().getByCoordinate(pubkey, kind, dTag) ?: return false
+            if (deletion.createdAt < entity.createdAt) return false
+            db.videoDao().deleteByCoordinate(pubkey, kind, dTag)
+            return true
+        }
+        val entity = db.videoDao().getById(target) ?: return false
+        if (entity.pubkey != deletion.pubkey || deletion.createdAt < entity.createdAt) return false
+        db.videoDao().deleteById(entity.id)
+        return true
+    }
+
+    private fun removeFromBrowseDeletion(deletion: NostrEvent, targets: Set<String>): Boolean {
+        var hit = false
+        fun filter(list: List<VideoItem>): List<VideoItem> = list.filterNot { video ->
+            val match = video.pubkey == deletion.pubkey &&
+                deletion.createdAt >= video.createdAt &&
+                videoTargetKeys(video).any { it in targets }
+            if (match) hit = true
+            match
+        }
+        val longs = _browseLongVideos.value
+        val filteredLongs = filter(longs)
+        if (filteredLongs.size != longs.size) _browseLongVideos.value = filteredLongs
+        val shorts = _browseShorts.value
+        val filteredShorts = filter(shorts)
+        if (filteredShorts.size != shorts.size) _browseShorts.value = filteredShorts
+        return hit
+    }
+
+    /** Processes an incoming NIP-09 deletion; if its target is not cached yet, holds it until it arrives. */
+    private suspend fun processDeletionEvent(event: NostrEvent) {
+        val targets = deletionTargetKeys(event)
+        if (targets.isEmpty()) return
+        removeFromBrowseDeletion(event, targets)
+        for (target in targets) {
+            applyDeletionToTarget(event, target)
+        }
+        val key = event.id + event.sig
+        if (heldDeletions.containsKey(key)) return
+        heldDeletions[key] = event
+        for (target in targets) {
+            heldDeletionsByTarget
+                .computeIfAbsent(target) { ConcurrentHashMap.newKeySet() }
+                .add(key)
+        }
+        if (heldDeletions.size > 10_000) {
+            val oldest = heldDeletions.keys.firstOrNull() ?: return
+            heldDeletions[oldest]?.let { releaseHeldDeletion(oldest, it) }
+        }
+    }
+
+    /** True when a held deletion already deletes [video]; removes the cache row too if present. */
+    private suspend fun isVideoDeletedByHeld(video: VideoItem): Boolean {
+        var deleted = false
+        for (target in videoTargetKeys(video)) {
+            val keys = heldDeletionsByTarget[target]?.toList() ?: continue
+            for (key in keys) {
+                val deletion = heldDeletions[key] ?: continue
+                if (deletion.pubkey == video.pubkey && deletion.createdAt >= video.createdAt) {
+                    deleted = true
+                }
+            }
+        }
+        if (deleted) runCatching { db.videoDao().deleteById(video.id) }
+        return deleted
+    }
+
+    private fun withDeletionFilters(filters: List<NostrFilter>): List<NostrFilter> {
+        val deletions = filters.mapNotNull { f ->
+            if (f.kinds?.contains(NostrKinds.DELETION) == true) null
+            else NostrFilter(
+                kinds = listOf(NostrKinds.DELETION),
+                authors = f.authors,
+                since = f.since,
+                until = f.until,
+                limit = f.limit
+            )
+        }.distinct()
+        return filters + deletions
+    }
+
     /**
      * Batches incoming video upserts every 350ms so Room emits once per burst
      * instead of 80 times/second during initial relay hydration — keeps scrolling 60fps smooth!
@@ -243,7 +383,11 @@ class VideoRepository(
                         incoming
                     }
                 }
-                db.videoDao().upsertAll(merged)
+                // Rows that did not change are not rewritten: a REPLACE invalidates every `videos` observer.
+                val changed = merged
+                    .map { incoming -> existingById[incoming.id]?.let { incoming.copy(cachedAt = it.cachedAt) } ?: incoming }
+                    .filter { it != existingById[it.id] }
+                if (changed.isNotEmpty()) db.videoDao().upsertAll(changed)
             }
         }
     }
@@ -366,7 +510,10 @@ class VideoRepository(
         db.playlistDao().observePlaylists()
 
     fun searchLocalVideos(query: String): Flow<List<VideoItem>> =
-        db.videoDao().searchLocal(query).map { list -> list.map { it.toDomain() } }
+        db.videoDao().searchLocal(query)
+            .conflate()
+            .map { list -> list.map { it.toDomain() } }
+            .flowOn(Dispatchers.Default)
 
     /** Fetches Nostube's curator preset (kind 30078, d="nostube-presets") for moderation & NSFW lists. */
     fun fetchDefaultPreset(presetPubkey: String = ContentSafety.DEFAULT_PRESET_PUBKEY) {
@@ -397,7 +544,7 @@ class VideoRepository(
         feedSubscriptionJob = scope.launch {
             _isRefreshing.value = true
             relayPool.ensureRelaysConnected(DefaultNosTubeConfig.METADATA_RELAYS)
-            val filters = listOf(
+            val filters = withDeletionFilters(listOf(
                 NostrFilter(
                     kinds = listOf(NostrKinds.VIDEO_HORIZONTAL, NostrKinds.VIDEO_HORIZONTAL_LEGACY),
                     limit = 80
@@ -406,13 +553,18 @@ class VideoRepository(
                     kinds = listOf(NostrKinds.VIDEO_VERTICAL, NostrKinds.VIDEO_VERTICAL_LEGACY),
                     limit = 60
                 )
-            )
-            // Stop spinner quickly once initial burst settles
-            launch {
-                delay(2_200)
-                _isRefreshing.value = false
-            }
-            relayPool.subscribe(filters = filters, closeOnEose = false).collect { (relayUrl, event) ->
+            ))
+            // Stop spinner once relays finish their initial EOSE (or the subscription timeout passes).
+            relayPool.subscribe(
+                filters = filters,
+                closeOnEose = false,
+                eoseTimeoutMs = 4_000L,
+                onEose = { _isRefreshing.value = false }
+            ).collect { (relayUrl, event) ->
+                if (event.kind == NostrKinds.DELETION) {
+                    processDeletionEvent(event)
+                    return@collect
+                }
                 val preset = _activePreset.value
                 if (event.pubkey in preset.blockedPubkeys || event.id in preset.blockedEvents) {
                     return@collect
@@ -423,7 +575,7 @@ class VideoRepository(
                     blossomFallbackServers = blossomFallbackUrls,
                     nsfwPubkeys = preset.nsfwPubkeys.toSet()
                 )
-                if (parsed != null) {
+                if (parsed != null && !isVideoDeletedByHeld(parsed)) {
                     enqueueVideoUpsert(parsed.toEntity())
                     enqueueProfileFetch(parsed.pubkey)
                 }
@@ -469,7 +621,7 @@ class VideoRepository(
             relayPool.disconnectUnusedEphemeralRelays(keepUrls = targetRelays.toSet())
             relayPool.connectEphemeralRelays(targetRelays)
 
-            val filters = listOf(
+            val filters = withDeletionFilters(listOf(
                 NostrFilter(
                     kinds = listOf(NostrKinds.VIDEO_HORIZONTAL, NostrKinds.VIDEO_HORIZONTAL_LEGACY),
                     limit = 100
@@ -478,12 +630,7 @@ class VideoRepository(
                     kinds = listOf(NostrKinds.VIDEO_VERTICAL, NostrKinds.VIDEO_VERTICAL_LEGACY),
                     limit = 60
                 )
-            )
-            launch {
-                delay(2_200)
-                _isRefreshing.value = false
-            }
-
+            ))
             val longMap = ConcurrentHashMap<String, VideoItem>()
             val shortMap = ConcurrentHashMap<String, VideoItem>()
             var flushJob: Job? = null
@@ -500,8 +647,14 @@ class VideoRepository(
             relayPool.subscribe(
                 filters = filters,
                 relayUrls = targetRelays,
-                closeOnEose = false
+                closeOnEose = false,
+                eoseTimeoutMs = 4_000L,
+                onEose = { _isRefreshing.value = false }
             ).collect { (url, event) ->
+                if (event.kind == NostrKinds.DELETION) {
+                    processDeletionEvent(event)
+                    return@collect
+                }
                 val preset = _activePreset.value
                 if (event.pubkey in preset.blockedPubkeys || event.id in preset.blockedEvents) return@collect
                 val parsed = Nip71Parser.parseVideoEvent(
@@ -510,6 +663,7 @@ class VideoRepository(
                     blossomFallbackServers = blossomFallbackUrls,
                     nsfwPubkeys = preset.nsfwPubkeys.toSet()
                 ) ?: return@collect
+                if (isVideoDeletedByHeld(parsed)) return@collect
                 if (parsed.isShort) {
                     shortMap[parsed.id] = parsed
                 } else {
@@ -706,6 +860,9 @@ class VideoRepository(
     fun observeChannelExtras(pubkey: String): StateFlow<ChannelExtras> =
         channelExtrasMap.computeIfAbsent(pubkey) { MutableStateFlow(ChannelExtras()) }.asStateFlow()
 
+    fun observeAuthorLoading(pubkey: String): StateFlow<Boolean> =
+        authorLoadingMap.computeIfAbsent(pubkey) { MutableStateFlow(false) }.asStateFlow()
+
     /**
      * Lightweight, non-blocking background fetch of a single creator's videos & shorts.
      * Batches all Room writes via [enqueueVideoUpsert] so the UI thread never stutters.
@@ -722,16 +879,26 @@ class VideoRepository(
             NostrKinds.VIDEO_HORIZONTAL_LEGACY,
             NostrKinds.VIDEO_VERTICAL_LEGACY
         )
+        val loading = authorLoadingMap.computeIfAbsent(pubkey) { MutableStateFlow(false) }
+        loading.value = true
         scope.launch {
-            val filters = listOf(
-                NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 60)
-            )
-            relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4000L)
-                .collect { (relayUrl, event) ->
-                    Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls)?.let {
-                        enqueueVideoUpsert(it.toEntity())
+            try {
+                val filters = withDeletionFilters(listOf(
+                    NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 60)
+                ))
+                relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4000L)
+                    .collect { (relayUrl, event) ->
+                        if (event.kind == NostrKinds.DELETION) {
+                            processDeletionEvent(event)
+                            return@collect
+                        }
+                        val parsed = Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls) ?: return@collect
+                        if (isVideoDeletedByHeld(parsed)) return@collect
+                        enqueueVideoUpsert(parsed.toEntity())
                     }
-                }
+            } finally {
+                loading.value = false
+            }
         }
     }
 
@@ -747,6 +914,11 @@ class VideoRepository(
         authorVideosFetchedAt[pubkey] = now
         enqueueProfileFetch(pubkey, force = true)
         val extrasFlow = channelExtrasMap.computeIfAbsent(pubkey) { MutableStateFlow(ChannelExtras()) }
+        extrasFlow.value = extrasFlow.value.copy(isLoading = true)
+        val pending = java.util.concurrent.atomic.AtomicInteger(2)
+        fun partDone() {
+            if (pending.decrementAndGet() == 0) extrasFlow.value = extrasFlow.value.copy(isLoading = false)
+        }
         val videoKinds = listOf(
             NostrKinds.VIDEO_HORIZONTAL,
             NostrKinds.VIDEO_VERTICAL,
@@ -756,19 +928,40 @@ class VideoRepository(
 
         // 1. Author's own videos & shorts (batched via enqueueVideoUpsert to prevent Room invalidation storms)
         scope.launch {
-            val filters = listOf(
-                NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 80)
-            )
-            relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4500L)
-                .collect { (relayUrl, event) ->
-                    Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls)?.let {
-                        enqueueVideoUpsert(it.toEntity())
+            try {
+                val filters = withDeletionFilters(listOf(
+                    NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 80)
+                ))
+                relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4500L)
+                    .collect { (relayUrl, event) ->
+                        if (event.kind == NostrKinds.DELETION) {
+                            processDeletionEvent(event)
+                            return@collect
+                        }
+                        val parsed = Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls) ?: return@collect
+                        if (isVideoDeletedByHeld(parsed)) return@collect
+                        enqueueVideoUpsert(parsed.toEntity())
                     }
-                }
+            } finally {
+                partDone()
+            }
         }
 
         // 2. Author's Playlists (kind 30005), Likes (kind 7), and Following (kind 3)
         scope.launch {
+            try {
+                fetchChannelMeta(pubkey, videoKinds, extrasFlow)
+            } finally {
+                partDone()
+            }
+        }
+    }
+
+    private suspend fun fetchChannelMeta(
+        pubkey: String,
+        videoKinds: List<Int>,
+        extrasFlow: MutableStateFlow<ChannelExtras>
+    ) {
             val playlistsByD = LinkedHashMap<String, ChannelPlaylist>()
             val likedIdsOrder = LinkedHashMap<String, Long>() // eventId -> reaction createdAt
             val likedCoordsOrder = LinkedHashMap<String, Long>() // "kind:pk:d" -> reaction createdAt
@@ -870,12 +1063,12 @@ class VideoRepository(
             if (refFilters.isNotEmpty()) {
                 relayPool.subscribe(filters = refFilters, closeOnEose = true, eoseTimeoutMs = 4500L)
                     .collect { (relayUrl, event) ->
-                        Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls)?.let { video ->
-                            enqueueVideoUpsert(video.toEntity())
-                            enqueueProfileFetch(video.pubkey)
-                            resolvedById[video.id] = video
-                            video.dTag?.let { d -> resolvedByCoord["${video.kind}:${video.pubkey}:$d"] = video }
-                        }
+                        val video = Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls) ?: return@collect
+                        if (isVideoDeletedByHeld(video)) return@collect
+                        enqueueVideoUpsert(video.toEntity())
+                        enqueueProfileFetch(video.pubkey)
+                        resolvedById[video.id] = video
+                        video.dTag?.let { d -> resolvedByCoord["${video.kind}:${video.pubkey}:$d"] = video }
                     }
             }
 
@@ -894,12 +1087,11 @@ class VideoRepository(
                 }
             }.distinctBy { it.id }
 
-            extrasFlow.value = ChannelExtras(
+            extrasFlow.value = extrasFlow.value.copy(
                 playlists = resolvedPlaylists,
                 likedVideos = likedCombined,
                 followingPubkeys = following
             )
-        }
     }
 
     /** Searches relays via NIP-50 search filter and caches matching videos into Room. */
@@ -920,10 +1112,10 @@ class VideoRepository(
             )
             relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4500L)
                 .collect { (relayUrl, event) ->
-                    Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls)?.let {
-                        enqueueVideoUpsert(it.toEntity())
-                        enqueueProfileFetch(it.pubkey)
-                    }
+                    val parsed = Nip71Parser.parseVideoEvent(event, relayUrl, blossomFallbackUrls) ?: return@collect
+                    if (isVideoDeletedByHeld(parsed)) return@collect
+                    enqueueVideoUpsert(parsed.toEntity())
+                    enqueueProfileFetch(parsed.pubkey)
                 }
         }
     }
@@ -1506,6 +1698,81 @@ class VideoRepository(
     private fun outboxPublishRelays(): List<String> =
         (relayPool.configuredWriteRelayUrls() + _ownOutboxRelays.value).distinct()
 
+    /**
+     * Replaces the configured relays with the signed-in user's own NIP-65 list (kind 10002). The list is
+     * read from bootstrap relays, so this also works when the configured relays are empty or all removed.
+     * Returns the relays taken over; fails when the account has no relay list.
+     */
+    suspend fun restoreRelaysFromOwnList(): Result<List<RelayConfig>> = runCatching {
+        val pubkey = signerManager.account.value.pubkeyHex ?: error("Sign in to read your relay list")
+        val store = preferences ?: error("Settings are unavailable")
+        val bootstrap = (DefaultNosTubeConfig.DEFAULT_RELAYS.map { it.url } + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        relayPool.connectEphemeralRelays(bootstrap)
+        var latest: NostrEvent? = null
+        runCatching {
+            relayPool.subscribe(
+                filters = listOf(NostrFilter(kinds = listOf(NostrKinds.RELAY_LIST), authors = listOf(pubkey), limit = 1)),
+                relayUrls = bootstrap,
+                closeOnEose = true,
+                eoseTimeoutMs = 5_000L
+            ).collect { (_, event) ->
+                if (latest == null || event.createdAt > latest!!.createdAt) latest = event
+            }
+        }
+        val byUrl = linkedMapOf<String, RelayConfig>()
+        latest?.tags?.forEach { tag ->
+            if (tag.size < 2 || tag[0] != "r") return@forEach
+            val url = RelayBrowsing.normalizeBrowseRelay(tag[1]).getOrNull() ?: return@forEach
+            // NIP-65: no marker means read and write.
+            val marker = tag.getOrNull(2)?.lowercase()
+            val existing = byUrl[url]
+            byUrl[url] = RelayConfig(
+                url = url,
+                name = RelayBrowsing.shortRelayHost(url),
+                read = marker != "write" || existing?.read == true,
+                write = marker != "read" || existing?.write == true
+            )
+        }
+        val configs = byUrl.values.toList()
+        if (configs.isEmpty()) error("No relay list found")
+        store.setRelays(configs)
+        configs
+    }
+
+    /**
+     * Replaces the configured Blossom servers with the account's own BUD-03 list (kind 10063, `server` tags),
+     * read from bootstrap relays so it also works when nothing is configured.
+     */
+    suspend fun restoreBlossomServersFromOwnList(): Result<List<BlossomServerConfig>> = runCatching {
+        val pubkey = signerManager.account.value.pubkeyHex ?: error("Sign in to read your server list")
+        val store = preferences ?: error("Settings are unavailable")
+        val bootstrap = (DefaultNosTubeConfig.DEFAULT_RELAYS.map { it.url } + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        relayPool.connectEphemeralRelays(bootstrap)
+        var latest: NostrEvent? = null
+        runCatching {
+            relayPool.subscribe(
+                filters = listOf(NostrFilter(kinds = listOf(NostrKinds.BLOSSOM_SERVERS), authors = listOf(pubkey), limit = 1)),
+                relayUrls = bootstrap,
+                closeOnEose = true,
+                eoseTimeoutMs = 5_000L
+            ).collect { (_, event) ->
+                if (latest == null || event.createdAt > latest!!.createdAt) latest = event
+            }
+        }
+        val servers = latest?.tags.orEmpty()
+            .filter { it.size >= 2 && it[0] == "server" }
+            .mapNotNull { tag ->
+                val url = tag[1].trim().trimEnd('/')
+                val localTest = allowLocalhostMedia && url.startsWith("http://localhost:")
+                if (!url.startsWith("https://") && !localTest) return@mapNotNull null
+                BlossomServerConfig(url = url, name = url.substringAfter("://").substringBefore('/'))
+            }
+            .distinctBy { it.url }
+        if (servers.isEmpty()) error("No server list found")
+        store.setBlossomServers(servers)
+        servers
+    }
+
     /** Syncs the signed-in user's own NIP-25 likes (kind 7) from relays so liked hearts stay red. */
     fun syncOwnLikesFromRelays(pubkey: String) {
         ownLikesSyncJob?.cancel()
@@ -1705,7 +1972,7 @@ class VideoRepository(
             )
         ) ?: error("Signing video event failed")
 
-        relayPool.publish(signed)
+        val responses = relayPool.publishAndAwait(signed)
         val parsed = Nip71Parser.parseVideoEvent(signed, null, blossomFallbackUrls)
             ?: error("Published event could not be parsed")
         db.videoDao().upsert(parsed.toEntity())
@@ -1713,14 +1980,100 @@ class VideoRepository(
     }
 
     /** Signs a fully built NIP-71 draft (see Clip studio), publishes it to the write relays and caches it. */
-    suspend fun publishPreparedVideo(unsigned: UnsignedNostrEvent): Result<PublishedVideo> = runCatching {
+    suspend fun publishPreparedVideo(
+        unsigned: UnsignedNostrEvent,
+        onConfirmed: (String) -> Unit = {}
+    ): Result<PublishedVideo> = runCatching {
         val signed = signerManager.signEvent(unsigned) ?: error("Signing video event failed")
-        val sent = relayPool.publish(signed)
-        check(sent > 0) { "No relay is connected" }
+        val responses = relayPool.publishAndAwait(signed, onConfirmed = onConfirmed)
         val parsed = Nip71Parser.parseVideoEvent(signed, null, blossomFallbackUrls)
             ?: error("Published event could not be parsed")
         db.videoDao().upsert(parsed.toEntity())
-        PublishedVideo(parsed, sent)
+        PublishedVideo(
+            item = parsed,
+            relayCount = responses.count { it.accepted },
+            relayFailures = responses.filterNot { it.accepted }
+        )
+    }
+
+    /** Remembers where an own upload's files are, so they can be deleted when its post expires. */
+    suspend fun recordOwnUpload(upload: OwnUpload) {
+        preferences?.addOwnUpload(upload)
+    }
+
+    /**
+     * NIP-09 deletion of one of the user's own videos: kind 5 with `e`, `a` and `k` tags (same shape as
+     * the web app's `buildVideoDeletion`), then the cached copy goes. With [deleteBlobs] the files are
+     * also removed from the Blossom servers holding them (BUD-02); servers that refuse or are
+     * unreachable are reported, not fatal — the deletion request is already out.
+     */
+    suspend fun deleteOwnVideo(video: VideoItem, deleteBlobs: Boolean): Result<DeletionSummary> = runCatching {
+        val acct = signerManager.account.value
+        val pubkey = acct.pubkeyHex
+        require(pubkey != null && acct.canSign && pubkey == video.pubkey) { "Sign in as the author to delete this video" }
+        val dTag = video.dTag ?: error("This video has no addressable identifier")
+        require(video.kind == NostrKinds.VIDEO_HORIZONTAL || video.kind == NostrKinds.VIDEO_VERTICAL) {
+            "Not an addressable video event"
+        }
+        val signed = signerManager.signEvent(
+            UnsignedNostrEvent(
+                pubkey = pubkey,
+                createdAt = maxOf(System.currentTimeMillis() / 1000L, video.createdAt + 1),
+                kind = NostrKinds.DELETION,
+                tags = listOf(
+                    listOf("e", video.id),
+                    listOf("a", "${video.kind}:$pubkey:$dTag"),
+                    listOf("k", video.kind.toString())
+                ),
+                content = ""
+            )
+        ) ?: error("Signing the deletion request failed")
+        val sent = relayPool.publish(signed)
+        check(sent > 0) { "No relay is connected" }
+        db.videoDao().deleteById(video.id)
+
+        var deleted = 0
+        var refused = 0
+        if (deleteBlobs) {
+            val ledger = preferences?.settings?.first()?.ownUploads?.firstOrNull { it.eventId == video.id }
+            val targets = ledger?.let { ledgerTargets(it) } ?: urlTargets(video)
+            val sign: suspend (UnsignedNostrEvent) -> NostrEvent? = { signerManager.signEvent(it) }
+            for ((hash, servers) in targets) {
+                val results = runCatching { BlossomDeleteClient().delete(servers, listOf(hash), sign, pubkey) }
+                    .getOrDefault(emptyList())
+                deleted += results.count { it.outcome == BlossomDeleteOutcome.DELETED }
+                refused += results.count { it.outcome != BlossomDeleteOutcome.DELETED }
+            }
+        }
+        preferences?.removeOwnUpload(video.id)
+        DeletionSummary(sent, deleted, refused)
+    }
+
+    private fun ledgerTargets(upload: OwnUpload): Map<String, List<String>> = buildMap {
+        put(upload.sha256, upload.servers)
+        val imageHash = upload.imageSha256
+        val imageServer = upload.imageServer
+        if (imageHash != null && imageServer != null) put(imageHash, listOf(imageServer))
+    }
+
+    /** Hash → server for a video this device did not upload: whatever its Blossom URLs point at. */
+    private fun urlTargets(video: VideoItem): Map<String, List<String>> {
+        val out = mutableMapOf<String, MutableList<String>>()
+        fun add(url: String?, hash: String?) {
+            val uri = url?.let { runCatching { java.net.URI(it) }.getOrNull() } ?: return
+            val host = uri.host ?: return
+            val server = "${uri.scheme}://$host${if (uri.port > 0) ":${uri.port}" else ""}"
+            val sha = hash?.takeIf { it.length == 64 }?.lowercase()
+                ?: ContentSafety.extractBlossomHash(url)?.first
+                ?: return
+            out.getOrPut(sha) { mutableListOf() }.let { if (server !in it) it += server }
+        }
+        video.variants.forEach { variant ->
+            add(variant.url, variant.sha256)
+            variant.fallbackUrls.forEach { add(it, null) }
+        }
+        add(video.thumbnailUrl, null)
+        return out
     }
 
     /** Toggles a creator subscription locally and publishes the updated NIP-51 kind 10020 Media Follows list. */
@@ -1890,7 +2243,7 @@ class VideoRepository(
 
             // Fetch recent videos from the user's Media Follows so Subscriptions feed is immediately fresh
             if (followed.isNotEmpty()) {
-                val videoFilter = listOf(
+                val videoFilter = withDeletionFilters(listOf(
                     NostrFilter(
                         authors = followed.take(100),
                         kinds = listOf(
@@ -1901,12 +2254,16 @@ class VideoRepository(
                         ),
                         limit = 80
                     )
-                )
+                ))
                 relayPool.subscribe(filters = videoFilter, closeOnEose = true, eoseTimeoutMs = 5000L)
                     .collect { (relayUrl, videoEvent) ->
-                        Nip71Parser.parseVideoEvent(videoEvent, relayUrl, blossomFallbackUrls)?.let {
-                            enqueueVideoUpsert(it.toEntity())
+                        if (videoEvent.kind == NostrKinds.DELETION) {
+                            processDeletionEvent(videoEvent)
+                            return@collect
                         }
+                        val parsed = Nip71Parser.parseVideoEvent(videoEvent, relayUrl, blossomFallbackUrls) ?: return@collect
+                        if (isVideoDeletedByHeld(parsed)) return@collect
+                        enqueueVideoUpsert(parsed.toEntity())
                     }
             }
         }

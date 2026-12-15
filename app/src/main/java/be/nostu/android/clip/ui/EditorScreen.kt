@@ -84,6 +84,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -110,10 +111,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -127,6 +130,7 @@ import be.nostu.android.clip.ClipMedia
 import be.nostu.android.clip.ClipOverlay
 import be.nostu.android.clip.ClipOverlays
 import be.nostu.android.clip.ClipProject
+import be.nostu.android.clip.ClipSource
 import be.nostu.android.clip.ClipStudioViewModel
 import be.nostu.android.clip.DEFAULT_FRAME
 import be.nostu.android.clip.EditorMode
@@ -183,9 +187,10 @@ fun EditorScreen(
     val liveOverlays = remember { AtomicReference(LiveOverlaySnapshot()) }
     var liveOverlayVersion by remember { mutableStateOf(0L) }
 
-    var filmTime by remember { mutableDoubleStateOf(0.0) }
+    // Read only in leaves, effects, draw lambdas and click handlers: a read in this body recomposes the whole editor 20x/s while playing.
+    val filmTime = remember { mutableDoubleStateOf(0.0) }
     val imageStickerPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) vm.addImageOverlay(uri, filmTime)
+        if (uri != null) vm.addImageOverlay(uri, filmTime.value)
     }
 
     // ── Voiceover recorder ──
@@ -229,7 +234,7 @@ fun EditorScreen(
         val sv = surface ?: return@LaunchedEffect
         runCatching {
             player.setVideoSurfaceView(sv)
-            val ms = (filmTime * 1000).toLong().coerceAtLeast(0L)
+            val ms = (filmTime.value * 1000).toLong().coerceAtLeast(0L)
             player.seekTo(ms)
         }
     }
@@ -241,7 +246,7 @@ fun EditorScreen(
     }
     fun seekFilm(seconds: Double) {
         val clamped = seconds.coerceIn(0.0, max(0.0, project.filmLength - 0.01))
-        filmTime = clamped
+        filmTime.value = clamped
         if (playerReady) runCatching { player.seekTo((clamped * 1000).toLong()) }
     }
     fun seekToHead() {
@@ -286,13 +291,13 @@ fun EditorScreen(
     LaunchedEffect(vm.seekNonce, playerReady) { if (playerReady) seekToHead() }
     LaunchedEffect(annotating) {
         if (annotating && vm.head == null) {
-            vm.head = filmTime
+            vm.head = filmTime.value
         }
     }
     LaunchedEffect(playing) {
         while (playing) {
             val pos = player.currentPosition / 1000.0
-            filmTime = pos
+            filmTime.value = pos
             if (panel == EditorPanel.Style) {
                 val seg = vm.project.active
                 if (seg != null) {
@@ -324,7 +329,7 @@ fun EditorScreen(
     fun togglePlay() {
         if (!playerReady) return
         if (player.isPlaying) { player.pause(); return }
-        if (player.playbackState == Player.STATE_ENDED || filmTime >= project.filmLength - 0.05) seekFilm(0.0)
+        if (player.playbackState == Player.STATE_ENDED || filmTime.value >= project.filmLength - 0.05) seekFilm(0.0)
         player.play()
     }
 
@@ -336,7 +341,7 @@ fun EditorScreen(
             return
         }
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        voiceStartFilmTime = filmTime
+        voiceStartFilmTime = filmTime.value
         if (!granted) {
             pendingVoiceStart = true
             micPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -395,22 +400,7 @@ fun EditorScreen(
     val hasBlendedOverlay = remember(project.overlays, textPreview) {
         project.overlays.any { it.blend != "normal" } || (textPreview?.blend != null && textPreview?.blend != "normal")
     }
-    val quantizedFilmMs = (filmTime * 10.0).toLong()
-    LaunchedEffect(playing, annotating, hasBlendedOverlay, quantizedFilmMs, project.segments) {
-        if (playing || !annotating || !hasBlendedOverlay) {
-            if (playing || !hasBlendedOverlay) pausedFrame = null
-            return@LaunchedEffect
-        }
-        val segs = project.segments
-        if (segs.isEmpty()) return@LaunchedEffect
-        val starts = ClipProject.starts(segs)
-        val idx = segs.indices.lastOrNull { filmTime >= starts[it] } ?: 0
-        val seg = segs[idx]
-        val source = vm.sources[seg.sourceId] ?: return@LaunchedEffect
-        val srcTime = (seg.start + (filmTime - starts[idx]).coerceAtLeast(0.0) * seg.speed).coerceIn(seg.start, seg.end)
-        val bmp = withContext(Dispatchers.IO) { ClipMedia.frameAt(source.file, srcTime, 540) }
-        if (bmp != null) pausedFrame = bmp to source
-    }
+    PausedFrameEffect(playing, annotating, hasBlendedOverlay, project.segments, vm.sources, filmTime) { pausedFrame = it }
 
     // Only activate GLSL overlay shader in preview while actively PLAYING with blended overlays;
     // Compose Canvas is the single source of truth for all paused/editing/normal overlays!
@@ -491,7 +481,7 @@ fun EditorScreen(
                                     override fun surfaceCreated(holder: SurfaceHolder) {
                                         if (hadSurfaceDestroyed) {
                                             hadSurfaceDestroyed = false
-                                            previewSeekSeconds = filmTime
+                                            previewSeekSeconds = filmTime.value
                                             playerResetNonce++
                                         } else {
                                             surfaceResizeNonce++
@@ -545,7 +535,7 @@ fun EditorScreen(
                                                     if (ev.changes.none { it.pressed }) {
                                                         val endPos = ev.changes.first().position
                                                         if ((endPos - startPos).getDistance() < 16f) {
-                                                            val hit = ClipOverlays.overlayAt(currentOverlays, currentTime, size.width.toFloat(), size.height.toFloat(), startPos.x, startPos.y)
+                                                            val hit = ClipOverlays.overlayAt(currentOverlays, currentTime.value, size.width.toFloat(), size.height.toFloat(), startPos.x, startPos.y)
                                                             if (hit != null) {
                                                                 player.pause()
                                                                 val now = System.currentTimeMillis()
@@ -575,7 +565,7 @@ fun EditorScreen(
                                             val sel = selectedOverlay ?: return@pointerInput
                                             var cur = sel
                                             detectTransformGestures { _, pan, zoom, rotationDeg ->
-                                                val tf = cur.transformAt(currentTime)
+                                                val tf = cur.transformAt(currentTime.value)
                                                 var nx = (tf.x + pan.x / size.width).coerceIn(0.05f, 0.95f)
                                                 var ny = (tf.y + pan.y / size.height).coerceIn(0.05f, 0.95f)
                                                 val snappedX = abs(nx - 0.5f) < 0.02f
@@ -590,7 +580,7 @@ fun EditorScreen(
                                                 val nRot = tf.rotation + Math.toRadians(rotationDeg.toDouble()).toFloat()
 
                                                 val next = if (cur.keyframes.isNotEmpty()) {
-                                                    val t = currentTime.coerceIn(cur.start, cur.end)
+                                                    val t = currentTime.value.coerceIn(cur.start, cur.end)
                                                     val kfs = cur.keyframes.filterNot { abs(it.time - t) < 0.08 } +
                                                         OverlayKeyframe(t, nx, ny, nSize, nRot)
                                                     cur.copy(x = nx, y = ny, size = nSize, rotation = nRot, keyframes = kfs.sortedBy { it.time })
@@ -637,10 +627,10 @@ fun EditorScreen(
                                 }
 
                                 for (o in displayOverlays) {
-                                    val inRange = filmTime >= o.start - 0.001 && filmTime <= o.end + 0.001
+                                    val inRange = filmTime.value >= o.start - 0.001 && filmTime.value <= o.end + 0.001
                                     val isTypingPreview = o.id == textPreview?.id
                                     if (inRange || isTypingPreview) {
-                                        val drawTime = if (o.id == dragging?.id || isTypingPreview) null else filmTime
+                                        val drawTime = if (o.id == dragging?.id || isTypingPreview) null else filmTime.value
                                         if (!playing && hasBlendedOverlay) {
                                             ClipOverlays.drawSingleBlended(nc, o, size.width, size.height, drawTime)
                                         } else {
@@ -670,9 +660,9 @@ fun EditorScreen(
                         }
 
                         val shown = dragging ?: selectedOverlay
-                        val shownVisible = shown != null && (shown.id == dragging?.id || (filmTime >= shown.start - 0.001 && filmTime <= shown.end + 0.001))
+                        val shownVisible = shown != null && (shown.id == dragging?.id || (filmTime.value >= shown.start - 0.001 && filmTime.value <= shown.end + 0.001))
                         if (shown != null && shownVisible && textPreview == null && annotating) {
-                            val tf = if (dragging != null) be.nostu.android.clip.OverlayTransform(dragging.x, dragging.y, dragging.size, dragging.rotation) else shown.transformAt(filmTime)
+                            val tf = if (dragging != null) be.nostu.android.clip.OverlayTransform(dragging.x, dragging.y, dragging.size, dragging.rotation) else shown.transformAt(filmTime.value)
                             val box = ClipOverlays.measure(shown, size.width, sizeOverride = tf.size)
                             val pad = size.width * 0.02f
                             drawIntoCanvas { canvas ->
@@ -700,7 +690,7 @@ fun EditorScreen(
                         }
                     }
                     if (!annotating) {
-                        Text("${formatDuration(filmTime)} / ${formatDuration(project.filmLength)}", style = labelStyle.copy(fontSize = 12.sp), modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
+                        FilmClockText(filmTime, project.filmLength, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp), style = labelStyle.copy(fontSize = 12.sp))
                     }
                 }
             }
@@ -714,22 +704,18 @@ fun EditorScreen(
                 // Compact transport scrubber
                 Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GlyphButton(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, ct(if (playing) "editor.play" else "editor.pause"), size = 36.dp) { togglePlay() }
-                    Slider(
-                        value = filmTime.toFloat().coerceIn(0f, max(0.01f, project.filmLength.toFloat())),
-                        onValueChange = { player.pause(); seekFilm(it.toDouble()); vm.head = it.toDouble() },
-                        valueRange = 0f..max(0.01f, project.filmLength.toFloat()),
-                        colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
+                    FilmScrubber(
+                        filmTime = filmTime,
+                        filmLength = project.filmLength,
+                        onSeek = { player.pause(); seekFilm(it); vm.head = it },
                         modifier = Modifier.weight(1f).height(32.dp).systemGestureExclusion(),
                     )
-                    Text("${formatDuration(filmTime)} / ${formatDuration(project.filmLength)}", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(start = 6.dp))
+                    FilmClockText(filmTime, project.filmLength, Modifier.padding(start = 6.dp), color = Muted, fontSize = 11.sp)
                 }
 
                 // Contextual bottom dock: Selected Overlay / Selected Voice / Idle (Mini-Timeline + 4 Add Tools)
                 if (selectedOverlay != null) {
                     val sortedKfs = remember(selectedOverlay.keyframes) { selectedOverlay.keyframes.sortedBy { it.time } }
-                    val hasKfs = sortedKfs.isNotEmpty()
-                    val prevKf = sortedKfs.lastOrNull { it.time < filmTime - 0.08 }
-                    val nextKf = sortedKfs.firstOrNull { it.time > filmTime + 0.08 }
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -741,24 +727,12 @@ fun EditorScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        if (hasKfs) {
-                            Row(
-                                Modifier.clip(RoundedCornerShape(999.dp)).background(Veil).padding(horizontal = 4.dp, vertical = 2.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                            ) {
-                                GlyphButton(Icons.Rounded.ChevronLeft, ct("keyframe.prev"), enabled = prevKf != null, size = 26.dp, iconSize = 18.dp, tint = Color(0xFFF5A623)) {
-                                    prevKf?.let { player.pause(); seekFilm(it.time) }
-                                }
-                                Text("◆ ${sortedKfs.size}", color = Color(0xFFF5A623), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                GlyphButton(Icons.Rounded.ChevronRight, ct("keyframe.next"), enabled = nextKf != null, size = 26.dp, iconSize = 18.dp, tint = Color(0xFFF5A623)) {
-                                    nextKf?.let { player.pause(); seekFilm(it.time) }
-                                }
-                                GlyphButton(Icons.Rounded.Close, ct("keyframe.clearAll"), size = 26.dp, iconSize = 16.dp, tint = RecordRedText) {
-                                    vm.clearKeyframes(selectedOverlay.id)
-                                }
-                            }
-                        }
+                        KeyframeNav(
+                            keyframes = sortedKfs,
+                            filmTime = filmTime,
+                            onSeekTo = { player.pause(); seekFilm(it) },
+                            onClearAll = { vm.clearKeyframes(selectedOverlay.id) },
+                        )
                         TextButton(
                             onClick = { vm.selectedElementId = null },
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
@@ -776,7 +750,6 @@ fun EditorScreen(
                         onCommit = { s, e -> vm.updateOverlay(selectedOverlay.id) { it.copy(start = s, end = e) } },
                     )
                     val layerIdx = project.overlays.indexOfFirst { it.id == selectedOverlay.id }
-                    val hasKfHere = sortedKfs.any { abs(it.time - filmTime) < 0.08 }
                     Row(
                         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -812,9 +785,9 @@ fun EditorScreen(
                                 panel = EditorPanel.OverlayEffects
                             }
                         }
-                        ToolButton(Icons.Rounded.Diamond, ct(if (hasKfHere) "keyframe.remove" else "keyframe.add"), on = hasKfHere) {
+                        KeyframeToggle(sortedKfs, filmTime) {
                             player.pause()
-                            vm.toggleKeyframe(selectedOverlay.id, filmTime)
+                            vm.toggleKeyframe(selectedOverlay.id, filmTime.value)
                         }
                         if (project.overlays.size >= 2) {
                             ToolButton(Icons.Rounded.FlipToFront, ct("layer.forward"), enabled = layerIdx in 0 until project.overlays.lastIndex) {
@@ -899,7 +872,7 @@ fun EditorScreen(
                         }
                         ToolButton(Icons.Rounded.Image, ct("overlay.image")) {
                             player.pause()
-                            vm.head = filmTime
+                            vm.head = filmTime.value
                             imageStickerPicker.launch(arrayOf("image/*"))
                         }
                         ToolButton(Icons.Rounded.Mic, ct("voice"), on = recordingVoice) { toggleVoice() }
@@ -1178,7 +1151,7 @@ fun EditorScreen(
                                 style = d.style,
                                 color = d.color,
                                 background = d.background,
-                                atTime = filmTime,
+                                atTime = filmTime.value,
                                 font = d.font,
                                 blend = d.blend,
                                 animation = d.animation,
@@ -1208,7 +1181,7 @@ fun EditorScreen(
             }
 
             EditorPanel.Sticker -> StickerPanel(
-                onPick = { emoji -> vm.addStickerOverlay(emoji, filmTime) },
+                onPick = { emoji -> vm.addStickerOverlay(emoji, filmTime.value) },
                 onClose = { panel = EditorPanel.None },
             )
 
@@ -1225,7 +1198,7 @@ private fun MiniOverlayTimeline(
     overlays: List<ClipOverlay>,
     voices: List<VoiceTake>,
     filmLength: Double,
-    head: Double,
+    head: State<Double>,
     onSelectOverlay: (ClipOverlay) -> Unit,
     onSelectVoice: (VoiceTake) -> Unit,
 ) {
@@ -1278,7 +1251,7 @@ private fun MiniTrackBar(
     start: Double,
     end: Double,
     total: Double,
-    head: Double,
+    head: State<Double>,
     color: Color,
     label: String,
     hasKeyframes: Boolean,
@@ -1306,7 +1279,7 @@ private fun MiniTrackBar(
             if (hasKeyframes) Text("◆", color = Color(0xFFF5A623), fontSize = 9.sp)
             Text(label, color = Color.White, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        val hx = ((head / total).coerceIn(0.0, 1.0) * wPx).toFloat()
+        val hx = ((head.value / total).coerceIn(0.0, 1.0) * wPx).toFloat()
         Box(Modifier.offset { IntOffset(hx.toInt(), 0) }.width(2.dp).fillMaxHeight().background(Color.White.copy(alpha = 0.85f)))
     }
 }
@@ -1405,7 +1378,7 @@ private fun ElementTimingBar(
     start: Double,
     end: Double,
     filmLength: Double,
-    head: Double,
+    head: State<Double>,
     lower: Double = 0.0,
     upper: Double = filmLength,
     keyframeTimes: List<Double> = emptyList(),
@@ -1433,7 +1406,7 @@ private fun ElementTimingBar(
         // Keyframe markers along the timing bar (active keyframe under playhead highlighted in white/gold)
         keyframeTimes.forEach { kt ->
             if (kt in dStart..dEnd) {
-                val activeKf = abs(kt - head) < 0.08
+                val activeKf = abs(kt - head.value) < 0.08
                 val dotSize = if (activeKf) 10.dp else 8.dp
                 val halfPx = with(density) { (dotSize / 2).toPx() }
                 Box(
@@ -1447,7 +1420,7 @@ private fun ElementTimingBar(
         }
         TrimHandle(Modifier.offset { IntOffset(xOf(dStart).toInt(), 0) }, handleWidth, RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp))
         TrimHandle(Modifier.offset { IntOffset((xOf(dEnd) + handlePx).toInt(), 0) }, handleWidth, RoundedCornerShape(topEnd = 6.dp, bottomEnd = 6.dp))
-        Box(Modifier.offset { IntOffset((handlePx + xOf(head) - 1.5f * density.density).toInt(), 0) }.width(3.dp).fillMaxHeight().background(Color.White))
+        Box(Modifier.offset { IntOffset((handlePx + xOf(head.value) - 1.5f * density.density).toInt(), 0) }.width(3.dp).fillMaxHeight().background(Color.White))
 
         Box(
             Modifier.fillMaxSize().pointerInput(start, end, total, trackPx) {
@@ -1487,6 +1460,110 @@ private fun ElementTimingBar(
 @Composable
 private fun TrimHandle(modifier: Modifier, width: Dp, shape: androidx.compose.ui.graphics.Shape) {
     Box(modifier.width(width).fillMaxHeight().clip(shape).background(RecordRed), contentAlignment = Alignment.Center) {
-        Box(Modifier.width(2.dp).height(18.dp).clip(CircleShape).background(Color.White))
+        Box(Modifier.width(2.dp).height(18.dp).clip(shape).background(Color.White))
+    }
+}
+
+// ── Leaves that read the film clock: the editor body itself never does, so it does not recompose 20x/s while playing ──
+
+@Composable
+private fun FilmClockText(
+    filmTime: State<Double>,
+    total: Double,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    style: TextStyle = TextStyle.Default,
+) {
+    Text(
+        text = "${formatDuration(filmTime.value)} / ${formatDuration(total)}",
+        modifier = modifier,
+        color = color,
+        fontSize = fontSize,
+        style = style,
+    )
+}
+
+@Composable
+private fun FilmScrubber(
+    filmTime: State<Double>,
+    filmLength: Double,
+    onSeek: (Double) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Slider(
+        value = filmTime.value.toFloat().coerceIn(0f, max(0.01f, filmLength.toFloat())),
+        onValueChange = { onSeek(it.toDouble()) },
+        valueRange = 0f..max(0.01f, filmLength.toFloat()),
+        colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun KeyframeNav(
+    keyframes: List<OverlayKeyframe>,
+    filmTime: State<Double>,
+    onSeekTo: (Double) -> Unit,
+    onClearAll: () -> Unit,
+) {
+    if (keyframes.isEmpty()) return
+    val now = filmTime.value
+    val prevKf = keyframes.lastOrNull { it.time < now - 0.08 }
+    val nextKf = keyframes.firstOrNull { it.time > now + 0.08 }
+    Row(
+        Modifier.clip(RoundedCornerShape(999.dp)).background(Veil).padding(horizontal = 4.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        GlyphButton(Icons.Rounded.ChevronLeft, ct("keyframe.prev"), enabled = prevKf != null, size = 26.dp, iconSize = 18.dp, tint = Color(0xFFF5A623)) {
+            prevKf?.let { onSeekTo(it.time) }
+        }
+        Text("◆ ${keyframes.size}", color = Color(0xFFF5A623), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        GlyphButton(Icons.Rounded.ChevronRight, ct("keyframe.next"), enabled = nextKf != null, size = 26.dp, iconSize = 18.dp, tint = Color(0xFFF5A623)) {
+            nextKf?.let { onSeekTo(it.time) }
+        }
+        GlyphButton(Icons.Rounded.Close, ct("keyframe.clearAll"), size = 26.dp, iconSize = 16.dp, tint = RecordRedText) {
+            onClearAll()
+        }
+    }
+}
+
+@Composable
+private fun KeyframeToggle(
+    keyframes: List<OverlayKeyframe>,
+    filmTime: State<Double>,
+    onToggle: () -> Unit,
+) {
+    val hasKfHere = keyframes.any { abs(it.time - filmTime.value) < 0.08 }
+    ToolButton(Icons.Rounded.Diamond, ct(if (hasKfHere) "keyframe.remove" else "keyframe.add"), on = hasKfHere) { onToggle() }
+}
+
+/** Paused preview frame for blended overlays; re-runs whenever the film clock moved by 100 ms. */
+@Composable
+private fun PausedFrameEffect(
+    playing: Boolean,
+    annotating: Boolean,
+    hasBlendedOverlay: Boolean,
+    segments: List<Segment>,
+    sources: Map<String, ClipSource>,
+    filmTime: State<Double>,
+    onFrame: (Pair<Bitmap, ClipSource>?) -> Unit,
+) {
+    val quantizedFilmMs = (filmTime.value * 10.0).toLong()
+    LaunchedEffect(playing, annotating, hasBlendedOverlay, quantizedFilmMs, segments) {
+        if (playing || !annotating || !hasBlendedOverlay) {
+            if (playing || !hasBlendedOverlay) onFrame(null)
+            return@LaunchedEffect
+        }
+        if (segments.isEmpty()) return@LaunchedEffect
+        val starts = ClipProject.starts(segments)
+        val now = filmTime.value
+        val idx = segments.indices.lastOrNull { now >= starts[it] } ?: 0
+        val seg = segments[idx]
+        val source = sources[seg.sourceId] ?: return@LaunchedEffect
+        val srcTime = (seg.start + (now - starts[idx]).coerceAtLeast(0.0) * seg.speed).coerceIn(seg.start, seg.end)
+        val bmp = withContext(Dispatchers.IO) { ClipMedia.frameAt(source.file, srcTime, 540) }
+        if (bmp != null) onFrame(bmp to source)
     }
 }

@@ -99,4 +99,25 @@
         <item quantity="one">Zap pending (%1$d sat) — awaiting payment…</item>
         <item quantity="other">Zap pending (%1$d sats) — awaiting payment…</item>
     </plurals>
+    <string name="main_video_deleted">Video deleted · %1$d files removed, %2$d refused</string>
+    <string name="main_video_delete_failed">Could not delete the video</string>
+    <string name="main_cleaned">Cleaned up %1$d expired uploads</string>
+    <string name="main_clean_failed">Could not clean up expired uploads</string>
+    <string name="library_expiring_title">Expiring uploads</string>
+    <string name="library_expiring_in">expires in %1$d h</string>
+    <string name="library_expiring_expired">expired</string>
+    <string name="library_clean_now">Clean up now</string>
+    <string name="settings_auto_clean_expired">Delete the files of expired posts automatically</string>
+    <string name="settings_relays_restore">My relays</string>
+    <string name="settings_relays_defaults">Use default relays</string>
+    <string name="settings_relays_restored">%1$d relays taken from your relay list</string>
+    <string name="settings_relays_restore_failed">No relay list (kind 10002) found</string>
+    <string name="settings_relays_signin">Sign in to read your relay list</string>
+    <string name="settings_relays_defaults_set">Default relays restored</string>
+    <string name="settings_blossom_restore">My servers</string>
+    <string name="settings_blossom_defaults">Use default servers</string>
+    <string name="settings_blossom_restored">%1$d servers taken from your server list</string>
+    <string name="settings_blossom_restore_failed">No server list (kind 10063) found</string>
+    <string name="settings_blossom_signin">Sign in to read your server list</string>
+    <string name="settings_blossom_defaults_set">Default servers restored</string>
 </resources>
