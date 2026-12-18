@@ -54,6 +54,7 @@ import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.data.repository.VideoRepository
 import be.nostu.android.ui.theme.ProjectionVermilion
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,7 +91,7 @@ fun UploadScreen(
     ) { uri ->
         if (uri != null) {
             selectedUri = uri
-            runCatching {
+            ignoringErrors {
                 val retriever = MediaMetadataRetriever()
                 retriever.setDataSource(context, uri)
                 val durMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L

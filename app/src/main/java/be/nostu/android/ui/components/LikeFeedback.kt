@@ -67,6 +67,7 @@ import be.nostu.android.ui.theme.ArchivalOffWhite
 import be.nostu.android.ui.theme.LightningGold
 import be.nostu.android.ui.theme.ObsidianGround
 import be.nostu.android.ui.theme.TabularNumeralStyle
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -119,7 +120,7 @@ object LikeSoundPlayer {
 
     fun playLovePop() {
         scope.launch {
-            runCatching {
+            ignoringErrors {
                 val samples = lovePopPcm
                 val bufferSizeBytes = samples.size * 2
                 val attrs = AudioAttributes.Builder()
@@ -140,7 +141,7 @@ object LikeSoundPlayer {
                 track.write(samples, 0, samples.size)
                 track.play()
                 delay(260)
-                runCatching {
+                ignoringErrors {
                     track.stop()
                     track.release()
                 }
@@ -517,7 +518,7 @@ object ZapSoundPlayer {
 
     fun playZapConfirmed() {
         scope.launch {
-            runCatching {
+            ignoringErrors {
                 val samples = zapChimePcm
                 val attrs = AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
@@ -537,7 +538,7 @@ object ZapSoundPlayer {
                 track.write(samples, 0, samples.size)
                 track.play()
                 delay(400)
-                runCatching {
+                ignoringErrors {
                     track.stop()
                     track.release()
                 }

@@ -3,6 +3,7 @@ package be.nostu.android.clip
 import android.content.Context
 import android.media.MediaRecorder
 import android.os.Build
+import be.nostu.android.util.ignoringErrors
 import java.io.File
 
 /** Records a voiceover take to an M4A (AAC) file. */
@@ -38,8 +39,8 @@ class VoiceRecorder(private val context: Context) {
         val elapsed = (System.currentTimeMillis() - startedAtMs) / 1000.0
         recorder = null
         outputFile = null
-        runCatching { rec.stop() }
-        runCatching { rec.release() }
+        ignoringErrors { rec.stop() }
+        ignoringErrors { rec.release() }
         if (file == null || !file.exists() || file.length() == 0L || elapsed < MIN_CLIP) {
             file?.delete()
             return null

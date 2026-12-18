@@ -123,7 +123,7 @@ class ZapManager(
     private inline fun <reified T> fetchJson(url: String): T {
         val req = Request.Builder().url(url).get().build()
         okHttpClient.newCall(req).execute().use { resp ->
-            val body = resp.body?.string().orEmpty()
+            val body = resp.body.string()
             if (!resp.isSuccessful) error("HTTP ${resp.code} from $url")
             return json.decodeFromString(body)
         }

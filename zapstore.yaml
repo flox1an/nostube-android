@@ -7,7 +7,7 @@ release_source: ./dist/nostube.apk
 metadata_sources: []
 
 name: "nostube BETA"
-summary: Native Android client for NosTube — watch, create and share videos on Nostr.
+summary: Native Android client for nostube — watch, create and share videos on Nostr.
 description: |
   **nostube** is a native Android client for [nostube](https://nostu.be) — a decentralized video
   platform on [Nostr](https://nostr.com). Videos are signed NIP-71 events and media is hosted on

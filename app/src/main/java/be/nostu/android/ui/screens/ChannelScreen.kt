@@ -259,7 +259,7 @@ fun ChannelScreen(
                     if (!profile?.about.isNullOrBlank()) {
                         Spacer(Modifier.height(10.dp))
                         Text(
-                            text = profile?.about.orEmpty(),
+                            text = profile.about.orEmpty(),
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis

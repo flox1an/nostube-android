@@ -2,6 +2,7 @@ package be.nostu.android.clip
 
 import android.media.MediaPlayer
 import android.media.PlaybackParams
+import be.nostu.android.util.ignoringErrors
 import java.io.File
 
 /**
@@ -18,7 +19,7 @@ class MusicPlayer(private val file: File) {
 
     fun play(fromSeconds: Double, rate: Float = 1f) {
         val p = player ?: return
-        runCatching {
+        ignoringErrors {
             if (fromSeconds * 1000 >= p.duration) return
             p.seekTo((fromSeconds * 1000).toInt())
             p.playbackParams = PlaybackParams().setSpeed(rate).setPitch(1f)
@@ -26,10 +27,10 @@ class MusicPlayer(private val file: File) {
         }
     }
 
-    fun pause() { runCatching { if (player?.isPlaying == true) player?.pause() } }
+    fun pause() { ignoringErrors { if (player?.isPlaying == true) player?.pause() } }
 
     fun release() {
-        runCatching { player?.release() }
+        ignoringErrors { player?.release() }
         player = null
     }
 }

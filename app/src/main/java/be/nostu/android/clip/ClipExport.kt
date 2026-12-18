@@ -18,7 +18,6 @@ import androidx.media3.common.VideoFrameProcessingException
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
-import androidx.media3.common.audio.SpeedChangingAudioProcessor
 import androidx.media3.common.audio.SpeedProvider
 import androidx.media3.common.util.GlProgram
 import androidx.media3.common.util.GlUtil
@@ -31,7 +30,6 @@ import androidx.media3.effect.GlShaderProgram
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.ScaleAndRotateTransformation
-import androidx.media3.effect.SpeedChangeEffect
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
@@ -480,8 +478,12 @@ object ClipComposition {
             val source = sources.getValue(segment.sourceId)
             val frame = segment.frame
             val needsShader = segment.look != "normal" || segment.motion != "none" || (index > 0 && segment.transition != "none")
+            val speed = segment.speed
+            val speedProvider = if (speed != 1f) object : SpeedProvider {
+                override fun getSpeed(timeUs: Long) = speed
+                override fun getNextSpeedChangeTimeUs(timeUs: Long) = C.TIME_UNSET
+            } else null
             val video = buildList<Effect> {
-                if (segment.speed != 1f) add(SpeedChangeEffect(segment.speed))
                 if (source.mirror || !frame.isDefault) {
                     val sx = (if (source.mirror) -1f else 1f) * frame.scale
                     val sy = frame.scale
@@ -518,23 +520,21 @@ object ClipComposition {
                 .setEndPositionMs((segment.end * 1000).toLong())
                 .build()
             val item = MediaItem.Builder().setUri(Uri.fromFile(source.file)).setClippingConfiguration(clipping).build()
-            val speed = segment.speed
             val effectiveVol = (original * segment.volume).coerceIn(0f, 1f)
-            val audio = listOfNotNull(
-                if (speed != 1f) SpeedChangingAudioProcessor(object : SpeedProvider {
-                    override fun getSpeed(timeUs: Long) = speed
-                    override fun getNextSpeedChangeTimeUs(timeUs: Long) = C.TIME_UNSET
-                }) else null,
-                volume(effectiveVol),
-            )
-            EditedMediaItem.Builder(item)
+            val audio = listOfNotNull(volume(effectiveVol))
+            val editedBuilder = EditedMediaItem.Builder(item)
                 .setDurationUs((source.duration * 1_000_000.0).toLong().coerceAtLeast(1L))
                 .setRemoveAudio(effectiveVol <= 0f || !source.hasAudio)
                 .setEffects(Effects(audio, video))
-                .build()
+            if (speedProvider != null) editedBuilder.setSpeed(speedProvider)
+            editedBuilder.build()
         }
 
-        val sequences = mutableListOf(EditedMediaItemSequence.Builder(items).build())
+        val sequences = mutableListOf(
+            EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO, C.TRACK_TYPE_VIDEO))
+                .addItems(items)
+                .build()
+        )
 
         // Background music
         val track = project.audio.musicId?.let { tracks[it] }
@@ -550,7 +550,9 @@ object ClipComposition {
                 .setRemoveVideo(true)
                 .setEffects(Effects(listOfNotNull(volume(project.audio.music)), emptyList()))
                 .build()
-            sequences += EditedMediaItemSequence.Builder(music).build()
+            sequences += EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO))
+                .addItem(music)
+                .build()
         }
 
         // Voiceover tracks (Transformer supports gaps; CompositionPlayer rejects compositions with gaps)
@@ -570,7 +572,7 @@ object ClipComposition {
                     .setRemoveVideo(true)
                     .setEffects(Effects(listOfNotNull(volume(project.audio.voice)), emptyList()))
                     .build()
-                val seqBuilder = EditedMediaItemSequence.Builder()
+                val seqBuilder = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO))
                 val gapUs = (voice.at * 1_000_000.0).toLong()
                 if (gapUs > 0L) seqBuilder.addGap(gapUs)
                 seqBuilder.addItem(edited)

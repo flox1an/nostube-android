@@ -116,7 +116,7 @@ class BlossomClient(
                 .build()
 
             okHttpClient.newCall(request).execute().use { response ->
-                val respText = response.body?.string().orEmpty()
+                val respText = response.body.string()
                 if (!response.isSuccessful) {
                     error("Blossom upload failed (${response.code}): ${respText.take(200)}")
                 }

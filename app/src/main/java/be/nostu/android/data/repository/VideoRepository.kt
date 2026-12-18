@@ -35,6 +35,7 @@ import be.nostu.android.core.nostr.VideoVariant
 import be.nostu.android.core.nostr.allowLocalhostMedia
 import be.nostu.android.data.local.AppPreferences
 import be.nostu.android.data.local.NosTubeDatabase
+import be.nostu.android.util.ignoringErrors
 import be.nostu.android.data.local.OwnUpload
 import be.nostu.android.data.local.PlaylistEntity
 import be.nostu.android.data.local.PlaylistItemEntity
@@ -324,7 +325,7 @@ class VideoRepository(
                 }
             }
         }
-        if (deleted) runCatching { db.videoDao().deleteById(video.id) }
+        if (deleted) ignoringErrors { db.videoDao().deleteById(video.id) }
         return deleted
     }
 
@@ -776,7 +777,7 @@ class VideoRepository(
 
         // Optionally check author's kind 10002 outbox relays
         val outboxRelays = mutableListOf<String>()
-        runCatching {
+        ignoringErrors {
             val outboxFilter = listOf(
                 NostrFilter(kinds = listOf(NostrKinds.RELAY_LIST), authors = listOf(pointer.pubkey), limit = 1)
             )
@@ -1194,7 +1195,7 @@ class VideoRepository(
                 if (discoveryRelays.isNotEmpty()) {
                     relayPool.connectEphemeralRelays(discoveryRelays)
                     val latestByAuthor = HashMap<String, NostrEvent>(missing.size)
-                    runCatching {
+                    ignoringErrors {
                         relayPool.subscribe(
                             filters = listOf(
                                 NostrFilter(
@@ -1397,7 +1398,7 @@ class VideoRepository(
             publishEngagementSnapshot(dirtyVideoIds.toSet(), persistToDb = true)
         }
         val elapsedMs = System.currentTimeMillis() - startedAtMs
-        runCatching {
+        ignoringErrors {
             val summary = videos.joinToString(" | ") { v ->
                 val rx = reactionLikersByVideo[v.id]?.size ?: 0
                 val cnt = nip45ReactionCountByVideo[v.id] ?: 0
@@ -1449,7 +1450,7 @@ class VideoRepository(
         if (toPersist.isNotEmpty()) {
             scope.launch {
                 toPersist.forEach { (vid, reactions, zaps) ->
-                    runCatching { db.videoDao().updateEngagement(vid, reactions, zaps) }
+                    ignoringErrors { db.videoDao().updateEngagement(vid, reactions, zaps) }
                 }
             }
         }
@@ -1658,7 +1659,7 @@ class VideoRepository(
             if (discoveryRelays.isEmpty()) return
             relayPool.connectEphemeralRelays(discoveryRelays)
             var latestList: NostrEvent? = null
-            runCatching {
+            ignoringErrors {
                 relayPool.subscribe(
                     filters = listOf(NostrFilter(kinds = listOf(NostrKinds.RELAY_LIST), authors = listOf(pubkey), limit = 1)),
                     relayUrls = discoveryRelays.take(RelayBrowsing.MAX_BROWSE_RELAYS),
@@ -1709,7 +1710,7 @@ class VideoRepository(
         val bootstrap = (DefaultNosTubeConfig.DEFAULT_RELAYS.map { it.url } + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
         relayPool.connectEphemeralRelays(bootstrap)
         var latest: NostrEvent? = null
-        runCatching {
+        ignoringErrors {
             relayPool.subscribe(
                 filters = listOf(NostrFilter(kinds = listOf(NostrKinds.RELAY_LIST), authors = listOf(pubkey), limit = 1)),
                 relayUrls = bootstrap,
@@ -1749,7 +1750,7 @@ class VideoRepository(
         val bootstrap = (DefaultNosTubeConfig.DEFAULT_RELAYS.map { it.url } + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
         relayPool.connectEphemeralRelays(bootstrap)
         var latest: NostrEvent? = null
-        runCatching {
+        ignoringErrors {
             relayPool.subscribe(
                 filters = listOf(NostrFilter(kinds = listOf(NostrKinds.BLOSSOM_SERVERS), authors = listOf(pubkey), limit = 1)),
                 relayUrls = bootstrap,

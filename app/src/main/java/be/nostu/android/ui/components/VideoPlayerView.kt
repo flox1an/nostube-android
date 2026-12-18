@@ -46,7 +46,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -210,7 +209,7 @@ fun VideoPlayerSurface(
         if (!thumbUrl.isNullOrBlank() && posterAlpha > 0.01f && state.errorMessage == null) {
             AsyncImage(
                 model = thumbUrl,
-                contentDescription = state.activeVideo?.title,
+                contentDescription = state.activeVideo.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
@@ -534,7 +533,7 @@ fun VideoPlayerSurface(
                             }
                         }
 
-                        Slider(
+                        NostubeSlider(
                             value = currentFraction,
                             onValueChange = { frac ->
                                 isScrubbing = true

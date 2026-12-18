@@ -30,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -46,12 +47,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import be.nostu.android.R
 import be.nostu.android.NosTubeApplication
@@ -98,8 +102,12 @@ fun SettingsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var keyInput by remember { mutableStateOf("") }
+    val keyField = rememberTextFieldState()
+    val keyInput = keyField.text.toString()
     var authError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(keyField) {
+        snapshotFlow { keyField.text.toString() }.collect { authError = null }
+    }
     var newRelayUrl by remember { mutableStateOf("") }
     var newBlossomUrl by remember { mutableStateOf("") }
     var nwcInput by remember(settings.nwcUri) { mutableStateOf(settings.nwcUri) }
@@ -176,12 +184,9 @@ fun SettingsScreen(
                             }
                         }
 
-                        OutlinedTextField(
-                            value = keyInput,
-                            onValueChange = { keyInput = it; authError = null },
+                        OutlinedSecureTextField(
+                            state = keyField,
                             label = { Text("nsec1… or npub1…") },
-                            singleLine = true,
-                            visualTransformation = if (keyInput.startsWith("nsec", true)) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
                             modifier = Modifier.fillMaxWidth()
                         )
                         authError?.let {
@@ -195,7 +200,7 @@ fun SettingsScreen(
                                     } else {
                                         signerManager.loginWithNsecOrHex(keyInput)
                                     }
-                                    res.onSuccess { keyInput = "" }
+                                    res.onSuccess { keyField.clearText() }
                                         .onFailure { authError = it.message }
                                 },
                                 enabled = keyInput.isNotBlank(),

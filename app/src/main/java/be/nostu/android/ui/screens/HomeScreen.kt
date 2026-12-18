@@ -277,7 +277,7 @@ fun HomeScreen(
                     ) {
                         if (hasCustomSource) {
                             Icon(
-                                imageVector = if (activeBrowseSource!!.isRelaySet) Icons.Rounded.Layers else Icons.Rounded.Wifi,
+                                imageVector = if (activeBrowseSource.isRelaySet) Icons.Rounded.Layers else Icons.Rounded.Wifi,
                                 contentDescription = null,
                                 tint = Color.White,
                                 modifier = Modifier.size(13.dp)

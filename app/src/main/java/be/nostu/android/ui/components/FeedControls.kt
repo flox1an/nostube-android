@@ -53,11 +53,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -443,7 +444,10 @@ fun RelaySourcePickerSheet(
     onOpenSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    )
     var query by remember { mutableStateOf("") }
     var addRelayInitial by remember { mutableStateOf<String?>(null) }
     var openSetRequest by remember { mutableStateOf<Pair<String?, BrowseSource?>?>(null) }
@@ -557,7 +561,7 @@ fun RelaySourcePickerSheet(
                     }
                 }
 
-                if (showTypedUrl && typedUrl != null) {
+                if (showTypedUrl) {
                     item(key = "typed_url") {
                         SourceRow(
                             title = stringResource(R.string.feed_open_this_relay),

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.JsonReader
 import android.util.JsonToken
 import be.nostu.android.data.local.TrustScoreDao
+import be.nostu.android.util.ignoringErrors
 import be.nostu.android.data.local.TrustScoreEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -110,7 +111,7 @@ class TrustScoreManager(
         }
         publishSnapshot()
         scope.launch {
-            runCatching { trustScoreDao.upsertAll(entities) }
+            ignoringErrors { trustScoreDao.upsertAll(entities) }
         }
     }
 
@@ -119,7 +120,7 @@ class TrustScoreManager(
      * allocates a huge String or JsonElement AST in Large Object Space (eliminating ~80MB GC spikes).
      */
     private fun loadBundledSnapshot() {
-        runCatching {
+        ignoringErrors {
             context.assets.open("trust-scores.json").use { stream ->
                 JsonReader(BufferedReader(InputStreamReader(stream, Charsets.UTF_8), 16 * 1024)).use { reader ->
                     val validatorKeys = mutableListOf<String>()
@@ -208,7 +209,7 @@ class TrustScoreManager(
     }
 
     private suspend fun loadRoomCache() {
-        runCatching {
+        ignoringErrors {
             val cached = trustScoreDao.getAll()
             cached.forEach { entry ->
                 scoreMap[entry.pubkey] = entry.score

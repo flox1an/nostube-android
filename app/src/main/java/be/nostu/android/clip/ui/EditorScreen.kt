@@ -77,7 +77,6 @@ import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.Title
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -150,6 +149,8 @@ import be.nostu.android.clip.formatDuration
 import be.nostu.android.clip.formatNumber
 import be.nostu.android.clip.secondsLabel
 import be.nostu.android.clip.speedLabel
+import be.nostu.android.ui.components.NostubeSlider
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -232,7 +233,7 @@ fun EditorScreen(
         if (!playerReady || playing) return@LaunchedEffect
         delay(40)
         val sv = surface ?: return@LaunchedEffect
-        runCatching {
+        ignoringErrors {
             player.setVideoSurfaceView(sv)
             val ms = (filmTime.value * 1000).toLong().coerceAtLeast(0L)
             player.seekTo(ms)
@@ -247,7 +248,7 @@ fun EditorScreen(
     fun seekFilm(seconds: Double) {
         val clamped = seconds.coerceIn(0.0, max(0.0, project.filmLength - 0.01))
         filmTime.value = clamped
-        if (playerReady) runCatching { player.seekTo((clamped * 1000).toLong()) }
+        if (playerReady) ignoringErrors { player.seekTo((clamped * 1000).toLong()) }
     }
     fun seekToHead() {
         if (annotating) {
@@ -961,7 +962,7 @@ fun EditorScreen(
                                 liveVol = if (liveVol == 0f) 1f else 0f
                                 vm.setVolumeForActive(liveVol)
                             }
-                            Slider(
+                            NostubeSlider(
                                 value = liveVol * 100f,
                                 onValueChange = { liveVol = it / 100f },
                                 onValueChangeFinished = { vm.setVolumeForActive(liveVol) },
@@ -981,7 +982,7 @@ fun EditorScreen(
                             GlyphButton(Icons.Rounded.Rotate90DegreesCw, ct("frame.rotate")) {
                                 vm.setFrameForActive(active.frame.copy(rotation = (active.frame.rotation + 1) % 4))
                             }
-                            Slider(
+                            NostubeSlider(
                                 value = liveScale * 100f,
                                 onValueChange = { liveScale = it / 100f },
                                 onValueChangeFinished = { vm.setFrameForActive(active.frame.copy(scale = liveScale)) },
@@ -1491,7 +1492,7 @@ private fun FilmScrubber(
     onSeek: (Double) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Slider(
+    NostubeSlider(
         value = filmTime.value.toFloat().coerceIn(0f, max(0.01f, filmLength.toFloat())),
         onValueChange = { onSeek(it.toDouble()) },
         valueRange = 0f..max(0.01f, filmLength.toFloat()),

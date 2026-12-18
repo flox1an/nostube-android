@@ -28,8 +28,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -122,7 +126,8 @@ fun SearchScreen(
         keyboardController?.hide()
     }
 
-    var query by remember { mutableStateOf("") }
+    val queryState = rememberTextFieldState()
+    val query = queryState.text.toString()
     var remoteVideos by remember { mutableStateOf<List<VideoItem>>(emptyList()) }
     var peopleHits by remember { mutableStateOf<List<PeopleSearchHitDto>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
@@ -302,18 +307,17 @@ fun SearchScreen(
                             )
                         }
                         BasicTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            singleLine = true,
+                            state = queryState,
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             textStyle = MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface
                             ),
                             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                            keyboardActions = KeyboardActions(onSearch = {
+                            onKeyboardAction = KeyboardActionHandler { _ ->
                                 dismissKeyboard()
                                 if (query.isNotBlank()) repository.searchRelays(query.trim())
-                            }),
+                            },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -326,7 +330,7 @@ fun SearchScreen(
                         )
                     } else if (query.isNotEmpty()) {
                         IconButton(
-                            onClick = { query = "" },
+                            onClick = { queryState.clearText() },
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
@@ -392,7 +396,7 @@ fun SearchScreen(
                             shape = CircleShape,
                             modifier = Modifier
                                 .clip(CircleShape)
-                                .clickable { query = "#${item.tag}" }
+                                .clickable { queryState.setTextAndPlaceCursorAtEnd("#${item.tag}") }
                         ) {
                             Text(
                                 text = "#${item.tag}",

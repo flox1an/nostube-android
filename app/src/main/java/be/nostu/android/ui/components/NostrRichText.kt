@@ -25,6 +25,7 @@ import be.nostu.android.core.nostr.NostrKinds
 import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.ui.theme.NostubeViolet
+import be.nostu.android.util.ignoringErrors
 
 private val RICH_TOKEN_REGEX = Regex(
     """(nostr:(?:npub1|nprofile1|note1|nevent1|naddr1)[a-z0-9]{20,}|https?://[^\s<>()]+)""" ,
@@ -164,7 +165,7 @@ fun NostrRichText(
                             tag = "url:$token",
                             styles = contentLinkStyle,
                             linkInteractionListener = {
-                                runCatching { uriHandler.openUri(token) }
+                                ignoringErrors { uriHandler.openUri(token) }
                             }
                         )
                     ) {

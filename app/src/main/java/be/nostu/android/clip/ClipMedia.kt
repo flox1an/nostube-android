@@ -10,6 +10,7 @@ import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
 import android.net.Uri
 import android.provider.OpenableColumns
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -148,10 +149,10 @@ object ClipMedia {
             out.delete()
             throw e
         } finally {
-            runCatching { codec.stop() }
-            runCatching { codec.release() }
-            if (muxerStarted) runCatching { muxer.stop() }
-            runCatching { muxer.release() }
+            ignoringErrors { codec.stop() }
+            ignoringErrors { codec.release() }
+            if (muxerStarted) ignoringErrors { muxer.stop() }
+            ignoringErrors { muxer.release() }
         }
         out
     }

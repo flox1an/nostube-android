@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.util.UnstableApi
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -242,7 +243,7 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
 
     fun move(direction: Int) {
         val segment = project.active ?: return
-        runCatching { commit(project.moveSegment(segment.id, direction)) }
+        ignoringErrors { commit(project.moveSegment(segment.id, direction)) }
     }
 
     fun removeActive() {
@@ -463,7 +464,7 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun moveOverlayLayer(id: String, direction: Int) {
-        runCatching { commit(project.moveOverlayLayer(id, direction), reloadPlayer = false) }
+        ignoringErrors { commit(project.moveOverlayLayer(id, direction), reloadPlayer = false) }
     }
 
     fun removeElement(id: String) {
@@ -484,7 +485,7 @@ class ClipStudioViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun trimVoice(id: String, start: Double, end: Double) {
-        runCatching { commit(project.trimVoice(id, start, end), reloadPlayer = false) }
+        ignoringErrors { commit(project.trimVoice(id, start, end), reloadPlayer = false) }
     }
 
     // ── Export ───────────────────────────────────────────────────────────────

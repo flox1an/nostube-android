@@ -7,6 +7,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
+import be.nostu.android.util.ignoringErrors
 import java.io.IOException
 
 /**
@@ -62,7 +63,7 @@ class BlossomFailoverDataSource(
                 return length
             } catch (e: IOException) {
                 lastError = e
-                runCatching { ds.close() }
+                ignoringErrors { ds.close() }
                 ladder?.markFailed(candidateUrl)
             }
         }
@@ -84,7 +85,7 @@ class BlossomFailoverDataSource(
         activeDataSource?.responseHeaders ?: emptyMap()
 
     override fun close() {
-        runCatching { activeDataSource?.close() }
+        ignoringErrors { activeDataSource?.close() }
         activeDataSource = null
     }
 

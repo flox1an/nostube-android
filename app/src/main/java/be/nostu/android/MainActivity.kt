@@ -89,6 +89,7 @@ import be.nostu.android.ui.screens.SubscriptionsScreen
 import be.nostu.android.ui.screens.UploadScreen
 import be.nostu.android.ui.screens.WatchScreen
 import be.nostu.android.ui.theme.NosTubeTheme
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.launch
 
 enum class MainTab(@StringRes val label: Int, val icon: ImageVector) {
@@ -838,7 +839,7 @@ private fun NosTubeAppRoot(
                                     app.playerManager.playVideo(resolved, expand = true)
                                 }
                             } else {
-                                runCatching { uriHandler.openUri("https://njump.me/${entity.rawBech32}") }
+                                ignoringErrors { uriHandler.openUri("https://njump.me/${entity.rawBech32}") }
                             }
                         }
                     },
@@ -945,7 +946,7 @@ private fun NosTubeAppRoot(
                                 app.playerManager.playVideo(resolved, expand = true)
                             }
                         } else {
-                            runCatching { uriHandler.openUri("https://njump.me/${entity.rawBech32}") }
+                            ignoringErrors { uriHandler.openUri("https://njump.me/${entity.rawBech32}") }
                         }
                     }
                 },

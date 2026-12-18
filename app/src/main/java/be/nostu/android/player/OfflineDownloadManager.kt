@@ -59,7 +59,7 @@ class OfflineDownloadManager(
                     val req = Request.Builder().url(url).get().build()
                     MediaCacheProvider.okHttpClient.newCall(req).execute().use { resp ->
                         if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                        val body = resp.body ?: error("Empty body")
+                        val body = resp.body
                         val total = body.contentLength()
                         var written = 0L
                         var lastEmit = 0L

@@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -73,6 +72,7 @@ import be.nostu.android.clip.LOOKS
 import be.nostu.android.clip.Look
 import be.nostu.android.clip.ct
 import be.nostu.android.clip.lookById
+import be.nostu.android.ui.components.NostubeSlider
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
@@ -195,7 +195,7 @@ fun PanelHeader(title: String, onClose: () -> Unit, extra: @Composable () -> Uni
 fun SliderRow(label: String, value: Float, range: ClosedFloatingPointRange<Float>, valueText: String, onChange: (Float) -> Unit, onFinish: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(92.dp))
-        Slider(
+        NostubeSlider(
             value = value, onValueChange = onChange, onValueChangeFinished = onFinish, valueRange = range, modifier = Modifier.weight(1f).systemGestureExclusion(),
             colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = RecordRed, inactiveTrackColor = Veil),
         )

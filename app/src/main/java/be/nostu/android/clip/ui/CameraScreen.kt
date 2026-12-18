@@ -46,8 +46,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Backspace
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -84,7 +84,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -453,7 +453,7 @@ fun CameraScreen(
                 )
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     if (hasTakes && recording == null && state != "countdown") Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GlyphButton(Icons.Rounded.Backspace, ct("camera.deleteLast"), enabled = !saving) {
+                        GlyphButton(Icons.AutoMirrored.Rounded.Backspace, ct("camera.deleteLast"), enabled = !saving) {
                             val last = project.segments.last()
                             vm.confirm = be.nostu.android.clip.ConfirmRequest("camera.deleteLastTitle", clipString(context, "camera.deleteLastText", "length" to secondsLabel(last.length)), "delete") { vm.deleteLast() }
                         }
@@ -514,7 +514,7 @@ private fun FocusRing(at: Offset, controller: LifecycleCameraController, value: 
     val supported = controller.cameraInfo?.exposureState?.isExposureCompensationSupported == true && range != null && range.upper > range.lower
     Box(Modifier.offset { androidx.compose.ui.unit.IntOffset((at.x - with(density) { 36.dp.toPx() }).toInt(), (at.y - with(density) { 36.dp.toPx() }).toInt()) }) {
         Box(Modifier.size(72.dp).border(2.dp, Color.White, CircleShape))
-        if (supported && range != null) {
+        if (supported) {
             val trackHeight = 120.dp
             Box(
                 Modifier.offset(x = 90.dp, y = (-24).dp).size(36.dp, trackHeight + 36.dp).pointerInput(range) {

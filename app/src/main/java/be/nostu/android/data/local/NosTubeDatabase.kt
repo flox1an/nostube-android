@@ -37,7 +37,7 @@ abstract class NosTubeDatabase : RoomDatabase() {
                 NosTubeDatabase::class.java,
                 "nostube.db"
             )
-                .fallbackToDestructiveMigration()
+                .fallbackToDestructiveMigration(true)
                 .build()
     }
 }

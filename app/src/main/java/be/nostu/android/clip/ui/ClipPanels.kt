@@ -56,6 +56,12 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,6 +85,7 @@ import be.nostu.android.clip.TEMPLATES
 import be.nostu.android.clip.TRANSITIONS
 import be.nostu.android.clip.ct
 import be.nostu.android.clip.lookById
+import be.nostu.android.util.ignoringErrors
 
 private enum class StyleTab(val key: String) { Colour("style.colour"), Motion("style.motion"), Template("style.template") }
 
@@ -328,6 +335,7 @@ fun TextPanel(
     var editingBackground by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
+    val textField = rememberTextFieldState(initialText = draft.text)
 
     fun update(block: (TextDraft) -> TextDraft) {
         val next = block(draft)
@@ -335,10 +343,23 @@ fun TextPanel(
         onPreview(next)
     }
 
+    LaunchedEffect(textField) {
+        snapshotFlow { textField.text.toString() }.collect { value ->
+            val limited = value.take(120)
+            if (limited != value) textField.setTextAndPlaceCursorAtEnd(limited)
+            if (limited != draft.text) update { it.copy(text = limited) }
+        }
+    }
+    LaunchedEffect(draft.text) {
+        if (textField.text.toString() != draft.text) {
+            textField.setTextAndPlaceCursorAtEnd(draft.text)
+        }
+    }
+
     LaunchedEffect(Unit) {
         onPreview(draft)
         if (isNew || initialTab == TextEditorTab.Font) {
-            runCatching { focusRequester.requestFocus() }
+            ignoringErrors { focusRequester.requestFocus() }
         }
     }
 
@@ -387,7 +408,7 @@ fun TextPanel(
                     interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                     indication = null,
                 ) {
-                    runCatching { focusRequester.requestFocus() }
+                    ignoringErrors { focusRequester.requestFocus() }
                     keyboard?.show()
                 },
             )
@@ -418,15 +439,14 @@ fun TextPanel(
                         )
                     }
                     BasicTextField(
-                        value = draft.text,
-                        onValueChange = { v -> update { it.copy(text = v.take(120)) } },
+                        state = textField,
                         textStyle = TextStyle(
                             color = Color.White,
                             fontSize = 16.sp,
                             fontFamily = ClipOverlays.composeFontFamily(draft.font),
                         ),
                         cursorBrush = SolidColor(RecordRed),
-                        maxLines = 2,
+                        lineLimits = TextFieldLineLimits.MultiLine(1, 2),
                         modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                     )
                 }

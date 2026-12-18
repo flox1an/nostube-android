@@ -10,6 +10,7 @@ import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import okhttp3.OkHttpClient
+import be.nostu.android.util.ignoringErrors
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -61,7 +62,7 @@ object MediaCacheProvider {
         runCatching { getCache(context).cacheSpace }.getOrDefault(0L)
 
     fun clearCache(context: Context) {
-        runCatching {
+        ignoringErrors {
             val cache = getCache(context)
             cache.keys.toList().forEach { key -> cache.removeResource(key) }
         }

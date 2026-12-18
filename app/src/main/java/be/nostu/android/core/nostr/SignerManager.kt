@@ -3,8 +3,7 @@ package be.nostu.android.core.nostr
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -55,22 +54,7 @@ class SignerManager(private val context: Context) {
         context.getSharedPreferences("nostube_account_public", Context.MODE_PRIVATE)
     }
 
-    private val encryptedPrefs by lazy {
-        runCatching {
-            val masterKey = MasterKey.Builder(context)
-                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                .build()
-            EncryptedSharedPreferences.create(
-                context,
-                "nostube_secure_keys",
-                masterKey,
-                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-            )
-        }.getOrElse {
-            context.getSharedPreferences("nostube_secure_keys_fallback", Context.MODE_PRIVATE)
-        }
-    }
+    private val encryptedPrefs by lazy { SecurePrefs(context) }
 
     private val _account = MutableStateFlow(loadPublicAccountFast())
     val account: StateFlow<AccountState> = _account.asStateFlow()
@@ -78,7 +62,7 @@ class SignerManager(private val context: Context) {
     init {
         if (!publicPrefs.getBoolean("migrated", false)) {
             ioScope.launch {
-                runCatching {
+                ignoringErrors {
                     val modeName = encryptedPrefs.getString("signer_mode", SignerMode.GUEST.name)
                     val mode = runCatching { SignerMode.valueOf(modeName ?: SignerMode.GUEST.name) }
                         .getOrDefault(SignerMode.GUEST)
@@ -143,11 +127,9 @@ class SignerManager(private val context: Context) {
             trimmed.length == 64 -> trimmed.lowercase()
             else -> error("Enter a valid npub1... or hex pubkey")
         }
-        encryptedPrefs.edit()
-            .remove("privkey_hex")
-            .putString("pubkey_hex", pubHex)
-            .putString("signer_mode", SignerMode.READ_ONLY_NPUB.name)
-            .apply()
+        encryptedPrefs.remove("privkey_hex")
+        encryptedPrefs.putString("pubkey_hex", pubHex)
+        encryptedPrefs.putString("signer_mode", SignerMode.READ_ONLY_NPUB.name)
         val state = AccountState(mode = SignerMode.READ_ONLY_NPUB, pubkeyHex = pubHex)
         mirrorPublicAccount(state)
         _account.value = state
@@ -160,12 +142,11 @@ class SignerManager(private val context: Context) {
         } else {
             pubkeyOrNpub.lowercase()
         }
-        encryptedPrefs.edit()
-            .remove("privkey_hex")
-            .putString("pubkey_hex", pubHex)
-            .putString("signer_mode", SignerMode.AMBER_NIP55.name)
-            .putString("amber_pkg", packageName)
-            .apply()
+        encryptedPrefs.remove("privkey_hex")
+        encryptedPrefs.putString("pubkey_hex", pubHex)
+        encryptedPrefs.putString("signer_mode", SignerMode.AMBER_NIP55.name)
+        if (packageName == null) encryptedPrefs.remove("amber_pkg")
+        else encryptedPrefs.putString("amber_pkg", packageName)
         val state = AccountState(mode = SignerMode.AMBER_NIP55, pubkeyHex = pubHex, amberPackageName = packageName)
         mirrorPublicAccount(state)
         _account.value = state
@@ -187,7 +168,7 @@ class SignerManager(private val context: Context) {
     }
 
     fun logout() {
-        encryptedPrefs.edit().clear().apply()
+        encryptedPrefs.clear()
         val guest = AccountState()
         mirrorPublicAccount(guest)
         _account.value = guest
@@ -263,11 +244,9 @@ class SignerManager(private val context: Context) {
     }.getOrNull()
 
     private fun saveLocalKey(privHex: String, pubHex: String): AccountState {
-        encryptedPrefs.edit()
-            .putString("privkey_hex", privHex)
-            .putString("pubkey_hex", pubHex)
-            .putString("signer_mode", SignerMode.LOCAL_NSEC.name)
-            .apply()
+        encryptedPrefs.putString("privkey_hex", privHex)
+        encryptedPrefs.putString("pubkey_hex", pubHex)
+        encryptedPrefs.putString("signer_mode", SignerMode.LOCAL_NSEC.name)
         val state = AccountState(mode = SignerMode.LOCAL_NSEC, pubkeyHex = pubHex)
         mirrorPublicAccount(state)
         _account.value = state

@@ -194,7 +194,7 @@ class SearchClient(
             .get()
             .build()
         okHttpClient.newCall(req).execute().use { resp ->
-            val body = resp.body?.string().orEmpty()
+            val body = resp.body.string()
             if (!resp.isSuccessful) error("Search API HTTP ${resp.code}")
             return body
         }

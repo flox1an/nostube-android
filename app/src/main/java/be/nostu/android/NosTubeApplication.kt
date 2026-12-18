@@ -14,6 +14,7 @@ import be.nostu.android.data.repository.VideoRepository
 import be.nostu.android.player.MediaCacheProvider
 import be.nostu.android.player.OfflineDownloadManager
 import be.nostu.android.player.VideoPlayerManager
+import be.nostu.android.util.ignoringErrors
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -112,7 +113,7 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         thumbnailCacheDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
 
     fun clearThumbnailCache() {
-        runCatching {
+        ignoringErrors {
             SingletonImageLoader.get(this).diskCache?.clear()
             SingletonImageLoader.get(this).memoryCache?.clear()
         }
@@ -138,7 +139,7 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         // Keep relay pool & Blossom fallback list synced with user settings
         appScope.launch {
             // Expired own uploads: their files go from the Blossom servers (automatic runs need a local key).
-            runCatching { OwnUploadCleanup.cleanExpired(preferences, signerManager) }
+            ignoringErrors { OwnUploadCleanup.cleanExpired(preferences, signerManager) }
             preferences.settings
                 .map { it.relays }
                 .distinctUntilChanged()

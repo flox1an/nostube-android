@@ -1,5 +1,6 @@
 package be.nostu.android.core.nostr
 
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -263,7 +264,7 @@ class RelayPool(
     }
 
     private fun handleIncomingMessage(relayUrl: String, text: String) {
-        runCatching {
+        ignoringErrors {
             val arr = json.parseToJsonElement(text) as? JsonArray ?: return
             val type = arr.getOrNull(0)?.jsonPrimitive?.content ?: return
             when (type) {
