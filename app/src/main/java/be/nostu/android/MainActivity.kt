@@ -878,6 +878,8 @@ private fun NosTubeAppRoot(
                 recipientProfile = profiles[target.pubkey],
                 zapManager = app.zapManager,
                 signerManager = app.signerManager,
+                nwcUri = settings.nwcUri,
+                relayPool = app.relayPool,
                 relays = settings.relays.map { it.url },
                 resolveRelays = { app.videoRepository.resolveZapRequestRelays(target) },
                 progressFlow = app.playerManager.progress,

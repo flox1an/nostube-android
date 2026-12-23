@@ -45,6 +45,16 @@ object NostrCrypto {
         return pointMul(G, d)!!.x.to32Bytes().toHexString()
     }
 
+    /** Unhashed 32-byte x-coordinate of the ECDH shared point (NIP-04 / NIP-44). */
+    fun ecdhSharedX(privKeyHex: String, pubKeyHex: String): ByteArray {
+        val d = BigInteger(1, hexToBytes(privKeyHex))
+        require(d > BigInteger.ZERO && d < N) { "Invalid private key scalar" }
+        val pubBytes = hexToBytes(pubKeyHex)
+        require(pubBytes.size == 32) { "Invalid public key" }
+        val pub = liftX(BigInteger(1, pubBytes)) ?: error("Public key is not on secp256k1")
+        return pointMul(pub, d)!!.x.to32Bytes()
+    }
+
     fun computeEventId(event: UnsignedNostrEvent): String {
         val serialized = buildJsonArray {
             add(JsonPrimitive(0))
@@ -128,7 +138,7 @@ object NostrCrypto {
 
     fun sha256Hex(bytes: ByteArray): String = sha256(bytes).toHexString()
 
-    private fun sha256(bytes: ByteArray): ByteArray =
+    fun sha256(bytes: ByteArray): ByteArray =
         MessageDigest.getInstance("SHA-256").digest(bytes)
 
     private fun taggedHash(tag: String, msg: ByteArray): ByteArray {

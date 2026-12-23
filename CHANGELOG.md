@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Zaps can now be paid in-app through Nostr Wallet Connect (NIP-47), with NIP-44 encryption and a NIP-04 fallback. Without NWC the invoice still opens in an external Lightning wallet.
+
 ## 0.1.0
 
 - Initial Android release of NosTube.

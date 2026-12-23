@@ -30,15 +30,15 @@ data class LnurlInvoiceResponse(
 )
 
 data class ZapOutcome(
-    val bolt11: String,
-    val paidViaNwc: Boolean = false
+    val bolt11: String
 )
 
 /**
  * NIP-57 Lightning Zap manager supporting:
  * - Lightning Address (lud16) LNURL-pay resolution
  * - Signed NIP-57 kind 9734 Zap Request attachment
- * - External Lightning wallet intent (`lightning:<bolt11>`) & NWC URI parsing
+ * - External Lightning wallet intent (`lightning:<bolt11>`)
+ * - NIP-47 Nostr Wallet Connect `pay_invoice` payments
  */
 class ZapManager(
     private val okHttpClient: OkHttpClient = OkHttpClient.Builder()
@@ -47,6 +47,14 @@ class ZapManager(
         .build()
 ) {
     private val json = Json { ignoreUnknownKeys = true }
+    private val nwcClient = NwcClient()
+
+    suspend fun payInvoiceViaNwc(
+        nwcUri: String,
+        bolt11: String,
+        relayPool: RelayPool,
+        timeoutMs: Long = 20_000L
+    ): Result<String> = nwcClient.payInvoice(nwcUri, bolt11, relayPool, timeoutMs)
 
     suspend fun createZapInvoice(
         recipientProfile: ProfileMetadata,
@@ -108,7 +116,7 @@ class ZapManager(
             val bolt11 = invoiceResp.pr?.takeIf { it.isNotBlank() }
                 ?: error(invoiceResp.reason ?: "Failed to obtain Lightning invoice")
 
-            ZapOutcome(bolt11 = bolt11, paidViaNwc = false)
+            ZapOutcome(bolt11 = bolt11)
         }
     }
 

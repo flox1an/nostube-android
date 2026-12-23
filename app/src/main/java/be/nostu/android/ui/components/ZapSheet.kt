@@ -50,7 +50,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
 import be.nostu.android.core.nostr.Nip71Parser
+import be.nostu.android.core.nostr.NwcConnection
 import be.nostu.android.core.nostr.ProfileMetadata
+import be.nostu.android.core.nostr.RelayPool
 import be.nostu.android.core.nostr.SignerManager
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.core.nostr.ZapManager
@@ -68,6 +70,8 @@ fun ZapBottomSheet(
     recipientProfile: ProfileMetadata?,
     zapManager: ZapManager,
     signerManager: SignerManager,
+    nwcUri: String = "",
+    relayPool: RelayPool? = null,
     relays: List<String>,
     resolveRelays: (suspend () -> List<String>)? = null,
     /** Collected here, so the caller does not recompose with the playback position. */
@@ -251,14 +255,25 @@ fun ZapBottomSheet(
                             signerManager = signerManager,
                             timestampSeconds = if (pinToTimestamp) currentTimestampSeconds else null
                         )
-                        isLoading = false
                         res.onSuccess { outcome ->
                             generatedBolt11 = outcome.bolt11
                             onZapInvoiceCreated(outcome.bolt11, selectedAmount, targetRelays)
-                            if (zapManager.openLightningWallet(context, outcome.bolt11)) {
-                                onDismiss()
+                            val nwc = NwcConnection.parse(nwcUri)
+                            if (nwc != null && relayPool != null) {
+                                zapManager.payInvoiceViaNwc(nwcUri, outcome.bolt11, relayPool)
+                                    .onSuccess { onDismiss() }
+                                    .onFailure { t ->
+                                        isLoading = false
+                                        errorMsg = t.message ?: context.getString(R.string.zap_failed)
+                                    }
+                            } else {
+                                isLoading = false
+                                if (zapManager.openLightningWallet(context, outcome.bolt11)) {
+                                    onDismiss()
+                                }
                             }
                         }.onFailure { t ->
+                            isLoading = false
                             errorMsg = t.message ?: context.getString(R.string.zap_failed)
                         }
                     }
