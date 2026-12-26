@@ -6,9 +6,16 @@ import be.nostu.android.core.nostr.BlossomDeleteClient
 import be.nostu.android.core.nostr.BlossomDeleteOutcome
 import be.nostu.android.core.nostr.BlossomServerConfig
 import be.nostu.android.core.nostr.BrowseSource
+import be.nostu.android.core.nostr.CommunityAction
 import be.nostu.android.core.nostr.ContentSafety
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
 import be.nostu.android.core.nostr.EngagementAggregator
+import be.nostu.android.core.nostr.LiveStreamStore
+import be.nostu.android.core.nostr.MuteListParser
+import be.nostu.android.core.nostr.MuteListSnapshot
+import be.nostu.android.core.nostr.OutboxRouter
+import be.nostu.android.core.nostr.OutgoingDeliveryManager
+import be.nostu.android.core.nostr.buildChannelLiveFilters
 import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.Nip71Parser
 import be.nostu.android.core.nostr.NostrEvent
@@ -49,6 +56,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -111,7 +119,8 @@ class VideoRepository(
     private val db: NosTubeDatabase,
     private val relayPool: RelayPool,
     private val signerManager: SignerManager,
-    private val preferences: AppPreferences? = null
+    private val preferences: AppPreferences? = null,
+    private val deliveryManager: OutgoingDeliveryManager? = null
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val json = Json { ignoreUnknownKeys = true }
@@ -163,19 +172,48 @@ class VideoRepository(
     private val _relaySetsLoading = MutableStateFlow(false)
     val relaySetsLoading: StateFlow<Boolean> = _relaySetsLoading.asStateFlow()
 
-    // NIP-51 Mute List (kind 10000) for the signed-in user
+    // NIP-51 Mute List (kind 10000) for the signed-in user (public + decrypted private entries)
+    private val _muteList = MutableStateFlow(MuteListSnapshot.EMPTY)
+    val muteList: StateFlow<MuteListSnapshot> = _muteList.asStateFlow()
     private val _mutedPubkeys = MutableStateFlow<Set<String>>(emptySet())
     val mutedPubkeys: StateFlow<Set<String>> = _mutedPubkeys.asStateFlow()
-    private val _mutedEventIds = MutableStateFlow<Set<String>>(emptySet())
     private var latestMuteListEvent: NostrEvent? = null
+    private var decryptedPrivateMuteCiphertext: String? = null
     private var muteListSyncJob: Job? = null
+    private var mutePrivateDecryptJob: Job? = null
     private var latestMediaFollowsEvent: NostrEvent? = null
 
-    // User's own NIP-65 (kind 10002) outbox/inbox relays
+    // User's own NIP-65 (kind 10002) outbox/inbox relays + personal private relays
+    private val _ownNip65Relays = MutableStateFlow<List<RelayConfig>>(emptyList())
+    val ownNip65Relays: StateFlow<List<RelayConfig>> = _ownNip65Relays.asStateFlow()
     private val _ownOutboxRelays = MutableStateFlow<List<String>>(emptyList())
     private val _ownInboxRelays = MutableStateFlow<List<String>>(emptyList())
+    private val _privateRelays = MutableStateFlow<List<String>>(emptyList())
     private var ownRelayListSyncedForPubkey: String? = null
     private val ownRelayListMutex = kotlinx.coroutines.sync.Mutex()
+
+    fun updatePrivateRelays(urls: List<String>) {
+        val normalized = urls.mapNotNull { OutboxRouter.normalizeRelayUrl(it, allowLocalWs = true) }.distinct()
+        val prev = _privateRelays.value
+        _privateRelays.value = normalized
+        if (normalized.isNotEmpty()) {
+            relayPool.connectEphemeralRelays(normalized)
+        }
+        if (normalized != prev) {
+            signerManager.account.value.pubkeyHex?.let { syncMuteListFromRelays(it) }
+        }
+    }
+
+    fun syncOwnRelayList(pubkey: String) {
+        scope.launch { ensureOwnRelayListSynced(pubkey) }
+    }
+
+    fun clearOwnRelayList() {
+        ownRelayListSyncedForPubkey = null
+        _ownNip65Relays.value = emptyList()
+        _ownOutboxRelays.value = emptyList()
+        _ownInboxRelays.value = emptyList()
+    }
 
     // User's own NIP-25 likes (event IDs & addressable coordinates) for persistent red hearts
     private val _likedVideoKeys = MutableStateFlow<Set<String>>(emptySet())
@@ -193,6 +231,34 @@ class VideoRepository(
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
+    private val liveStreamStore = LiveStreamStore()
+    private val _liveStreams = MutableStateFlow<List<VideoItem>>(emptyList())
+    val liveStreams: StateFlow<List<VideoItem>> = _liveStreams.asStateFlow()
+
+    private fun refreshActiveLiveStreams(nowSecs: Long = System.currentTimeMillis() / 1000L) {
+        val preset = _activePreset.value
+        _liveStreams.value = liveStreamStore.activeVideoItems(
+            nowSecs = nowSecs,
+            blockedPubkeys = preset.blockedPubkeys.toSet(),
+            blockedEvents = preset.blockedEvents.toSet()
+        )
+    }
+
+    private fun ingestLiveStream(event: NostrEvent, nowSecs: Long) {
+        val preset = _activePreset.value
+        val accepted = liveStreamStore.ingest(
+            event = event,
+            nowSecs = nowSecs,
+            blockedPubkeys = preset.blockedPubkeys.toSet(),
+            blockedEvents = preset.blockedEvents.toSet()
+        ) ?: return
+        refreshActiveLiveStreams(nowSecs)
+        enqueueProfileFetch(accepted.hostPubkey)
+        if (accepted.publisherPubkey != accepted.hostPubkey) {
+            enqueueProfileFetch(accepted.publisherPubkey)
+        }
+    }
 
     // Cached NIP-65 author relay lists (pubkey -> AuthorRelayList) with TTL
     private val authorRelayListCache = ConcurrentHashMap<String, AuthorRelayList>()
@@ -393,55 +459,104 @@ class VideoRepository(
         }
     }
 
-    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    fun observeHomeVideos(hideNsfw: Boolean = true): Flow<List<VideoItem>> =
-        _activeBrowseSource.flatMapLatest { source ->
-            val rawFlow: Flow<List<VideoItem>> = if (source != null) {
-                _browseLongVideos
-            } else {
-                db.videoDao().observeLongVideos(180).conflate().map { list -> list.map { it.toDomain() } }
+    fun observeChannelLiveStream(pubkey: String): Flow<VideoItem?> =
+        combine(
+            _liveStreams,
+            _activePreset,
+            _muteList
+        ) { _, preset, mutes ->
+            liveStreamStore.liveStreamForHost(
+                hostPubkey = pubkey,
+                nowSecs = System.currentTimeMillis() / 1000L,
+                blockedPubkeys = preset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() } + mutes.allPubkeys,
+                blockedEvents = preset.blockedEvents.mapTo(HashSet()) { it.lowercase() } + mutes.allEventIds
+            )?.takeUnless { mutes.isVideoMuted(it) }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
+
+    fun fetchChannelLive(pubkey: String) {
+        val filters = buildChannelLiveFilters(pubkey, System.currentTimeMillis() / 1000L)
+        if (filters.isEmpty()) return
+        scope.launch {
+            val authorRelays = resolveAuthorRelaysBatch(listOf(pubkey))[pubkey]?.outboxRelays.orEmpty()
+            val targetRelays = (relayPool.configuredReadRelayUrls() + authorRelays).distinct()
+            if (authorRelays.isNotEmpty()) {
+                relayPool.connectEphemeralRelays(authorRelays)
             }
-            combine(
-                rawFlow,
-                _activePreset,
-                _mutedPubkeys,
-                _mutedEventIds,
-                _videoEngagement
-            ) { items, preset, mutedPks, mutedIds, engagementMap ->
-                val blockedAuthors = preset.blockedPubkeys.toSet() + mutedPks
-                val blockedEvents = preset.blockedEvents.toSet() + mutedIds
-                val nsfwAuthors = preset.nsfwPubkeys.toSet()
-                deduplicateAddressable(items)
-                    .filter { it.pubkey !in blockedAuthors && it.id !in blockedEvents }
-                    .filter { !hideNsfw || (it.contentWarning == null && it.pubkey !in nsfwAuthors) }
-                    .map { applyEngagement(it, engagementMap[it.id]) }
-            }.flowOn(Dispatchers.Default)
+            relayPool.subscribe(
+                filters = filters,
+                relayUrls = targetRelays.ifEmpty { null },
+                closeOnEose = true,
+                eoseTimeoutMs = 4_500L
+            ).collect { (_, event) ->
+                if (event.kind == NostrKinds.LIVE_EVENT) {
+                    ingestLiveStream(event, System.currentTimeMillis() / 1000L)
+                }
+            }
         }
+    }
+
+    fun observeLiveStreams(hideNsfw: Boolean = true): Flow<List<VideoItem>> =
+        combine(
+            _liveStreams,
+            _activePreset,
+            _muteList
+        ) { streams, preset, mutes ->
+            val blockedAuthors = preset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() }
+            val blockedEvents = preset.blockedEvents.mapTo(HashSet()) { it.lowercase() }
+            val nsfwAuthors = preset.nsfwPubkeys.mapTo(HashSet()) { it.lowercase() }
+            streams
+                .filter {
+                    it.pubkey.lowercase() !in blockedAuthors &&
+                        it.creatorPubkey.lowercase() !in blockedAuthors &&
+                        it.id.lowercase() !in blockedEvents &&
+                        !mutes.isVideoMuted(it)
+                }
+                .filter {
+                    !hideNsfw || (
+                        it.contentWarning == null &&
+                            it.pubkey.lowercase() !in nsfwAuthors &&
+                            it.creatorPubkey.lowercase() !in nsfwAuthors
+                        )
+                }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    fun observeShorts(hideNsfw: Boolean = true): Flow<List<VideoItem>> =
+    private fun observeFilteredFeed(
+        browseFlow: StateFlow<List<VideoItem>>,
+        localFlow: () -> Flow<List<VideoEntity>>,
+        hideNsfw: Boolean
+    ): Flow<List<VideoItem>> =
         _activeBrowseSource.flatMapLatest { source ->
             val rawFlow: Flow<List<VideoItem>> = if (source != null) {
-                _browseShorts
+                browseFlow
             } else {
-                db.videoDao().observeShorts(120).conflate().map { list -> list.map { it.toDomain() } }
+                localFlow().conflate().map { list -> list.map { it.toDomain() } }
             }
             combine(
                 rawFlow,
                 _activePreset,
-                _mutedPubkeys,
-                _mutedEventIds,
+                _muteList,
                 _videoEngagement
-            ) { items, preset, mutedPks, mutedIds, engagementMap ->
-                val blockedAuthors = preset.blockedPubkeys.toSet() + mutedPks
-                val blockedEvents = preset.blockedEvents.toSet() + mutedIds
-                val nsfwAuthors = preset.nsfwPubkeys.toSet()
+            ) { items, preset, mutes, engagementMap ->
+                val blockedAuthors = preset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() }
+                val blockedEvents = preset.blockedEvents.mapTo(HashSet()) { it.lowercase() }
+                val nsfwAuthors = preset.nsfwPubkeys.mapTo(HashSet()) { it.lowercase() }
                 deduplicateAddressable(items)
-                    .filter { it.pubkey !in blockedAuthors && it.id !in blockedEvents }
-                    .filter { !hideNsfw || (it.contentWarning == null && it.pubkey !in nsfwAuthors) }
+                    .filter {
+                        it.pubkey.lowercase() !in blockedAuthors &&
+                            it.id.lowercase() !in blockedEvents &&
+                            !mutes.isVideoMuted(it)
+                    }
+                    .filter { !hideNsfw || (it.contentWarning == null && it.pubkey.lowercase() !in nsfwAuthors) }
                     .map { applyEngagement(it, engagementMap[it.id]) }
-            }.flowOn(Dispatchers.Default)
+            }.distinctUntilChanged().flowOn(Dispatchers.Default)
         }
+
+    fun observeHomeVideos(hideNsfw: Boolean = true): Flow<List<VideoItem>> =
+        observeFilteredFeed(_browseLongVideos, { db.videoDao().observeLongVideos(180) }, hideNsfw)
+
+    fun observeShorts(hideNsfw: Boolean = true): Flow<List<VideoItem>> =
+        observeFilteredFeed(_browseShorts, { db.videoDao().observeShorts(120) }, hideNsfw)
 
     private fun applyEngagement(video: VideoItem, engagement: VideoEngagement?): VideoItem {
         if (engagement == null) return video
@@ -475,10 +590,21 @@ class VideoRepository(
 
     fun observeVideosByAuthors(pubkeys: List<String>): Flow<List<VideoItem>> =
         if (pubkeys.isEmpty()) MutableStateFlow(emptyList())
-        else db.videoDao().observeByAuthors(pubkeys)
-            .conflate()
-            .map { list -> deduplicateAddressable(list.map { it.toDomain() }) }
-            .flowOn(Dispatchers.Default)
+        else combine(
+            db.videoDao().observeByAuthors(pubkeys)
+                .conflate()
+                .map { list -> deduplicateAddressable(list.map { it.toDomain() }) },
+            _activePreset,
+            _muteList
+        ) { items, preset, mutes ->
+            val blockedAuthors = preset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() }
+            val blockedEvents = preset.blockedEvents.mapTo(HashSet()) { it.lowercase() }
+            items.filter {
+                it.pubkey.lowercase() !in blockedAuthors &&
+                    it.id.lowercase() !in blockedEvents &&
+                    !mutes.isVideoMuted(it)
+            }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     fun observeVideoById(videoId: String): Flow<VideoItem?> =
         db.videoDao().observeById(videoId).map { it?.toDomain() }
@@ -511,10 +637,14 @@ class VideoRepository(
         db.playlistDao().observePlaylists()
 
     fun searchLocalVideos(query: String): Flow<List<VideoItem>> =
-        db.videoDao().searchLocal(query)
-            .conflate()
-            .map { list -> list.map { it.toDomain() } }
-            .flowOn(Dispatchers.Default)
+        combine(
+            db.videoDao().searchLocal(query)
+                .conflate()
+                .map { list -> list.map { it.toDomain() } },
+            _muteList
+        ) { items, mutes ->
+            items.filter { !mutes.isVideoMuted(it) }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     /** Fetches Nostube's curator preset (kind 30078, d="nostube-presets") for moderation & NSFW lists. */
     fun fetchDefaultPreset(presetPubkey: String = ContentSafety.DEFAULT_PRESET_PUBKEY) {
@@ -533,6 +663,7 @@ class VideoRepository(
                         json.decodeFromString<NostubePresetContent>(event.content)
                     }.onSuccess { parsed ->
                         _activePreset.value = parsed
+                        refreshActiveLiveStreams()
                     }
                 }
         }
@@ -545,6 +676,8 @@ class VideoRepository(
         feedSubscriptionJob = scope.launch {
             _isRefreshing.value = true
             relayPool.ensureRelaysConnected(DefaultNosTubeConfig.METADATA_RELAYS)
+            val nowSecs = System.currentTimeMillis() / 1000L
+            refreshActiveLiveStreams(nowSecs)
             val filters = withDeletionFilters(listOf(
                 NostrFilter(
                     kinds = listOf(NostrKinds.VIDEO_HORIZONTAL, NostrKinds.VIDEO_HORIZONTAL_LEGACY),
@@ -553,6 +686,11 @@ class VideoRepository(
                 NostrFilter(
                     kinds = listOf(NostrKinds.VIDEO_VERTICAL, NostrKinds.VIDEO_VERTICAL_LEGACY),
                     limit = 60
+                ),
+                NostrFilter(
+                    kinds = listOf(NostrKinds.LIVE_EVENT),
+                    since = nowSecs - 24 * 3600L,
+                    limit = 300
                 )
             ))
             // Stop spinner once relays finish their initial EOSE (or the subscription timeout passes).
@@ -564,6 +702,10 @@ class VideoRepository(
             ).collect { (relayUrl, event) ->
                 if (event.kind == NostrKinds.DELETION) {
                     processDeletionEvent(event)
+                    return@collect
+                }
+                if (event.kind == NostrKinds.LIVE_EVENT) {
+                    ingestLiveStream(event, System.currentTimeMillis() / 1000L)
                     return@collect
                 }
                 val preset = _activePreset.value
@@ -858,8 +1000,19 @@ class VideoRepository(
         }
     }
 
-    fun observeChannelExtras(pubkey: String): StateFlow<ChannelExtras> =
-        channelExtrasMap.computeIfAbsent(pubkey) { MutableStateFlow(ChannelExtras()) }.asStateFlow()
+    fun observeChannelExtras(pubkey: String): Flow<ChannelExtras> =
+        combine(
+            channelExtrasMap.computeIfAbsent(pubkey) { MutableStateFlow(ChannelExtras()) },
+            _muteList
+        ) { extras, mutes ->
+            if (mutes.isEmpty) extras
+            else extras.copy(
+                likedVideos = extras.likedVideos.filterNot { mutes.isVideoMuted(it) },
+                playlists = extras.playlists.map { pl ->
+                    pl.copy(videos = pl.videos.filterNot { mutes.isVideoMuted(it) })
+                }
+            )
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     fun observeAuthorLoading(pubkey: String): StateFlow<Boolean> =
         authorLoadingMap.computeIfAbsent(pubkey) { MutableStateFlow(false) }.asStateFlow()
@@ -884,10 +1037,18 @@ class VideoRepository(
         loading.value = true
         scope.launch {
             try {
+                val authorRelays = resolveAuthorRelaysBatch(listOf(pubkey))[pubkey]
+                val targets = OutboxRouter.authorContentRelays(authorRelays, relayPool.configuredReadRelayUrls())
+                if (targets.isNotEmpty()) relayPool.connectEphemeralRelays(targets)
                 val filters = withDeletionFilters(listOf(
                     NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 60)
                 ))
-                relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4000L)
+                relayPool.subscribe(
+                    filters = filters,
+                    relayUrls = targets.ifEmpty { null },
+                    closeOnEose = true,
+                    eoseTimeoutMs = 4000L
+                )
                     .collect { (relayUrl, event) ->
                         if (event.kind == NostrKinds.DELETION) {
                             processDeletionEvent(event)
@@ -905,6 +1066,7 @@ class VideoRepository(
 
     /** Fetches videos, playlists, likes, following & profile for a creator channel with 5-minute TTL cache. */
     fun fetchChannel(pubkey: String, force: Boolean = false) {
+        fetchChannelLive(pubkey)
         val now = System.currentTimeMillis()
         val last = channelFetchedAt[pubkey] ?: 0L
         if (!force && now - last < 5 * 60 * 1000L) {
@@ -927,13 +1089,21 @@ class VideoRepository(
             NostrKinds.VIDEO_VERTICAL_LEGACY
         )
 
-        // 1. Author's own videos & shorts (batched via enqueueVideoUpsert to prevent Room invalidation storms)
+        // 1. Author's own videos & shorts (NIP-65 outbox relays + configured read relays)
         scope.launch {
             try {
+                val authorRelays = resolveAuthorRelaysBatch(listOf(pubkey))[pubkey]
+                val targets = OutboxRouter.authorContentRelays(authorRelays, relayPool.configuredReadRelayUrls())
+                if (targets.isNotEmpty()) relayPool.connectEphemeralRelays(targets)
                 val filters = withDeletionFilters(listOf(
                     NostrFilter(authors = listOf(pubkey), kinds = videoKinds, limit = 80)
                 ))
-                relayPool.subscribe(filters = filters, closeOnEose = true, eoseTimeoutMs = 4500L)
+                relayPool.subscribe(
+                    filters = filters,
+                    relayUrls = targets.ifEmpty { null },
+                    closeOnEose = true,
+                    eoseTimeoutMs = 4500L
+                )
                     .collect { (relayUrl, event) ->
                         if (event.kind == NostrKinds.DELETION) {
                             processDeletionEvent(event)
@@ -1484,10 +1654,9 @@ class VideoRepository(
         }
     }
 
-    /** Streams NIP-22 (kind 1111) and legacy kind 1 comments (including threaded replies) for a given video. */
+    /** Streams NIP-22 (kind 1111) and legacy kind 1 comments (including threaded replies) for a given video, filtered by mute list. */
     fun observeComments(video: VideoItem): Flow<List<VideoComment>> {
-        val state = MutableStateFlow<List<VideoComment>>(emptyList())
-        scope.launch {
+        val rawComments = kotlinx.coroutines.flow.callbackFlow {
             val map = LinkedHashMap<String, VideoComment>()
             val videoCoord = video.dTag?.let { "${video.kind}:${video.pubkey}:$it" }
             val filters = buildList {
@@ -1498,24 +1667,41 @@ class VideoRepository(
                     add(NostrFilter(kinds = listOf(NostrKinds.COMMENT), rootATags = listOf(coord), limit = 100))
                 }
             }
-            relayPool.subscribe(filters = filters, closeOnEose = false).collect { (_, event) ->
-                if (event.content.isNotBlank()) {
-                    val replyToId = extractReplyToId(event, video.id)
-                    val comment = VideoComment(
-                        id = event.id,
-                        pubkey = event.pubkey,
-                        content = event.content.trim(),
-                        createdAt = event.createdAt,
-                        replyToId = replyToId
-                    )
-                    map[event.id] = comment
-                    state.value = map.values.sortedByDescending { it.createdAt }
-                    enqueueProfileFetch(event.pubkey)
-                    Nip19.extractMentionedPubkeys(comment.content).forEach { enqueueProfileFetch(it) }
+            trySend(emptyList())
+            val job = launch(Dispatchers.IO) {
+                val authorRelays = resolveAuthorRelaysBatch(listOf(video.creatorPubkey))[video.creatorPubkey]
+                val targetRelays = OutboxRouter.commentReadRelays(
+                    video = video,
+                    authorRelays = authorRelays,
+                    configuredReadRelays = relayPool.configuredReadRelayUrls()
+                )
+                if (targetRelays.isNotEmpty()) relayPool.connectEphemeralRelays(targetRelays)
+                relayPool.subscribe(
+                    filters = filters,
+                    relayUrls = targetRelays.ifEmpty { null },
+                    closeOnEose = false
+                ).collect { (_, event) ->
+                    if (event.content.isNotBlank()) {
+                        val replyToId = extractReplyToId(event, video.id)
+                        val comment = VideoComment(
+                            id = event.id,
+                            pubkey = event.pubkey,
+                            content = event.content.trim(),
+                            createdAt = event.createdAt,
+                            replyToId = replyToId
+                        )
+                        map[event.id] = comment
+                        trySend(map.values.sortedByDescending { it.createdAt })
+                        enqueueProfileFetch(event.pubkey)
+                        Nip19.extractMentionedPubkeys(comment.content).forEach { enqueueProfileFetch(it) }
+                    }
                 }
             }
+            awaitClose { job.cancel() }
         }
-        return state.asStateFlow()
+        return combine(rawComments, _muteList) { comments, mutes ->
+            if (mutes.isEmpty) comments else comments.filterNot { mutes.isCommentMuted(it) }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
     }
 
     private fun extractReplyToId(event: NostrEvent, rootVideoId: String): String? {
@@ -1565,16 +1751,49 @@ class VideoRepository(
                 add(listOf("p", pk))
             }
         }
-        val signed = signerManager.signEvent(
-            UnsignedNostrEvent(
-                pubkey = acct.pubkeyHex,
-                kind = NostrKinds.COMMENT,
-                tags = tags,
-                content = text.trim()
-            )
-        ) ?: error("Signing comment failed")
-        relayPool.publish(signed)
-        signed
+        val unsigned = UnsignedNostrEvent(
+            pubkey = acct.pubkeyHex,
+            kind = NostrKinds.COMMENT,
+            tags = tags,
+            content = text.trim()
+        )
+        ensureOwnRelayListSynced(acct.pubkeyHex)
+        val taggedAuthors = buildList {
+            add(video.creatorPubkey)
+            replyTo?.pubkey?.let { add(it) }
+            addAll(mentionedPubkeys)
+        }.distinct()
+        val resolvedByPubkey = resolveAuthorRelaysBatch(taggedAuthors)
+        val targets = OutboxRouter.commentPublishRelays(
+            video = video,
+            videoAuthorRelays = resolvedByPubkey[video.creatorPubkey],
+            replyToAuthorRelays = replyTo?.pubkey?.let { resolvedByPubkey[it] },
+            mentionedAuthorsRelays = mentionedPubkeys.mapNotNull { resolvedByPubkey[it] },
+            ownOutboxRelays = _ownOutboxRelays.value,
+            configuredWriteRelays = relayPool.configuredWriteRelayUrls(),
+            privateRelays = _privateRelays.value
+        )
+        val opKey = "comment:${videoCoord ?: video.id}"
+        if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = opKey,
+                action = CommunityAction.COMMENT,
+                unsignedEvent = unsigned,
+                targetRelays = targets
+            ).getOrThrow()
+        } else {
+            val signed = signerManager.signEvent(unsigned) ?: error("Signing comment failed")
+            if (targets.isNotEmpty()) {
+                relayPool.connectEphemeralRelays(targets)
+                kotlinx.coroutines.withTimeoutOrNull(2_000L) {
+                    relayPool.relayStates.first { states ->
+                        targets.any { states[relayPool.normalizeRelayUrl(it)] == RelayConnectionState.CONNECTED }
+                    }
+                }
+            }
+            check(relayPool.publish(signed, targetRelays = targets.ifEmpty { null }) > 0) { "No relay is connected" }
+            signed
+        }
     }
 
     /** Attempts to resolve a Nostr content entity (`nevent`, `naddr`, `note`) into a playable [VideoItem]. */
@@ -1605,10 +1824,17 @@ class VideoRepository(
                 found
             }
             is NostrEntity.Address -> {
-                if (entity.kind !in videoKinds) return null
+                val isLiveKind = entity.kind == NostrKinds.LIVE_EVENT
+                if (entity.kind !in videoKinds && !isLiveKind) return null
                 val hints = entity.relays.mapNotNull { RelayBrowsing.normalizeBrowseRelay(it).getOrNull() }
-                if (hints.isNotEmpty()) relayPool.connectEphemeralRelays(hints)
-                val targetRelays = (hints + relayPool.configuredReadRelayUrls()).distinct().take(8)
+                val authorRelays = resolveAuthorRelaysBatch(listOf(entity.pubkey))[entity.pubkey]
+                val targetRelays = OutboxRouter.authorContentRelays(
+                    authorRelays = authorRelays,
+                    configuredReadRelays = relayPool.configuredReadRelayUrls(),
+                    hintRelays = hints,
+                    maxRelays = 8
+                )
+                if (targetRelays.isNotEmpty()) relayPool.connectEphemeralRelays(targetRelays)
                 var found: VideoItem? = null
                 relayPool.subscribe(
                     filters = listOf(
@@ -1624,7 +1850,13 @@ class VideoRepository(
                     eoseTimeoutMs = 3500L
                 ).collect { (relayUrl, ev) ->
                     if (found == null || ev.createdAt > found!!.createdAt) {
-                        found = Nip71Parser.parseVideoEvent(ev, relayUrl, blossomFallbackUrls)
+                        found = if (isLiveKind) {
+                            val nowSecs = System.currentTimeMillis() / 1000L
+                            ingestLiveStream(ev, nowSecs)
+                            be.nostu.android.core.nostr.parseLiveStream(ev, nowSecs)?.toVideoItem(nowSecs)
+                        } else {
+                            Nip71Parser.parseVideoEvent(ev, relayUrl, blossomFallbackUrls)
+                        }
                     }
                 }
                 found
@@ -1669,23 +1901,10 @@ class VideoRepository(
                     if (latestList == null || ev.createdAt >= latestList!!.createdAt) latestList = ev
                 }
             }
-            val outbox = mutableListOf<String>()
-            val inbox = mutableListOf<String>()
-            latestList?.tags?.forEach { tag ->
-                if (tag.size >= 2 && tag[0] == "r") {
-                    val normalized = RelayBrowsing.normalizeBrowseRelay(tag[1]).getOrNull() ?: return@forEach
-                    when (tag.getOrNull(2)?.lowercase()) {
-                        "write" -> outbox.add(normalized)
-                        "read" -> inbox.add(normalized)
-                        else -> {
-                            outbox.add(normalized)
-                            inbox.add(normalized)
-                        }
-                    }
-                }
-            }
-            _ownOutboxRelays.value = outbox.distinct()
-            _ownInboxRelays.value = inbox.distinct()
+            val configs = OutboxRouter.parseNip65RelayConfigs(latestList)
+            _ownNip65Relays.value = configs
+            _ownOutboxRelays.value = configs.filter { it.write }.map { it.url }.distinct()
+            _ownInboxRelays.value = configs.filter { it.read }.map { it.url }.distinct()
             val allOwn = (_ownOutboxRelays.value + _ownInboxRelays.value).distinct()
             if (allOwn.isNotEmpty()) {
                 relayPool.connectEphemeralRelays(allOwn)
@@ -1697,7 +1916,72 @@ class VideoRepository(
     }
 
     private fun outboxPublishRelays(): List<String> =
-        (relayPool.configuredWriteRelayUrls() + _ownOutboxRelays.value).distinct()
+        OutboxRouter.ownPublishRelays(
+            ownOutboxRelays = _ownOutboxRelays.value,
+            configuredWriteRelays = relayPool.configuredWriteRelayUrls(),
+            privateRelays = _privateRelays.value
+        )
+
+    /**
+     * Publishes an updated NIP-65 Relay List Metadata event (`kind 10002`) with explicit Inbox (`read`)
+     * and Outbox (`write`) markers, keeping private/local relays strictly out of the public event.
+     */
+    suspend fun publishOwnNip65RelayList(relays: List<RelayConfig>): Result<List<RelayConfig>> = runCatching {
+        val acct = signerManager.account.value
+        val pubkey = acct.pubkeyHex
+        check(pubkey != null && acct.canSign) { "Sign in to publish your NIP-65 relay list" }
+
+        val tags = OutboxRouter.buildNip65Tags(relays)
+        require(tags.isNotEmpty()) { "Add at least one public Inbox or Outbox relay" }
+
+        val unsigned = UnsignedNostrEvent(
+            pubkey = pubkey,
+            kind = NostrKinds.RELAY_LIST,
+            tags = tags,
+            content = ""
+        )
+        val previewConfigs = OutboxRouter.parseNip65RelayConfigs(
+            NostrEvent("", pubkey, 0L, NostrKinds.RELAY_LIST, tags, "", "")
+        )
+        val previousOutbox = _ownOutboxRelays.value
+        val nextOutbox = previewConfigs.filter { it.write }.map { it.url }.distinct()
+        val nextInbox = previewConfigs.filter { it.read }.map { it.url }.distinct()
+        val targets = OutboxRouter.ownPublishRelays(
+            ownOutboxRelays = (nextOutbox + previousOutbox).distinct(),
+            configuredWriteRelays = relayPool.configuredWriteRelayUrls(),
+            privateRelays = _privateRelays.value,
+            extraRelays = (nextInbox + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        )
+        val applyConfirmed: suspend (NostrEvent) -> Unit = { signed ->
+            val confirmedConfigs = OutboxRouter.parseNip65RelayConfigs(signed)
+            _ownNip65Relays.value = confirmedConfigs
+            _ownOutboxRelays.value = confirmedConfigs.filter { it.write }.map { it.url }.distinct()
+            _ownInboxRelays.value = confirmedConfigs.filter { it.read }.map { it.url }.distinct()
+            ownRelayListSyncedForPubkey = pubkey
+            authorRelayListCache[pubkey] = EngagementAggregator.parseNip65RelayList(pubkey, signed)
+        }
+        val signed = if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = "relays:$pubkey",
+                action = CommunityAction.RELAY_LIST,
+                unsignedEvent = unsigned,
+                targetRelays = targets,
+                onConfirmed = applyConfirmed
+            ).getOrThrow()
+        } else {
+            val s = signerManager.signEvent(unsigned) ?: error("Signing NIP-65 relay list failed")
+            relayPool.connectEphemeralRelays(targets)
+            kotlinx.coroutines.withTimeoutOrNull(3_000L) {
+                relayPool.relayStates.first { states ->
+                    targets.any { states[relayPool.normalizeRelayUrl(it)] == RelayConnectionState.CONNECTED }
+                }
+            }
+            check(relayPool.publish(s, targetRelays = targets) > 0) { "No relay is connected" }
+            applyConfirmed(s)
+            s
+        }
+        OutboxRouter.parseNip65RelayConfigs(signed)
+    }
 
     /**
      * Replaces the configured relays with the signed-in user's own NIP-65 list (kind 10002). The list is
@@ -1893,14 +2177,12 @@ class VideoRepository(
             add(listOf("k", video.kind.toString()))
             coord?.let { add(listOf("a", it)) }
         }
-        val signed = signerManager.signEvent(
-            UnsignedNostrEvent(
-                pubkey = acct.pubkeyHex,
-                kind = NostrKinds.REACTION,
-                tags = tags,
-                content = emoji
-            )
-        ) ?: error("Signing reaction failed")
+        val unsigned = UnsignedNostrEvent(
+            pubkey = acct.pubkeyHex,
+            kind = NostrKinds.REACTION,
+            tags = tags,
+            content = emoji
+        )
         ensureOwnRelayListSynced(acct.pubkeyHex)
         val recipientRelays = resolveAuthorRelaysBatch(listOf(video.pubkey))[video.pubkey]
         val targets = EngagementAggregator.reactionPublishRelays(
@@ -1909,18 +2191,32 @@ class VideoRepository(
             senderOutboxRelays = _ownOutboxRelays.value,
             configuredWriteRelays = relayPool.configuredWriteRelayUrls()
         )
-        if (targets.isNotEmpty()) {
-            relayPool.connectEphemeralRelays(targets)
-            relayPool.publish(signed, targetRelays = targets)
-        } else {
-            relayPool.publish(signed)
+        val onConfirmed: suspend (NostrEvent) -> Unit = {
+            if (recordReactionInCache(video.id, acct.pubkeyHex)) {
+                publishEngagementSnapshot(setOf(video.id), persistToDb = true)
+            } else {
+                db.videoDao().incrementReactions(video.id)
+            }
         }
-        if (recordReactionInCache(video.id, acct.pubkeyHex)) {
-            publishEngagementSnapshot(setOf(video.id), persistToDb = true)
+        if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = "react:${coord ?: video.id}",
+                action = CommunityAction.REACTION,
+                unsignedEvent = unsigned,
+                targetRelays = targets.ifEmpty { outboxPublishRelays() },
+                onConfirmed = onConfirmed
+            ).getOrThrow()
         } else {
-            db.videoDao().incrementReactions(video.id)
+            val signed = signerManager.signEvent(unsigned) ?: error("Signing reaction failed")
+            if (targets.isNotEmpty()) {
+                relayPool.connectEphemeralRelays(targets)
+                relayPool.publish(signed, targetRelays = targets)
+            } else {
+                relayPool.publish(signed)
+            }
+            onConfirmed(signed)
+            signed
         }
-        signed
     }
 
     suspend fun publishVideoEvent(
@@ -1973,7 +2269,10 @@ class VideoRepository(
             )
         ) ?: error("Signing video event failed")
 
-        val responses = relayPool.publishAndAwait(signed)
+        ensureOwnRelayListSynced(acct.pubkeyHex)
+        val publishTargets = outboxPublishRelays()
+        if (publishTargets.isNotEmpty()) relayPool.connectEphemeralRelays(publishTargets)
+        val responses = relayPool.publishAndAwait(signed, targetRelays = publishTargets.ifEmpty { null })
         val parsed = Nip71Parser.parseVideoEvent(signed, null, blossomFallbackUrls)
             ?: error("Published event could not be parsed")
         db.videoDao().upsert(parsed.toEntity())
@@ -1986,7 +2285,14 @@ class VideoRepository(
         onConfirmed: (String) -> Unit = {}
     ): Result<PublishedVideo> = runCatching {
         val signed = signerManager.signEvent(unsigned) ?: error("Signing video event failed")
-        val responses = relayPool.publishAndAwait(signed, onConfirmed = onConfirmed)
+        ensureOwnRelayListSynced(signed.pubkey)
+        val publishTargets = outboxPublishRelays()
+        if (publishTargets.isNotEmpty()) relayPool.connectEphemeralRelays(publishTargets)
+        val responses = relayPool.publishAndAwait(
+            signed,
+            targetRelays = publishTargets.ifEmpty { null },
+            onConfirmed = onConfirmed
+        )
         val parsed = Nip71Parser.parseVideoEvent(signed, null, blossomFallbackUrls)
             ?: error("Published event could not be parsed")
         db.videoDao().upsert(parsed.toEntity())
@@ -2016,22 +2322,35 @@ class VideoRepository(
         require(video.kind == NostrKinds.VIDEO_HORIZONTAL || video.kind == NostrKinds.VIDEO_VERTICAL) {
             "Not an addressable video event"
         }
-        val signed = signerManager.signEvent(
-            UnsignedNostrEvent(
-                pubkey = pubkey,
-                createdAt = maxOf(System.currentTimeMillis() / 1000L, video.createdAt + 1),
-                kind = NostrKinds.DELETION,
-                tags = listOf(
-                    listOf("e", video.id),
-                    listOf("a", "${video.kind}:$pubkey:$dTag"),
-                    listOf("k", video.kind.toString())
-                ),
-                content = ""
-            )
-        ) ?: error("Signing the deletion request failed")
-        val sent = relayPool.publish(signed)
-        check(sent > 0) { "No relay is connected" }
-        db.videoDao().deleteById(video.id)
+        val unsigned = UnsignedNostrEvent(
+            pubkey = pubkey,
+            createdAt = maxOf(System.currentTimeMillis() / 1000L, video.createdAt + 1),
+            kind = NostrKinds.DELETION,
+            tags = listOf(
+                listOf("e", video.id),
+                listOf("a", "${video.kind}:$pubkey:$dTag"),
+                listOf("k", video.kind.toString())
+            ),
+            content = ""
+        )
+        ensureOwnRelayListSynced(pubkey)
+        val deleteTargets = outboxPublishRelays()
+        val sent = if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = "delete:${video.kind}:$pubkey:$dTag",
+                action = CommunityAction.DELETION,
+                unsignedEvent = unsigned,
+                targetRelays = deleteTargets,
+                onConfirmed = { db.videoDao().deleteById(video.id) }
+            ).getOrThrow()
+            1
+        } else {
+            val signed = signerManager.signEvent(unsigned) ?: error("Signing the deletion request failed")
+            val count = relayPool.publish(signed, targetRelays = deleteTargets.ifEmpty { null })
+            check(count > 0) { "No relay is connected" }
+            db.videoDao().deleteById(video.id)
+            count
+        }
 
         var deleted = 0
         var refused = 0
@@ -2102,51 +2421,114 @@ class VideoRepository(
             }
             val nowSec = System.currentTimeMillis() / 1000L
             val createdAt = maxOf(nowSec, (existing?.createdAt ?: 0L) + 1L)
-            val signed = signerManager.signEvent(
-                UnsignedNostrEvent(
-                    pubkey = acct.pubkeyHex,
-                    createdAt = createdAt,
-                    kind = NostrKinds.MEDIA_FOLLOWS,
-                    tags = nextTags,
-                    content = existing?.content.orEmpty()
-                )
+            val unsigned = UnsignedNostrEvent(
+                pubkey = acct.pubkeyHex,
+                createdAt = createdAt,
+                kind = NostrKinds.MEDIA_FOLLOWS,
+                tags = nextTags,
+                content = existing?.content.orEmpty()
             )
-            if (signed != null) {
-                latestMediaFollowsEvent = signed
-                relayPool.publish(signed)
+            ensureOwnRelayListSynced(acct.pubkeyHex)
+            val targets = OutboxRouter.ownPublishRelays(
+                ownOutboxRelays = _ownOutboxRelays.value,
+                configuredWriteRelays = relayPool.configuredWriteRelayUrls(),
+                privateRelays = _privateRelays.value,
+                extraRelays = DefaultNosTubeConfig.METADATA_RELAYS
+            )
+            if (deliveryManager != null) {
+                deliveryManager.dispatch(
+                    key = "follow:${acct.pubkeyHex}",
+                    action = CommunityAction.FOLLOW_SET,
+                    unsignedEvent = unsigned,
+                    targetRelays = targets,
+                    onConfirmed = { latestMediaFollowsEvent = it }
+                )
+            } else {
+                val signed = signerManager.signEvent(unsigned)
+                if (signed != null) {
+                    latestMediaFollowsEvent = signed
+                    if (targets.isNotEmpty()) relayPool.connectEphemeralRelays(targets)
+                    relayPool.publish(signed, targetRelays = targets.ifEmpty { null })
+                }
             }
         }
     }
 
     /**
-     * Keeps the user's NIP-51 Mute List (kind 10000) subscribed for the session; the newest version wins.
-     * Not closed on EOSE: at startup only a few relays are connected and may hold a stale list, and the pool
-     * replays open subscriptions to relays as they connect. Also picks up mutes made in other clients.
+     * Keeps the user's NIP-51 Mute List (kind 10000) subscribed for the session across configured,
+     * metadata, and the user's own NIP-65 outbox relays; the newest version wins.
+     * Parses both public tags and encrypted private tags (`content`, NIP-44 or legacy NIP-04).
      */
     fun syncMuteListFromRelays(userPubkey: String) {
         muteListSyncJob?.cancel()
+        mutePrivateDecryptJob?.cancel()
+        val normalizedUser = userPubkey.trim().lowercase()
         muteListSyncJob = scope.launch {
             val filter = listOf(
                 NostrFilter(
-                    authors = listOf(userPubkey),
+                    authors = listOf(normalizedUser),
                     kinds = listOf(NostrKinds.MUTE_LIST),
                     limit = 5
                 )
             )
-            relayPool.subscribe(filters = filter)
-                .collect { (_, event) ->
-                    val current = latestMuteListEvent
-                    if (current == null || event.createdAt >= current.createdAt) applyMuteList(event)
+            // Ensure private relays + metadata relays are connected immediately so kind 10000 is found fast.
+            val immediateExtra = (_privateRelays.value + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+            if (immediateExtra.isNotEmpty()) relayPool.connectEphemeralRelays(immediateExtra)
+            val initialTargets = OutboxRouter.privateListRelays(
+                privateRelays = _privateRelays.value,
+                ownOutboxRelays = _ownOutboxRelays.value,
+                ownInboxRelays = _ownInboxRelays.value,
+                configuredRelays = relayPool.configuredReadRelayUrls()
+            )
+
+            // Also fetch from the user's NIP-65 outbox relays (where Primal/Damus/Amethyst publish kind 10000).
+            launch {
+                ensureOwnRelayListSynced(normalizedUser)
+                val extraRelays = outboxPublishRelays()
+                    .map { relayPool.normalizeRelayUrl(it) }
+                    .filter { it !in initialTargets }
+                    .distinct()
+                if (extraRelays.isNotEmpty()) {
+                    relayPool.connectEphemeralRelays(extraRelays)
+                    relayPool.subscribe(
+                        filters = filter,
+                        relayUrls = extraRelays,
+                        closeOnEose = true,
+                        eoseTimeoutMs = 4_500L
+                    ).collect { (_, event) ->
+                        maybeApplyMuteList(event)
+                    }
                 }
+            }
+
+            relayPool.subscribe(
+                filters = filter,
+                relayUrls = initialTargets.ifEmpty { null }
+            ).collect { (_, event) ->
+                maybeApplyMuteList(event)
+            }
+        }
+    }
+
+    private fun maybeApplyMuteList(event: NostrEvent) {
+        val current = latestMuteListEvent
+        val isNewer = current == null ||
+            event.createdAt > current.createdAt ||
+            (event.createdAt == current.createdAt && event.id != current.id && event.id > current.id)
+        if (isNewer) {
+            applyMuteList(event)
         }
     }
 
     fun clearMuteList() {
         muteListSyncJob?.cancel()
         muteListSyncJob = null
+        mutePrivateDecryptJob?.cancel()
+        mutePrivateDecryptJob = null
         latestMuteListEvent = null
+        decryptedPrivateMuteCiphertext = null
+        _muteList.value = MuteListSnapshot.EMPTY
         _mutedPubkeys.value = emptySet()
-        _mutedEventIds.value = emptySet()
     }
 
     suspend fun clearSubscriptions() {
@@ -2156,16 +2538,23 @@ class VideoRepository(
 
     /**
      * Adds or removes [targetPubkey] in the signed-in user's NIP-51 kind 10000 mute list and publishes it.
-     * Edits the newest list found on relays, not just the cached one: building on a stale or not-yet-loaded
-     * list would publish a replacement that silently drops the user's newer mutes.
-     * Keeps the encrypted private part (`content`) untouched.
+     * Edits the newest list found on relays so newer mutes from other clients are never dropped.
+     * When muting, preserves encrypted private entries untouched; when unmuting, also removes the
+     * author from encrypted private entries (re-encrypting with NIP-44) if they were privately muted.
      */
     suspend fun setAuthorMuted(targetPubkey: String, muted: Boolean): Result<Unit> = runCatching {
         val acct = signerManager.account.value
         val userPubkey = acct.pubkeyHex
         check(userPubkey != null && acct.canSign) { "Sign in to mute" }
+        val normalizedTarget = MuteListSnapshot.normalizeHex(targetPubkey)
 
-        val discoveryRelays = (relayPool.configuredReadRelayUrls() + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
+        ensureOwnRelayListSynced(userPubkey)
+        val discoveryRelays = OutboxRouter.privateListRelays(
+            privateRelays = _privateRelays.value,
+            ownOutboxRelays = _ownOutboxRelays.value,
+            ownInboxRelays = _ownInboxRelays.value,
+            configuredRelays = relayPool.configuredReadRelayUrls()
+        )
         relayPool.connectEphemeralRelays(discoveryRelays)
         var existing = latestMuteListEvent
         relayPool.subscribe(
@@ -2179,44 +2568,121 @@ class VideoRepository(
         }
 
         val currentTags = existing?.tags.orEmpty()
-        val isMuted = currentTags.any { it.size >= 2 && it[0] == "p" && it[1] == targetPubkey }
+        val isPubliclyMuted = currentTags.any {
+            it.size >= 2 && it[0] == "p" && MuteListSnapshot.normalizeHex(it[1]) == normalizedTarget
+        }
+
+        var nextContent = existing?.content.orEmpty()
+        var privateChanged = false
+        var updatedPrivateTags: List<List<String>>? = null
+
+        if (!muted && nextContent.isNotBlank()) {
+            val decrypted = signerManager.decryptFromSelf(nextContent)
+            val privateTags = decrypted?.let { MuteListParser.parsePrivateTags(it) }
+            if (privateTags != null) {
+                val filtered = privateTags.filterNot {
+                    it.size >= 2 && it[0] == "p" && MuteListSnapshot.normalizeHex(it[1]) == normalizedTarget
+                }
+                if (filtered.size != privateTags.size) {
+                    privateChanged = true
+                    updatedPrivateTags = filtered
+                    nextContent = if (filtered.isEmpty()) {
+                        ""
+                    } else {
+                        signerManager.encryptToSelf(MuteListParser.serializePrivateTags(filtered))
+                            ?: error("Could not re-encrypt private mute list")
+                    }
+                }
+            }
+        }
+
+        val isPrivatelyMuted = normalizedTarget in _muteList.value.privatePubkeys
         val nextTags = when {
-            muted && !isMuted -> currentTags + listOf(listOf("p", targetPubkey))
-            !muted && isMuted -> currentTags.filterNot { it.size >= 2 && it[0] == "p" && it[1] == targetPubkey }
+            muted && !isPubliclyMuted && !isPrivatelyMuted -> currentTags + listOf(listOf("p", normalizedTarget))
+            !muted && isPubliclyMuted -> currentTags.filterNot {
+                it.size >= 2 && it[0] == "p" && MuteListSnapshot.normalizeHex(it[1]) == normalizedTarget
+            }
+            privateChanged -> currentTags
             else -> null
         }
         val base = existing
         if (nextTags == null) {
-            // Already in the requested state on relays; just make sure local state reflects it.
             if (base != null) applyMuteList(base)
             return@runCatching
         }
         val createdAt = maxOf(System.currentTimeMillis() / 1000L, (base?.createdAt ?: 0L) + 1L)
-        val signed = signerManager.signEvent(
-            UnsignedNostrEvent(
-                pubkey = userPubkey,
-                createdAt = createdAt,
-                kind = NostrKinds.MUTE_LIST,
-                tags = nextTags,
-                content = base?.content.orEmpty()
-            )
-        ) ?: error("Signing mute list failed")
-        applyMuteList(signed)
-        // Same spread as the web client: own outboxes plus metadata relays, so no relay keeps serving a stale list.
-        ensureOwnRelayListSynced(userPubkey)
+        val unsigned = UnsignedNostrEvent(
+            pubkey = userPubkey,
+            createdAt = createdAt,
+            kind = NostrKinds.MUTE_LIST,
+            tags = nextTags,
+            content = nextContent
+        )
         val targets = (outboxPublishRelays() + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
-        relayPool.connectEphemeralRelays(targets)
-        // publish() only reaches open sockets; give freshly opened outbox relays a moment to connect.
-        kotlinx.coroutines.withTimeoutOrNull(3_000L) {
-            relayPool.relayStates.first { states -> targets.all { states[relayPool.normalizeRelayUrl(it)] != RelayConnectionState.CONNECTING } }
+        val applyMuteConfirmed: suspend (NostrEvent) -> Unit = { signed ->
+            if (privateChanged && updatedPrivateTags != null) {
+                decryptedPrivateMuteCiphertext = nextContent.trim().ifEmpty { null }
+                val merged = MuteListParser.withPrivateTags(MuteListParser.fromPublicTags(signed.tags), updatedPrivateTags)
+                latestMuteListEvent = signed
+                _muteList.value = merged
+                _mutedPubkeys.value = merged.allPubkeys
+                refreshActiveLiveStreams()
+            } else {
+                applyMuteList(signed)
+            }
         }
-        check(relayPool.publish(signed, targetRelays = targets) > 0) { "No relay is connected" }
+        if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = "mute:$userPubkey",
+                action = CommunityAction.MUTE_LIST,
+                unsignedEvent = unsigned,
+                targetRelays = targets,
+                onConfirmed = applyMuteConfirmed
+            ).getOrThrow()
+        } else {
+            val signed = signerManager.signEvent(unsigned) ?: error("Signing mute list failed")
+            applyMuteConfirmed(signed)
+            relayPool.connectEphemeralRelays(targets)
+            kotlinx.coroutines.withTimeoutOrNull(3_000L) {
+                relayPool.relayStates.first { states -> targets.all { states[relayPool.normalizeRelayUrl(it)] != RelayConnectionState.CONNECTING } }
+            }
+            check(relayPool.publish(signed, targetRelays = targets) > 0) { "No relay is connected" }
+        }
     }
 
     private fun applyMuteList(event: NostrEvent) {
         latestMuteListEvent = event
-        _mutedPubkeys.value = event.allTagValues("p").toSet()
-        _mutedEventIds.value = event.allTagValues("e").toSet()
+        val publicOnly = MuteListParser.fromPublicTags(event.tags)
+        val ciphertext = event.content.trim()
+        val preserved = if (ciphertext.isNotEmpty() && ciphertext == decryptedPrivateMuteCiphertext) {
+            MuteListParser.withPrivateTags(publicOnly, _muteList.value.privateTags)
+        } else {
+            publicOnly
+        }
+        _muteList.value = preserved
+        _mutedPubkeys.value = preserved.allPubkeys
+        refreshActiveLiveStreams()
+
+        if (ciphertext.isEmpty()) {
+            decryptedPrivateMuteCiphertext = null
+            mutePrivateDecryptJob?.cancel()
+            return
+        }
+        if (ciphertext == decryptedPrivateMuteCiphertext) return
+
+        mutePrivateDecryptJob?.cancel()
+        mutePrivateDecryptJob = scope.launch {
+            val plaintext = signerManager.decryptFromSelf(ciphertext) ?: return@launch
+            if (latestMuteListEvent?.content?.trim() != ciphertext) return@launch
+            val merged = MuteListParser.withDecryptedPrivateContent(
+                MuteListParser.fromPublicTags(latestMuteListEvent?.tags.orEmpty()),
+                plaintext
+            )
+            decryptedPrivateMuteCiphertext = ciphertext
+            _muteList.value = merged
+            _mutedPubkeys.value = merged.allPubkeys
+            refreshActiveLiveStreams()
+        }
     }
 
     /** Syncs the user's NIP-51 Media Follows list (kind 10020) from relays and fetches their videos. */
@@ -2297,13 +2763,15 @@ class VideoRepository(
      */
     suspend fun resolveZapRequestRelays(video: VideoItem): List<String> {
         signerManager.account.value.pubkeyHex?.let { ensureOwnRelayListSynced(it) }
-        val recipientRelays = resolveAuthorRelaysBatch(listOf(video.pubkey))[video.pubkey]
-        return EngagementAggregator.zapRequestRelays(
+        val recipientPubkey = video.creatorPubkey
+        val recipientRelays = resolveAuthorRelaysBatch(listOf(recipientPubkey))[recipientPubkey]
+        val baseRelays = EngagementAggregator.zapRequestRelays(
             video = video,
             recipientRelays = recipientRelays,
             senderOutboxRelays = _ownOutboxRelays.value,
             configuredWriteRelays = relayPool.configuredWriteRelayUrls()
         )
+        return (video.liveRelays + baseRelays).distinct()
     }
 
     /**
@@ -2438,23 +2906,35 @@ class VideoRepository(
         check(signerManager.account.value.pubkeyHex == pubkey && signerManager.account.value.canSign) {
             "Account changed while editing profile"
         }
-        val signed = signerManager.signEvent(
-            UnsignedNostrEvent(
-                pubkey = pubkey,
-                createdAt = maxOf(System.currentTimeMillis() / 1000L, (existing?.createdAt ?: 0L) + 1L),
-                kind = NostrKinds.METADATA,
-                tags = existing?.tags.orEmpty(),
-                content = JsonObject(metadata).toString()
-            )
-        ) ?: error("Signing profile failed")
+        val unsigned = UnsignedNostrEvent(
+            pubkey = pubkey,
+            createdAt = maxOf(System.currentTimeMillis() / 1000L, (existing?.createdAt ?: 0L) + 1L),
+            kind = NostrKinds.METADATA,
+            tags = existing?.tags.orEmpty(),
+            content = JsonObject(metadata).toString()
+        )
         ensureOwnRelayListSynced(pubkey)
         val targets = (outboxPublishRelays() + DefaultNosTubeConfig.METADATA_RELAYS).distinct()
-        relayPool.connectEphemeralRelays(targets)
-        kotlinx.coroutines.withTimeoutOrNull(3_000L) {
-            relayPool.relayStates.first { states -> targets.all { states[relayPool.normalizeRelayUrl(it)] != RelayConnectionState.CONNECTING } }
+        val persistProfile: suspend (NostrEvent) -> Unit = { signed ->
+            db.profileDao().upsert(parseProfileEvent(signed) ?: error("Published profile metadata is invalid"))
         }
-        check(relayPool.publish(signed, targetRelays = targets) > 0) { "No relay is connected" }
-        db.profileDao().upsert(parseProfileEvent(signed) ?: error("Published profile metadata is invalid"))
+        if (deliveryManager != null) {
+            deliveryManager.dispatch(
+                key = "profile:$pubkey",
+                action = CommunityAction.PROFILE,
+                unsignedEvent = unsigned,
+                targetRelays = targets,
+                onConfirmed = persistProfile
+            ).getOrThrow()
+        } else {
+            val signed = signerManager.signEvent(unsigned) ?: error("Signing profile failed")
+            relayPool.connectEphemeralRelays(targets)
+            kotlinx.coroutines.withTimeoutOrNull(3_000L) {
+                relayPool.relayStates.first { states -> targets.all { states[relayPool.normalizeRelayUrl(it)] != RelayConnectionState.CONNECTING } }
+            }
+            check(relayPool.publish(signed, targetRelays = targets) > 0) { "No relay is connected" }
+            persistProfile(signed)
+        }
     }
 
     private suspend fun fetchOwnProfileEvent(pubkey: String): NostrEvent? {

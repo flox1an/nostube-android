@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.Home
@@ -44,8 +45,8 @@ import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.key
@@ -63,17 +64,22 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.util.UnstableApi
 import be.nostu.android.clip.ui.ClipStudioScreen
+import be.nostu.android.core.nostr.DeepLinkParser
+import be.nostu.android.core.nostr.DeepLinkTarget
 import be.nostu.android.core.nostr.FeedFilterPipeline
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.data.local.UserSettings
 import be.nostu.android.data.repository.OwnUploadCleanup
 import be.nostu.android.ui.components.CommentsBottomSheet
 import be.nostu.android.ui.components.MiniPlayerBar
+import be.nostu.android.ui.components.OutgoingDeliveryPill
+import be.nostu.android.ui.components.OutgoingDeliverySheet
 import be.nostu.android.ui.components.TrustFilterWarningDialog
 import be.nostu.android.ui.components.ZapBottomSheet
 import be.nostu.android.ui.components.ZapCelebrationOverlay
@@ -90,6 +96,9 @@ import be.nostu.android.ui.screens.UploadScreen
 import be.nostu.android.ui.screens.WatchScreen
 import be.nostu.android.ui.theme.NosTubeTheme
 import be.nostu.android.util.ignoringErrors
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 enum class MainTab(@StringRes val label: Int, val icon: ImageVector) {
@@ -109,11 +118,25 @@ sealed interface OverlayRoute {
 
 class MainActivity : ComponentActivity() {
     private val app: NosTubeApplication get() = application as NosTubeApplication
+    private val _pendingDeepLink = MutableStateFlow<DeepLinkTarget?>(null)
+
+    private fun handleIncomingIntent(incoming: Intent?) {
+        if (incoming?.action != Intent.ACTION_VIEW) return
+        val target = DeepLinkParser.parse(incoming.dataString) ?: return
+        _pendingDeepLink.value = target
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncomingIntent(intent)
+    }
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        handleIncomingIntent(intent)
 
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
@@ -125,7 +148,7 @@ class MainActivity : ComponentActivity() {
             }
 
             val settingsFlow = remember { app.preferences.settings }
-            val settings by settingsFlow.collectAsState(initial = UserSettings())
+            val settings by settingsFlow.collectAsStateWithLifecycle(initialValue = UserSettings())
 
             NosTubeTheme(
                 themeMode = settings.themeMode,
@@ -136,6 +159,8 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     isExpandedWidth = isTablet,
                     gridColumns = gridColumns,
+                    pendingDeepLinkFlow = _pendingDeepLink.asStateFlow(),
+                    onDeepLinkConsumed = { _pendingDeepLink.value = null },
                     onEnterPip = { enterVideoPipMode() },
                     onFullscreenChanged = { fs, forceOrientation -> applyFullscreenSystemBars(fs, forceOrientation) },
                     onShareVideo = { video -> shareVideo(video) }
@@ -192,6 +217,8 @@ private fun NosTubeAppRoot(
     settings: UserSettings,
     isExpandedWidth: Boolean,
     gridColumns: Int,
+    pendingDeepLinkFlow: StateFlow<DeepLinkTarget?>,
+    onDeepLinkConsumed: () -> Unit,
     onEnterPip: () -> Unit,
     onFullscreenChanged: (Boolean, Boolean) -> Unit,
     onShareVideo: (VideoItem) -> Unit
@@ -201,34 +228,41 @@ private fun NosTubeAppRoot(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val homeVideosFlow = remember(settings.hideNsfw) { app.videoRepository.observeHomeVideos(settings.hideNsfw) }
+    val liveStreamsFlow = remember(settings.hideNsfw) { app.videoRepository.observeLiveStreams(settings.hideNsfw) }
     val shortsFlow = remember(settings.hideNsfw) { app.videoRepository.observeShorts(settings.hideNsfw) }
     val profilesFlow = remember { app.videoRepository.observeProfilesMap() }
     val watchHistoryFlow = remember { app.videoRepository.observeWatchHistory() }
     val subscribedListFlow = remember { app.videoRepository.observeSubscribedPubkeys() }
     val watchLaterIdsFlow = remember { app.videoRepository.observeWatchLaterIds() }
     val downloadsFlow = remember { app.offlineDownloadManager.observeDownloads() }
-    val homeVideos by homeVideosFlow.collectAsState(initial = emptyList())
-    val shorts by shortsFlow.collectAsState(initial = emptyList())
-    val profiles by profilesFlow.collectAsState(initial = emptyMap())
-    val watchHistory by watchHistoryFlow.collectAsState(initial = emptyList())
-    val subscribedList by subscribedListFlow.collectAsState(initial = emptyList())
-    val watchLaterIds by watchLaterIdsFlow.collectAsState(initial = emptyList())
-    val likedVideoKeys by app.videoRepository.likedVideoKeys.collectAsState()
-    val pendingZapVideoIds by app.videoRepository.pendingZapVideoIds.collectAsState()
-    val zappedVideoIds by app.videoRepository.zappedVideoIds.collectAsState()
-    val videoEngagement by app.videoRepository.videoEngagement.collectAsState()
-    val downloads by downloadsFlow.collectAsState(initial = emptyList())
-    val relayStates by app.relayPool.relayStates.collectAsState()
-    val activeBrowseSource by app.videoRepository.activeBrowseSource.collectAsState()
-    val favoriteRelayUrls by app.videoRepository.favoriteRelayUrls.collectAsState()
-    val nip51RelaySets by app.videoRepository.nip51RelaySets.collectAsState()
-    val relaySetsLoading by app.videoRepository.relaySetsLoading.collectAsState()
-    val trustDetails by app.trustScoreManager.details.collectAsState()
-    val trustScoresLoaded by app.trustScoreManager.isLoaded.collectAsState()
-    val mutedPubkeys by app.videoRepository.mutedPubkeys.collectAsState()
-    val isRefreshing by app.videoRepository.isRefreshing.collectAsState()
-    val account by app.signerManager.account.collectAsState()
-    val playerState by app.playerManager.uiState.collectAsState()
+    val homeVideos by homeVideosFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val liveStreams by liveStreamsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val shorts by shortsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val profiles by profilesFlow.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val watchHistory by watchHistoryFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val subscribedList by subscribedListFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val watchLaterIds by watchLaterIdsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val likedVideoKeys by app.videoRepository.likedVideoKeys.collectAsStateWithLifecycle()
+    val pendingZapVideoIds by app.videoRepository.pendingZapVideoIds.collectAsStateWithLifecycle()
+    val zappedVideoIds by app.videoRepository.zappedVideoIds.collectAsStateWithLifecycle()
+    val videoEngagement by app.videoRepository.videoEngagement.collectAsStateWithLifecycle()
+    val downloads by downloadsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val relayStates by app.relayPool.relayStates.collectAsStateWithLifecycle()
+    val activeBrowseSource by app.videoRepository.activeBrowseSource.collectAsStateWithLifecycle()
+    val favoriteRelayUrls by app.videoRepository.favoriteRelayUrls.collectAsStateWithLifecycle()
+    val nip51RelaySets by app.videoRepository.nip51RelaySets.collectAsStateWithLifecycle()
+    val relaySetsLoading by app.videoRepository.relaySetsLoading.collectAsStateWithLifecycle()
+    val trustDetails by app.trustScoreManager.details.collectAsStateWithLifecycle()
+    val trustScoresLoaded by app.trustScoreManager.isLoaded.collectAsStateWithLifecycle()
+    val mutedPubkeys by app.videoRepository.mutedPubkeys.collectAsStateWithLifecycle()
+    val muteList by app.videoRepository.muteList.collectAsStateWithLifecycle()
+    val ownNip65Relays by app.videoRepository.ownNip65Relays.collectAsStateWithLifecycle()
+    val isRefreshing by app.videoRepository.isRefreshing.collectAsStateWithLifecycle()
+    val account by app.signerManager.account.collectAsStateWithLifecycle()
+    val playerState by app.playerManager.uiState.collectAsStateWithLifecycle()
+    val deliveryOperations by app.deliveryManager.operations.collectAsStateWithLifecycle()
+    val deliverySummary by app.deliveryManager.summary.collectAsStateWithLifecycle()
+    val pendingDeepLink by pendingDeepLinkFlow.collectAsStateWithLifecycle()
 
     var currentTab by remember { mutableStateOf(MainTab.HOME) }
     var overlayRoute by remember { mutableStateOf<OverlayRoute?>(null) }
@@ -236,10 +270,35 @@ private fun NosTubeAppRoot(
     var justPublishedShort by remember { mutableStateOf<VideoItem?>(null) }
     // Pinning the new short is for the jump right after publishing; leaving the Shorts tab returns to the normal feed.
     LaunchedEffect(currentTab) { if (currentTab != MainTab.SHORTS) justPublishedShort = null }
+    LaunchedEffect(pendingDeepLink) {
+        val target = pendingDeepLink ?: return@LaunchedEffect
+        onDeepLinkConsumed()
+        when (target) {
+            is DeepLinkTarget.Profile -> {
+                app.playerManager.minimizePlayer()
+                overlayRoute = OverlayRoute.Channel(target.pubkeyHex)
+            }
+            is DeepLinkTarget.Content -> {
+                val resolved = app.videoRepository.resolveVideoEntity(target.entity)
+                if (resolved != null) {
+                    if (resolved.isShort) {
+                        channelShortsViewer = listOf(resolved) to 0
+                    } else {
+                        channelShortsViewer = null
+                        app.playerManager.playVideo(resolved, expand = true)
+                    }
+                }
+            }
+        }
+    }
     var showShortsTrustWarning by remember { mutableStateOf(false) }
     var zapTargetVideo by remember { mutableStateOf<VideoItem?>(null) }
     var zapCelebration by remember { mutableStateOf<ZapConfirmationEvent?>(null) }
     var commentsTargetVideo by remember { mutableStateOf<VideoItem?>(null) }
+    var showDeliverySheet by remember { mutableStateOf(false) }
+    LaunchedEffect(deliveryOperations.isEmpty()) {
+        if (deliveryOperations.isEmpty()) showDeliverySheet = false
+    }
     var barsVisible by remember { mutableStateOf(true) }
 
     // Native Android hide-on-scroll connection for Header + Bottom NavigationBar
@@ -274,14 +333,15 @@ private fun NosTubeAppRoot(
     }
 
     val subscribedSet = remember(subscribedList) { subscribedList.toSet() }
+    val feedVideos = remember(homeVideos, liveStreams) { liveStreams + homeVideos }
     val watchLaterSet = remember(watchLaterIds) { watchLaterIds.toSet() }
     val downloadedIds = remember(downloads) { downloads.filter { it.status == "COMPLETED" }.map { it.videoId }.toSet() }
     val needVideoIndex = currentTab == MainTab.LIBRARY || commentsTargetVideo != null
-    val allVideosMap = remember(needVideoIndex, homeVideos, shorts) {
-        if (!needVideoIndex) emptyMap() else (homeVideos + shorts).associateBy { it.id }
+    val allVideosMap = remember(needVideoIndex, feedVideos, shorts) {
+        if (!needVideoIndex) emptyMap() else (feedVideos + shorts).associateBy { it.id }
     }
-    val allVideosByCoord = remember(needVideoIndex, homeVideos, shorts) {
-        if (!needVideoIndex) emptyMap() else (homeVideos + shorts).mapNotNull { v ->
+    val allVideosByCoord = remember(needVideoIndex, feedVideos, shorts) {
+        if (!needVideoIndex) emptyMap() else (feedVideos + shorts).mapNotNull { v ->
             v.dTag?.let { d -> "${v.kind}:${v.pubkey}:$d" to v }
         }.toMap()
     }
@@ -379,6 +439,8 @@ private fun NosTubeAppRoot(
                         onBack = { overlayRoute = null },
                         blossomProbe = { url -> app.blossomClient.isReachable(url) },
                         onRestoreRelays = { app.videoRepository.restoreRelaysFromOwnList() },
+                        ownNip65Relays = ownNip65Relays,
+                        onPublishNip65Relays = { relays -> app.videoRepository.publishOwnNip65RelayList(relays) },
                         onRestoreBlossomServers = { app.videoRepository.restoreBlossomServersFromOwnList() }
                     )
 
@@ -437,7 +499,7 @@ private fun NosTubeAppRoot(
                                 }
                             }
                             HomeScreen(
-                            videos = homeVideos,
+                            videos = feedVideos,
                             profiles = profiles,
                             account = account,
                             subscribedPubkeys = subscribedSet,
@@ -572,6 +634,7 @@ private fun NosTubeAppRoot(
                         MainTab.SUBS -> SubscriptionsScreen(
                             isLoggedIn = account.isLoggedIn,
                             subscribedPubkeys = subscribedList,
+                            liveStreams = liveStreams,
                             repository = app.videoRepository,
                             profiles = profiles,
                             gridColumns = gridColumns,
@@ -644,7 +707,7 @@ private fun NosTubeAppRoot(
                             MiniPlayerBar(
                                 state = playerState,
                                 progressFlow = app.playerManager.progress,
-                                creatorProfile = profiles[playerState.activeVideo?.pubkey],
+                                creatorProfile = profiles[playerState.activeVideo?.creatorPubkey],
                                 onExpand = { app.playerManager.expandPlayer() },
                                 onTogglePlayPause = { app.playerManager.togglePlayPause() },
                                 onDismiss = { app.playerManager.dismissPlayer() }
@@ -670,7 +733,7 @@ private fun NosTubeAppRoot(
                                 MiniPlayerBar(
                                     state = playerState,
                                     progressFlow = app.playerManager.progress,
-                                    creatorProfile = profiles[playerState.activeVideo?.pubkey],
+                                    creatorProfile = profiles[playerState.activeVideo?.creatorPubkey],
                                     onExpand = { app.playerManager.expandPlayer() },
                                     onTogglePlayPause = { app.playerManager.togglePlayPause() },
                                     onDismiss = { app.playerManager.dismissPlayer() }
@@ -767,13 +830,13 @@ private fun NosTubeAppRoot(
                 }
                 val comments by remember(active.id) {
                     app.videoRepository.observeComments(active)
-                }.collectAsState(initial = emptyList())
+                }.collectAsStateWithLifecycle(initialValue = emptyList())
                 val timelineZaps by remember(active.id) {
                     app.videoRepository.observeVideoZaps(active)
-                }.collectAsState(initial = emptyList())
+                }.collectAsStateWithLifecycle(initialValue = emptyList())
 
-                val related = remember(active.id, homeVideos) {
-                    homeVideos.filter { it.id != active.id }
+                val related = remember(active.id, feedVideos) {
+                    feedVideos.filter { it.id != active.id }
                 }
 
                 WatchScreen(
@@ -787,16 +850,22 @@ private fun NosTubeAppRoot(
                     relatedVideos = related,
                     timelineZaps = timelineZaps,
                     comments = comments,
+                    viewerPubkey = account.pubkeyHex,
+                    followedPubkeys = subscribedSet,
+                    chatImages = settings.chatImages,
+                    muteList = muteList,
+                    liveChatManager = app.liveChatManager,
                     canComment = account.canSign,
                     isLiked = app.videoRepository.isVideoLiked(active, likedVideoKeys),
                     canLike = account.canSign,
-                    isSubscribed = active.pubkey in subscribedSet,
+                    isSubscribed = active.creatorPubkey in subscribedSet,
                     isWatchLater = active.id in watchLaterSet,
                     isDownloaded = active.id in downloadedIds,
                     isTablet = isExpandedWidth,
                     onTogglePlayPause = { app.playerManager.togglePlayPause() },
                     onSeekTo = { app.playerManager.seekTo(it) },
                     onSeekBy = { app.playerManager.seekBy(it) },
+                    onSeekToLiveEdge = { app.playerManager.seekToLiveEdge() },
                     onMinimize = { app.playerManager.minimizePlayer() },
                     onToggleFullscreen = {
                         val nextFs = !playerState.isFullscreen
@@ -814,7 +883,7 @@ private fun NosTubeAppRoot(
                     },
                     onToggleSubscribe = {
                         scope.launch {
-                            app.videoRepository.toggleSubscription(active.pubkey, active.pubkey in subscribedSet)
+                            app.videoRepository.toggleSubscription(active.creatorPubkey, active.creatorPubkey in subscribedSet)
                         }
                     },
                     onLike = { onLike(active) },
@@ -851,7 +920,7 @@ private fun NosTubeAppRoot(
                     onToggleWatchLater = { onWatchLater(active) },
                     onDownload = { onDownload(active) },
                     onShare = { onShareVideo(active) },
-                    canDelete = account.canSign && account.pubkeyHex == active.pubkey && active.dTag != null,
+                    canDelete = account.canSign && account.pubkeyHex == active.pubkey && active.dTag != null && !active.isLive,
                     onDelete = { deleteBlobs ->
                         scope.launch {
                             app.videoRepository.deleteOwnVideo(active, deleteBlobs)
@@ -875,7 +944,7 @@ private fun NosTubeAppRoot(
         zapTargetVideo?.let { target ->
             ZapBottomSheet(
                 video = target,
-                recipientProfile = profiles[target.pubkey],
+                recipientProfile = profiles[target.creatorPubkey],
                 zapManager = app.zapManager,
                 signerManager = app.signerManager,
                 nwcUri = settings.nwcUri,
@@ -912,7 +981,7 @@ private fun NosTubeAppRoot(
         commentsTargetVideo?.let { target ->
             val comments by remember(target.id) {
                 app.videoRepository.observeComments(target)
-            }.collectAsState(initial = emptyList())
+            }.collectAsStateWithLifecycle(initialValue = emptyList())
 
             CommentsBottomSheet(
                 comments = comments,
@@ -920,6 +989,10 @@ private fun NosTubeAppRoot(
                 trustDetails = trustDetails,
                 videosById = allVideosMap,
                 videosByCoord = allVideosByCoord,
+                viewerPubkey = account.pubkeyHex,
+                hostPubkey = target.creatorPubkey,
+                followedPubkeys = subscribedSet,
+                chatImages = settings.chatImages,
                 canComment = account.canSign,
                 onPostComment = { text, replyTo ->
                     scope.launch {
@@ -969,6 +1042,28 @@ private fun NosTubeAppRoot(
                     showShortsTrustWarning = false
                     scope.launch { app.preferences.setTrustFilterEnabled(false, markWarningShown = true) }
                 }
+            )
+        }
+
+        if (showDeliverySheet && deliveryOperations.isNotEmpty()) {
+            OutgoingDeliverySheet(
+                operations = deliveryOperations,
+                summary = deliverySummary,
+                onRetry = { key -> app.deliveryManager.retry(key) },
+                onDismissOperation = { key -> app.deliveryManager.dismiss(key) },
+                onDismissConfirmed = { app.deliveryManager.dismissConfirmed() },
+                onClose = { showDeliverySheet = false }
+            )
+        }
+
+        if (!playerState.isFullscreen && !deliverySummary.isEmpty) {
+            OutgoingDeliveryPill(
+                summary = deliverySummary,
+                onClick = { showDeliverySheet = true },
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(top = 60.dp, end = 14.dp)
             )
         }
 

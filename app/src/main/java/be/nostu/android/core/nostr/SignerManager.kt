@@ -155,6 +155,10 @@ class SignerManager(private val context: Context) {
 
     fun buildAmberGetPublicKeyIntent(): Intent = Intent(Intent.ACTION_VIEW, Uri.parse("nostrsigner:")).apply {
         putExtra("type", "get_public_key")
+        putExtra(
+            "permissions",
+            """[{"type":"sign_event"},{"type":"nip44_decrypt"},{"type":"nip04_decrypt"},{"type":"nip44_encrypt"}]"""
+        )
     }
 
     fun isAmberInstalled(): Boolean {
@@ -236,6 +240,85 @@ class SignerManager(private val context: Context) {
                             content = unsigned.content,
                             sig = sig
                         )
+                    }
+                }
+            }
+        }
+        null
+    }.getOrNull()
+
+    /**
+     * Decrypts a NIP-44 (or legacy NIP-04) payload encrypted to the signed-in user's own pubkey,
+     * used for NIP-51 private lists (e.g. kind 10000 private mutes).
+     */
+    suspend fun decryptFromSelf(ciphertext: String): String? {
+        val trimmed = ciphertext.trim()
+        if (trimmed.isEmpty()) return null
+        val state = _account.value
+        val pubHex = state.pubkeyHex ?: return null
+        if (!state.canSign) return null
+        val isNip04 = trimmed.contains("?iv=")
+        return when (state.mode) {
+            SignerMode.LOCAL_NSEC -> {
+                val privHex = encryptedPrefs.getString("privkey_hex", null) ?: return null
+                runCatching {
+                    if (isNip04) Nip44.decryptNip04(trimmed, privHex, pubHex)
+                    else Nip44.decrypt(trimmed, Nip44.conversationKey(privHex, pubHex))
+                }.getOrNull()
+            }
+            SignerMode.AMBER_NIP55 -> {
+                val pkg = state.amberPackageName ?: "com.greenart7c3.nostrsigner"
+                val op = if (isNip04) "NIP04_DECRYPT" else "NIP44_DECRYPT"
+                queryAmberCryptoContentResolver(pkg, op, trimmed, pubHex, pubHex)
+            }
+            else -> null
+        }
+    }
+
+    /**
+     * Encrypts plaintext to the signed-in user's own pubkey using NIP-44 v2,
+     * used when updating NIP-51 private lists (e.g. removing a privately muted author).
+     */
+    suspend fun encryptToSelf(plaintext: String): String? {
+        val state = _account.value
+        val pubHex = state.pubkeyHex ?: return null
+        if (!state.canSign) return null
+        return when (state.mode) {
+            SignerMode.LOCAL_NSEC -> {
+                val privHex = encryptedPrefs.getString("privkey_hex", null) ?: return null
+                runCatching {
+                    Nip44.encrypt(plaintext, Nip44.conversationKey(privHex, pubHex))
+                }.getOrNull()
+            }
+            SignerMode.AMBER_NIP55 -> {
+                val pkg = state.amberPackageName ?: "com.greenart7c3.nostrsigner"
+                queryAmberCryptoContentResolver(pkg, "NIP44_ENCRYPT", plaintext, pubHex, pubHex)
+            }
+            else -> null
+        }
+    }
+
+    private fun queryAmberCryptoContentResolver(
+        pkg: String,
+        operation: String,
+        payload: String,
+        peerPubkey: String,
+        currentUserPubkey: String
+    ): String? = runCatching {
+        val uri = Uri.parse("content://$pkg.$operation")
+        context.contentResolver.query(
+            uri,
+            arrayOf(payload, peerPubkey, currentUserPubkey),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                for (col in listOf("result", "signature")) {
+                    val idx = cursor.getColumnIndex(col)
+                    if (idx >= 0) {
+                        val value = cursor.getString(idx)
+                        if (!value.isNullOrBlank()) return@runCatching value
                     }
                 }
             }

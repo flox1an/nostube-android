@@ -31,6 +31,8 @@ object NostrKinds {
     const val CURATION_SET = 30005 // Video playlists
     const val VIDEO_HORIZONTAL = 34235 // NIP-71 landscape
     const val VIDEO_VERTICAL = 34236 // NIP-71 portrait / Shorts
+    const val LIVE_EVENT = 30311 // NIP-53 live stream
+    const val LIVE_CHAT = 1311 // NIP-53 live chat message
 }
 
 // NIP-01 requires every field on the wire. RelayPool encodes with encodeDefaults = false (to keep filters
@@ -87,6 +89,7 @@ data class NostrFilter(
     val search: String? = null
 )
 
+@Immutable
 @Serializable
 data class RelayConfig(
     val url: String,
@@ -102,6 +105,7 @@ enum class RelayConnectionState {
     ERROR
 }
 
+@Immutable
 @Serializable
 data class BlossomServerConfig(
     val url: String,
@@ -183,8 +187,14 @@ data class VideoItem(
     val relayUrl: String?,
     val zapTotalSats: Long = 0L,
     val reactionCount: Int = 0,
-    val commentCount: Int = 0
+    val commentCount: Int = 0,
+    val liveStreamAddress: String? = null,
+    val liveHostPubkey: String? = null,
+    val liveRelays: List<String> = emptyList(),
+    val liveViewers: Int? = null
 ) {
+    val isLive: Boolean get() = liveStreamAddress != null
+    val creatorPubkey: String get() = liveHostPubkey ?: pubkey
     val primaryUrl: String? get() = variants.firstOrNull()?.url
 
     val allPlaybackUrls: List<String>
@@ -199,13 +209,14 @@ data class VideoItem(
         get() = variants.firstNotNullOfOrNull { it.sha256 }
 
     val naddrOrNevent: String
-        get() = if (dTag != null && (kind == NostrKinds.VIDEO_HORIZONTAL || kind == NostrKinds.VIDEO_VERTICAL)) {
+        get() = if (dTag != null && (kind == NostrKinds.VIDEO_HORIZONTAL || kind == NostrKinds.VIDEO_VERTICAL || kind == NostrKinds.LIVE_EVENT)) {
             Nip19.encodeNaddr(kind, pubkey, dTag, listOfNotNull(relayUrl))
         } else {
             Nip19.encodeNevent(id, pubkey, kind, listOfNotNull(relayUrl))
         }
 }
 
+@Immutable
 data class VideoComment(
     val id: String,
     val pubkey: String,

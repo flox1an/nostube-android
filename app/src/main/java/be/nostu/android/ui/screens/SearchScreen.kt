@@ -47,7 +47,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -132,7 +132,8 @@ fun SearchScreen(
     var peopleHits by remember { mutableStateOf<List<PeopleSearchHitDto>>(emptyList()) }
     var isSearching by remember { mutableStateOf(false) }
 
-    val activePreset by repository.activePreset.collectAsState()
+    val activePreset by repository.activePreset.collectAsStateWithLifecycle()
+    val muteList by repository.muteList.collectAsStateWithLifecycle()
     LaunchedEffect(activePreset) {
         if (activePreset.nsfwPubkeys.isEmpty() && activePreset.blockedPubkeys.isEmpty()) {
             repository.fetchDefaultPreset()
@@ -140,11 +141,11 @@ fun SearchScreen(
     }
     val homeVideos by remember(nsfwFilterMode) {
         repository.observeHomeVideos(hideNsfw = nsfwFilterMode == NsfwFilterMode.HIDE)
-    }.collectAsState(initial = emptyList())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
     val localResults by remember(query) {
         repository.searchLocalVideos(query.trim())
-    }.collectAsState(initial = emptyList())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
     val tagCloud = remember(homeVideos, nsfwFilterMode) {
         val hideNsfw = nsfwFilterMode == NsfwFilterMode.HIDE
@@ -206,7 +207,7 @@ fun SearchScreen(
     }
 
     val nsfwWarning = stringResource(R.string.search_nsfw)
-    val mergedVideos = remember(remoteVideos, localResults, nsfwFilterMode, activePreset, nsfwWarning) {
+    val mergedVideos = remember(remoteVideos, localResults, nsfwFilterMode, activePreset, muteList, nsfwWarning) {
         val nsfwAuthors = activePreset.nsfwPubkeys.mapTo(HashSet()) { it.lowercase() }
         val blockedAuthors = activePreset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() }
         val blockedEvents = activePreset.blockedEvents.mapTo(HashSet()) { it.lowercase() }
@@ -218,7 +219,11 @@ fun SearchScreen(
         localResults.forEach { byId.putIfAbsent(it.id, it) }
         byId.values
             .asSequence()
-            .filter { it.pubkey.lowercase() !in blockedAuthors && it.id.lowercase() !in blockedEvents }
+            .filter {
+                it.pubkey.lowercase() !in blockedAuthors &&
+                    it.id.lowercase() !in blockedEvents &&
+                    !muteList.isVideoMuted(it)
+            }
             .map { video ->
                 val isNsfwVideo = video.contentWarning != null ||
                     video.pubkey.lowercase() in nsfwAuthors ||
@@ -238,12 +243,12 @@ fun SearchScreen(
             }
             .toList()
     }
-    val visiblePeople = remember(peopleHits, nsfwFilterMode, activePreset) {
+    val visiblePeople = remember(peopleHits, nsfwFilterMode, activePreset, muteList) {
         val blocked = activePreset.blockedPubkeys.mapTo(HashSet()) { it.lowercase() }
         val nsfw = activePreset.nsfwPubkeys.mapTo(HashSet()) { it.lowercase() }
         peopleHits.filter { person ->
             val pk = person.pubkey.lowercase()
-            pk !in blocked && (nsfwFilterMode != NsfwFilterMode.HIDE || pk !in nsfw)
+            !muteList.isAuthorMuted(pk) && pk !in blocked && (nsfwFilterMode != NsfwFilterMode.HIDE || pk !in nsfw)
         }
     }
     val mixedPlan = remember(mergedVideos) {

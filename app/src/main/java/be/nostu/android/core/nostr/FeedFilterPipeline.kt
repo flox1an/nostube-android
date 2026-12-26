@@ -24,19 +24,25 @@ object FeedFilterPipeline {
         DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC)
 
     /**
-     * Sorts videos newest-first by `publishedAt`.
-     * When `enabled` is true, keeps at most one long-form video and one short per creator per UTC day.
+     * Sorts videos with active live streams pinned first and newest-first by `publishedAt`.
+     * When `enabled` is true, keeps at most one long-form video, one short, and one live stream per creator per UTC day.
      */
     fun applyDailyGrouping(videos: List<VideoItem>, enabled: Boolean): List<VideoItem> {
-        val sorted = videos.sortedByDescending { it.publishedAt }
+        val sorted = videos.sortedWith(
+            compareByDescending<VideoItem> { it.isLive }.thenByDescending { it.publishedAt }
+        )
         if (!enabled) return sorted
 
         val seen = HashSet<String>(sorted.size)
         val kept = ArrayList<VideoItem>(sorted.size)
         for (video in sorted) {
-            val typeKey = if (video.isShort) "shorts" else "videos"
+            val typeKey = when {
+                video.isLive -> "live"
+                video.isShort -> "shorts"
+                else -> "videos"
+            }
             val day = UTC_DAY_FORMAT.format(Instant.ofEpochSecond(video.publishedAt))
-            val key = "$typeKey:${video.pubkey}:$day"
+            val key = "$typeKey:${video.creatorPubkey}:$day"
             if (seen.add(key)) {
                 kept.add(video)
             }
@@ -88,11 +94,12 @@ object FeedFilterPipeline {
         }
 
         val trusted = grouped.filter { video ->
+            val author = video.creatorPubkey
             passesTrustFilter(
-                authorPubkey = video.pubkey,
+                authorPubkey = author,
                 currentUserPubkey = currentUserPubkey,
                 followedPubkeys = followedPubkeys,
-                trustDetail = trustDetails[video.pubkey]
+                trustDetail = trustDetails[author]
             )
         }
         val trustHidden = (grouped.size - trusted.size).coerceAtLeast(0)

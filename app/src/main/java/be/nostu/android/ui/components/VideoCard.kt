@@ -99,8 +99,9 @@ fun VideoFeedItem(
             value = BlurHashDecoder.decodeCached(video.blurhash)
         }
     }
-    val creatorName = remember(video.pubkey, profile?.displayName, profile?.name) {
-        profile?.bestName ?: Nip19.shortNpub(video.pubkey)
+    val creatorPubkey = video.creatorPubkey
+    val creatorName = remember(creatorPubkey, profile?.displayName, profile?.name) {
+        profile?.bestName ?: Nip19.shortNpub(creatorPubkey)
     }
     val durationText = remember(video.durationSeconds) {
         if (video.durationSeconds > 0L) Nip71Parser.formatDuration(video.durationSeconds) else null
@@ -208,8 +209,22 @@ fun VideoFeedItem(
                 }
             }
 
-            // Tabular duration pill bottom-right
-            if (durationText != null) {
+            // LIVE badge or tabular duration pill bottom-right
+            if (video.isLive) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(10.dp)
+                        .background(ProjectionVermilion, RoundedCornerShape(4.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.live_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White
+                    )
+                }
+            } else if (durationText != null) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -262,7 +277,7 @@ fun VideoFeedItem(
                     size = 38.dp,
                     modifier = Modifier
                         .padding(top = 2.dp)
-                        .clickable { onChannelClick(video.pubkey) }
+                        .clickable { onChannelClick(creatorPubkey) }
                 )
 
                 Spacer(Modifier.width(12.dp))
@@ -330,22 +345,24 @@ fun VideoFeedItem(
                         expanded = true,
                         onDismissRequest = { menuExpanded = false }
                     ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.card_watch_later)) },
-                            leadingIcon = { Icon(Icons.Rounded.BookmarkBorder, null) },
-                            onClick = {
-                                menuExpanded = false
-                                onWatchLater()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.card_download)) },
-                            leadingIcon = { Icon(Icons.Rounded.Download, null) },
-                            onClick = {
-                                menuExpanded = false
-                                onDownload()
-                            }
-                        )
+                        if (!video.isLive) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.card_watch_later)) },
+                                leadingIcon = { Icon(Icons.Rounded.BookmarkBorder, null) },
+                                onClick = {
+                                    menuExpanded = false
+                                    onWatchLater()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.card_download)) },
+                                leadingIcon = { Icon(Icons.Rounded.Download, null) },
+                                onClick = {
+                                    menuExpanded = false
+                                    onDownload()
+                                }
+                            )
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.card_share)) },
                             leadingIcon = { Icon(Icons.Rounded.Share, null) },

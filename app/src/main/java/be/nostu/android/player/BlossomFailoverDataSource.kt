@@ -79,7 +79,9 @@ class BlossomFailoverDataSource(
      * Blossom servers may redirect to internal bucket paths; keeping the flat root URI
      * ensures relative HLS playlist segment URIs resolve cleanly.
      */
-    override fun getUri(): Uri? = requestedUri ?: activeDataSource?.uri
+    override fun getUri(): Uri? =
+        if (ladderProvider() != null) requestedUri ?: activeDataSource?.uri
+        else activeDataSource?.uri ?: requestedUri
 
     override fun getResponseHeaders(): Map<String, List<String>> =
         activeDataSource?.responseHeaders ?: emptyMap()

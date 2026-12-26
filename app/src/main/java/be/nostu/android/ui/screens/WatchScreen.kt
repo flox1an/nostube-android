@@ -46,6 +46,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,7 +55,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,12 +76,16 @@ import be.nostu.android.core.nostr.NostrEntity
 import be.nostu.android.core.nostr.ProfileMetadata
 import be.nostu.android.core.nostr.TimelineZap
 import be.nostu.android.core.nostr.TrustScoreDetail
+import be.nostu.android.core.nostr.ChatImages
+import be.nostu.android.core.nostr.MuteListSnapshot
 import be.nostu.android.core.nostr.VideoComment
 import be.nostu.android.core.nostr.VideoItem
 import be.nostu.android.player.PlaybackProgress
 import be.nostu.android.player.PlayerUiState
 import be.nostu.android.ui.components.CommentComposerBar
+import be.nostu.android.core.nostr.LiveChatManager
 import be.nostu.android.ui.components.CommentRowItem
+import be.nostu.android.ui.components.LiveChatPanel
 import be.nostu.android.ui.components.CreatorAvatar
 import be.nostu.android.ui.components.HeartLikeButton
 import be.nostu.android.ui.components.LikeButtonStyle
@@ -118,6 +123,11 @@ fun WatchScreen(
     relatedVideos: List<VideoItem>,
     timelineZaps: List<TimelineZap> = emptyList(),
     comments: List<VideoComment> = emptyList(),
+    viewerPubkey: String? = null,
+    followedPubkeys: Set<String> = emptySet(),
+    chatImages: ChatImages = ChatImages.TRUSTED,
+    muteList: MuteListSnapshot = MuteListSnapshot.EMPTY,
+    liveChatManager: LiveChatManager? = null,
     canComment: Boolean = false,
     isLiked: Boolean = false,
     canLike: Boolean = true,
@@ -128,6 +138,7 @@ fun WatchScreen(
     onTogglePlayPause: () -> Unit,
     onSeekTo: (Long) -> Unit,
     onSeekBy: (Long) -> Unit,
+    onSeekToLiveEdge: () -> Unit = {},
     onMinimize: () -> Unit,
     onToggleFullscreen: () -> Unit,
     onEnterPip: () -> Unit,
@@ -153,8 +164,9 @@ fun WatchScreen(
     modifier: Modifier = Modifier
 ) {
     val video = state.activeVideo ?: return
-    val progress by progressFlow.collectAsState()
-    val creator = profiles[video.pubkey]
+    val progress by progressFlow.collectAsStateWithLifecycle()
+    val creatorPubkey = video.creatorPubkey
+    val creator = profiles[creatorPubkey]
     var showQualitySheet by remember { mutableStateOf(false) }
 
     val pinnedZaps = remember(timelineZaps) { timelineZaps.filter { it.timestampSeconds != null } }
@@ -187,6 +199,7 @@ fun WatchScreen(
             onTogglePlayPause = onTogglePlayPause,
             onSeekTo = onSeekTo,
             onSeekBy = onSeekBy,
+            onSeekToLiveEdge = onSeekToLiveEdge,
             onMinimize = onMinimize,
             onToggleFullscreen = onToggleFullscreen,
             onEnterPip = onEnterPip,
@@ -214,6 +227,7 @@ fun WatchScreen(
                             onTogglePlayPause = onTogglePlayPause,
                             onSeekTo = onSeekTo,
                             onSeekBy = onSeekBy,
+                            onSeekToLiveEdge = onSeekToLiveEdge,
                             onMinimize = onMinimize,
                             onToggleFullscreen = onToggleFullscreen,
                             onEnterPip = onEnterPip,
@@ -224,65 +238,53 @@ fun WatchScreen(
                                 .fillMaxWidth()
                                 .aspectRatio(16f / 9f)
                         )
-                        LazyColumn(
-                            modifier = Modifier
-                                .weight(1f)
-                                .imePadding(),
-                            contentPadding = PaddingValues(bottom = 32.dp)
-                        ) {
-                            item {
-                                WatchHeaderSection(
-                                    video = video,
-                                    creator = creator,
-                                    creatorTrustDetail = trustDetails[video.pubkey],
-                                    isLiked = isLiked,
-                                    canLike = canLike,
-                                    isSubscribed = isSubscribed,
-                                    isWatchLater = isWatchLater,
-                                    isDownloaded = isDownloaded,
-                                    onChannelClick = { onChannelClick(video.pubkey) },
-                                    onToggleSubscribe = onToggleSubscribe,
-                                    onLike = onLike,
-                                    onOpenZap = onOpenZap,
-                                    onToggleWatchLater = onToggleWatchLater,
-                                    onDownload = onDownload,
-                                    onShare = onShare,
-                                    canDelete = canDelete,
-                                    onDelete = onDelete
-                                )
-                            }
-                            item {
-                                WatchTabsBar(
-                                    availableTabs = availableTabs,
-                                    activeTab = activeTab,
-                                    onSelectTab = { selectedTab = it }
-                                )
-                            }
-                            watchTabContent(
-                                activeTab = activeTab,
-                                video = video,
-                                currentPosSec = currentPosSec,
-                                relatedVideos = relatedVideos,
-                                pinnedZaps = pinnedZaps,
-                                threadedComments = threadedComments,
-                                profiles = profiles,
-                                trustDetails = trustDetails,
-                                videosById = videosById,
-                                videosByCoord = videosByCoord,
-                                canComment = canComment,
-                                commentDraft = commentDraft,
-                                onCommentDraftChange = { commentDraft = it },
-                                replyTarget = replyTarget,
-                                onReplyTargetChange = { replyTarget = it },
-                                onPostComment = onPostComment,
-                                onRequestSignIn = onRequestSignIn,
-                                onChannelClick = onChannelClick,
-                                onContentEntityClick = onContentEntityClick,
-                                onRequestProfile = onRequestProfile,
-                                onSeekToSeconds = { sec -> onSeekTo(sec * 1000L) },
-                                onSelectRelated = onSelectRelated
-                            )
-                        }
+                        WatchBodyContent(
+                            video = video,
+                            creatorPubkey = creatorPubkey,
+                            creator = creator,
+                            currentPosSec = currentPosSec,
+                            availableTabs = availableTabs,
+                            activeTab = activeTab,
+                            onSelectTab = { selectedTab = it },
+                            relatedVideos = relatedVideos,
+                            pinnedZaps = pinnedZaps,
+                            threadedComments = threadedComments,
+                            profiles = profiles,
+                            trustDetails = trustDetails,
+                            videosById = videosById,
+                            videosByCoord = videosByCoord,
+                            viewerPubkey = viewerPubkey,
+                            followedPubkeys = followedPubkeys,
+                            chatImages = chatImages,
+                            muteList = muteList,
+                            liveChatManager = liveChatManager,
+                            canComment = canComment,
+                            isLiked = isLiked,
+                            canLike = canLike,
+                            isSubscribed = isSubscribed,
+                            isWatchLater = isWatchLater,
+                            isDownloaded = isDownloaded,
+                            commentDraft = commentDraft,
+                            onCommentDraftChange = { commentDraft = it },
+                            replyTarget = replyTarget,
+                            onReplyTargetChange = { replyTarget = it },
+                            onChannelClick = onChannelClick,
+                            onToggleSubscribe = onToggleSubscribe,
+                            onLike = onLike,
+                            onOpenZap = onOpenZap,
+                            onToggleWatchLater = onToggleWatchLater,
+                            onDownload = onDownload,
+                            onShare = onShare,
+                            canDelete = canDelete,
+                            onDelete = onDelete,
+                            onPostComment = onPostComment,
+                            onRequestSignIn = onRequestSignIn,
+                            onContentEntityClick = onContentEntityClick,
+                            onRequestProfile = onRequestProfile,
+                            onSeekToSeconds = { sec -> onSeekTo(sec * 1000L) },
+                            onSelectRelated = onSelectRelated,
+                            modifier = Modifier.weight(1f).imePadding()
+                        )
                     }
                     // Tablet right pane: Up Next
                     LazyColumn(
@@ -299,7 +301,7 @@ fun WatchScreen(
                         items(relatedVideos, key = { it.id }) { related ->
                             CompactRelatedVideoRow(
                                 video = related,
-                                profile = profiles[related.pubkey],
+                                profile = profiles[related.creatorPubkey],
                                 onClick = { onSelectRelated(related) }
                             )
                         }
@@ -317,6 +319,7 @@ fun WatchScreen(
                         onTogglePlayPause = onTogglePlayPause,
                         onSeekTo = onSeekTo,
                         onSeekBy = onSeekBy,
+                        onSeekToLiveEdge = onSeekToLiveEdge,
                         onMinimize = onMinimize,
                         onToggleFullscreen = onToggleFullscreen,
                         onEnterPip = onEnterPip,
@@ -327,65 +330,53 @@ fun WatchScreen(
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
                     )
-                    LazyColumn(
-                        modifier = Modifier
-                            .weight(1f)
-                            .imePadding(),
-                        contentPadding = PaddingValues(bottom = 32.dp)
-                    ) {
-                        item {
-                            WatchHeaderSection(
-                                video = video,
-                                creator = creator,
-                                creatorTrustDetail = trustDetails[video.pubkey],
-                                isLiked = isLiked,
-                                canLike = canLike,
-                                isSubscribed = isSubscribed,
-                                isWatchLater = isWatchLater,
-                                isDownloaded = isDownloaded,
-                                onChannelClick = { onChannelClick(video.pubkey) },
-                                onToggleSubscribe = onToggleSubscribe,
-                                onLike = onLike,
-                                onOpenZap = onOpenZap,
-                                onToggleWatchLater = onToggleWatchLater,
-                                onDownload = onDownload,
-                                onShare = onShare,
-                                canDelete = canDelete,
-                                onDelete = onDelete
-                            )
-                        }
-                        item {
-                            WatchTabsBar(
-                                availableTabs = availableTabs,
-                                activeTab = activeTab,
-                                onSelectTab = { selectedTab = it }
-                            )
-                        }
-                        watchTabContent(
-                            activeTab = activeTab,
-                            video = video,
-                            currentPosSec = currentPosSec,
-                            relatedVideos = relatedVideos,
-                            pinnedZaps = pinnedZaps,
-                            threadedComments = threadedComments,
-                            profiles = profiles,
-                            trustDetails = trustDetails,
-                            videosById = videosById,
-                            videosByCoord = videosByCoord,
-                            canComment = canComment,
-                            commentDraft = commentDraft,
-                            onCommentDraftChange = { commentDraft = it },
-                            replyTarget = replyTarget,
-                            onReplyTargetChange = { replyTarget = it },
-                            onPostComment = onPostComment,
-                            onRequestSignIn = onRequestSignIn,
-                            onChannelClick = onChannelClick,
-                            onContentEntityClick = onContentEntityClick,
-                            onRequestProfile = onRequestProfile,
-                            onSeekToSeconds = { sec -> onSeekTo(sec * 1000L) },
-                            onSelectRelated = onSelectRelated
-                        )
-                    }
+                    WatchBodyContent(
+                        video = video,
+                        creatorPubkey = creatorPubkey,
+                        creator = creator,
+                        currentPosSec = currentPosSec,
+                        availableTabs = availableTabs,
+                        activeTab = activeTab,
+                        onSelectTab = { selectedTab = it },
+                        relatedVideos = relatedVideos,
+                        pinnedZaps = pinnedZaps,
+                        threadedComments = threadedComments,
+                        profiles = profiles,
+                        trustDetails = trustDetails,
+                        videosById = videosById,
+                        videosByCoord = videosByCoord,
+                        viewerPubkey = viewerPubkey,
+                        followedPubkeys = followedPubkeys,
+                        chatImages = chatImages,
+                        muteList = muteList,
+                        liveChatManager = liveChatManager,
+                        canComment = canComment,
+                        isLiked = isLiked,
+                        canLike = canLike,
+                        isSubscribed = isSubscribed,
+                        isWatchLater = isWatchLater,
+                        isDownloaded = isDownloaded,
+                        commentDraft = commentDraft,
+                        onCommentDraftChange = { commentDraft = it },
+                        replyTarget = replyTarget,
+                        onReplyTargetChange = { replyTarget = it },
+                        onChannelClick = onChannelClick,
+                        onToggleSubscribe = onToggleSubscribe,
+                        onLike = onLike,
+                        onOpenZap = onOpenZap,
+                        onToggleWatchLater = onToggleWatchLater,
+                        onDownload = onDownload,
+                        onShare = onShare,
+                        canDelete = canDelete,
+                        onDelete = onDelete,
+                        onPostComment = onPostComment,
+                        onRequestSignIn = onRequestSignIn,
+                        onContentEntityClick = onContentEntityClick,
+                        onRequestProfile = onRequestProfile,
+                        onSeekToSeconds = { sec -> onSeekTo(sec * 1000L) },
+                        onSelectRelated = onSelectRelated,
+                        modifier = Modifier.weight(1f).imePadding()
+                    )
                 }
             }
         }
@@ -447,6 +438,245 @@ fun WatchScreen(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WatchBodyContent(
+    video: VideoItem,
+    creatorPubkey: String,
+    creator: ProfileMetadata?,
+    currentPosSec: Long,
+    availableTabs: List<Pair<WatchTab, String>>,
+    activeTab: WatchTab,
+    onSelectTab: (WatchTab) -> Unit,
+    relatedVideos: List<VideoItem>,
+    pinnedZaps: List<TimelineZap>,
+    threadedComments: List<ThreadedCommentRow>,
+    profiles: Map<String, ProfileMetadata>,
+    trustDetails: Map<String, TrustScoreDetail>,
+    videosById: Map<String, VideoItem>,
+    videosByCoord: Map<String, VideoItem>,
+    viewerPubkey: String?,
+    followedPubkeys: Set<String>,
+    chatImages: ChatImages,
+    muteList: MuteListSnapshot,
+    liveChatManager: LiveChatManager?,
+    canComment: Boolean,
+    isLiked: Boolean,
+    canLike: Boolean,
+    isSubscribed: Boolean,
+    isWatchLater: Boolean,
+    isDownloaded: Boolean,
+    commentDraft: String,
+    onCommentDraftChange: (String) -> Unit,
+    replyTarget: VideoComment?,
+    onReplyTargetChange: (VideoComment?) -> Unit,
+    onChannelClick: (String) -> Unit,
+    onToggleSubscribe: () -> Unit,
+    onLike: () -> Unit,
+    onOpenZap: () -> Unit,
+    onToggleWatchLater: () -> Unit,
+    onDownload: () -> Unit,
+    onShare: () -> Unit,
+    canDelete: Boolean,
+    onDelete: (deleteBlobs: Boolean) -> Unit,
+    onPostComment: (text: String, replyTo: VideoComment?) -> Unit,
+    onRequestSignIn: () -> Unit,
+    onContentEntityClick: (NostrEntity) -> Unit,
+    onRequestProfile: (String) -> Unit,
+    onSeekToSeconds: (Long) -> Unit,
+    onSelectRelated: (VideoItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (video.liveStreamAddress != null && liveChatManager != null) {
+        Column(modifier = modifier) {
+            LiveStreamHeaderSection(
+                video = video,
+                creatorPubkey = creatorPubkey,
+                creator = creator,
+                creatorTrustDetail = trustDetails[creatorPubkey],
+                isSubscribed = isSubscribed,
+                onChannelClick = { onChannelClick(creatorPubkey) },
+                onToggleSubscribe = onToggleSubscribe,
+                onOpenZap = onOpenZap,
+                onShare = onShare
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            LiveChatPanel(
+                liveChatManager = liveChatManager,
+                streamAddress = video.liveStreamAddress,
+                streamRelays = video.liveRelays,
+                profiles = profiles,
+                trustDetails = trustDetails,
+                videosById = videosById,
+                videosByCoord = videosByCoord,
+                viewerPubkey = viewerPubkey,
+                hostPubkey = creatorPubkey,
+                followedPubkeys = followedPubkeys,
+                chatImages = chatImages,
+                muteList = muteList,
+                canChat = canComment,
+                onProfileClick = onChannelClick,
+                onContentEntityClick = onContentEntityClick,
+                onRequestProfile = onRequestProfile,
+                onRequestSignIn = onRequestSignIn,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    } else {
+        LazyColumn(
+            modifier = modifier,
+            contentPadding = PaddingValues(bottom = 32.dp)
+        ) {
+            item {
+                WatchHeaderSection(
+                    video = video,
+                    creator = creator,
+                    creatorTrustDetail = trustDetails[creatorPubkey],
+                    isLiked = isLiked,
+                    canLike = canLike,
+                    isSubscribed = isSubscribed,
+                    isWatchLater = isWatchLater,
+                    isDownloaded = isDownloaded,
+                    onChannelClick = { onChannelClick(creatorPubkey) },
+                    onToggleSubscribe = onToggleSubscribe,
+                    onLike = onLike,
+                    onOpenZap = onOpenZap,
+                    onToggleWatchLater = onToggleWatchLater,
+                    onDownload = onDownload,
+                    onShare = onShare,
+                    canDelete = canDelete,
+                    onDelete = onDelete
+                )
+            }
+            item {
+                WatchTabsBar(
+                    availableTabs = availableTabs,
+                    activeTab = activeTab,
+                    onSelectTab = onSelectTab
+                )
+            }
+            watchTabContent(
+                activeTab = activeTab,
+                video = video,
+                currentPosSec = currentPosSec,
+                relatedVideos = relatedVideos,
+                pinnedZaps = pinnedZaps,
+                threadedComments = threadedComments,
+                profiles = profiles,
+                trustDetails = trustDetails,
+                videosById = videosById,
+                videosByCoord = videosByCoord,
+                viewerPubkey = viewerPubkey,
+                followedPubkeys = followedPubkeys,
+                chatImages = chatImages,
+                canComment = canComment,
+                commentDraft = commentDraft,
+                onCommentDraftChange = onCommentDraftChange,
+                replyTarget = replyTarget,
+                onReplyTargetChange = onReplyTargetChange,
+                onPostComment = onPostComment,
+                onRequestSignIn = onRequestSignIn,
+                onChannelClick = onChannelClick,
+                onContentEntityClick = onContentEntityClick,
+                onRequestProfile = onRequestProfile,
+                onSeekToSeconds = onSeekToSeconds,
+                onSelectRelated = onSelectRelated
+            )
+        }
+    }
+}
+
+@Composable
+private fun LiveStreamHeaderSection(
+    video: VideoItem,
+    creatorPubkey: String,
+    creator: ProfileMetadata?,
+    creatorTrustDetail: TrustScoreDetail?,
+    isSubscribed: Boolean,
+    onChannelClick: () -> Unit,
+    onToggleSubscribe: () -> Unit,
+    onOpenZap: () -> Unit,
+    onShare: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .background(ProjectionVermilion, RoundedCornerShape(4.dp))
+                    .padding(horizontal = 6.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.live_badge),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White
+                )
+            }
+            Text(
+                text = video.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(onClick = onChannelClick),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                CreatorAvatar(
+                    pictureUrl = creator?.picture,
+                    name = creator?.bestName ?: Nip19.shortNpub(creatorPubkey),
+                    size = 30.dp
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = creator?.bestName ?: Nip19.shortNpub(creatorPubkey),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                Spacer(Modifier.width(4.dp))
+                TrustBadge(detail = creatorTrustDetail)
+            }
+            Button(
+                onClick = onToggleSubscribe,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (isSubscribed) MaterialTheme.colorScheme.surfaceContainerHigh else ProjectionVermilion,
+                    contentColor = if (isSubscribed) MaterialTheme.colorScheme.onSurface else Color.White
+                ),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    stringResource(if (isSubscribed) R.string.watch_following else R.string.watch_follow),
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+            IconButton(onClick = onOpenZap, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Rounded.Bolt, contentDescription = stringResource(R.string.watch_zap))
+            }
+            IconButton(onClick = onShare, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.watch_share))
             }
         }
     }
@@ -728,6 +958,9 @@ private fun LazyListScope.watchTabContent(
     trustDetails: Map<String, TrustScoreDetail>,
     videosById: Map<String, VideoItem>,
     videosByCoord: Map<String, VideoItem>,
+    viewerPubkey: String?,
+    followedPubkeys: Set<String>,
+    chatImages: ChatImages,
     canComment: Boolean,
     commentDraft: String,
     onCommentDraftChange: (String) -> Unit,
@@ -747,7 +980,7 @@ private fun LazyListScope.watchTabContent(
             items(relatedVideos.take(20), key = { it.id }) { related ->
                 CompactRelatedVideoRow(
                     video = related,
-                    profile = profiles[related.pubkey],
+                    profile = profiles[related.creatorPubkey],
                     onClick = { onSelectRelated(related) },
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 7.dp)
                 )
@@ -785,6 +1018,10 @@ private fun LazyListScope.watchTabContent(
                         trustDetails = trustDetails,
                         videosById = videosById,
                         videosByCoord = videosByCoord,
+                        viewerPubkey = viewerPubkey,
+                        hostPubkey = video.creatorPubkey,
+                        followedPubkeys = followedPubkeys,
+                        chatImages = chatImages,
                         canComment = canComment,
                         onReply = { onReplyTargetChange(it) },
                         onProfileClick = onChannelClick,
@@ -946,7 +1183,21 @@ private fun CompactRelatedVideoRow(
                     modifier = Modifier.fillMaxSize()
                 )
             }
-            if (video.durationSeconds > 0L) {
+            if (video.isLive) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(5.dp)
+                        .background(ProjectionVermilion, RoundedCornerShape(4.dp))
+                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.live_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White
+                    )
+                }
+            } else if (video.durationSeconds > 0L) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -972,7 +1223,7 @@ private fun CompactRelatedVideoRow(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = profile?.bestName ?: Nip19.shortNpub(video.pubkey),
+                text = profile?.bestName ?: Nip19.shortNpub(video.creatorPubkey),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

@@ -234,7 +234,7 @@ fun LazyListScope.mixedFeedItems(
                     val video = row.videos.first()
                     VideoFeedItem(
                         video = video,
-                        profile = profiles[video.pubkey],
+                        profile = profiles[video.creatorPubkey],
                         watchProgressFraction = watchProgressMap[video.id] ?: 0f,
                         isGridItem = false,
                         showAuthor = showAuthor,
@@ -256,7 +256,7 @@ fun LazyListScope.mixedFeedItems(
                             Box(modifier = Modifier.weight(1f)) {
                                 VideoFeedItem(
                                     video = video,
-                                    profile = profiles[video.pubkey],
+                                    profile = profiles[video.creatorPubkey],
                                     watchProgressFraction = watchProgressMap[video.id] ?: 0f,
                                     isGridItem = true,
                                     showAuthor = showAuthor,

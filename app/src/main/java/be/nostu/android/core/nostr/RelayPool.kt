@@ -1,9 +1,13 @@
 package be.nostu.android.core.nostr
 
 import be.nostu.android.util.ignoringErrors
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -11,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
@@ -101,6 +106,9 @@ class RelayPool(
         /** An ephemeral socket no subscription targets any more is closed after this long. */
         const val EPHEMERAL_IDLE_MS = 90_000L
         const val EPHEMERAL_SWEEP_MS = 30_000L
+        const val PER_RELAY_CONNECT_TIMEOUT_MS = 5_000L
+        const val PER_RELAY_SEND_TIMEOUT_MS = 5_000L
+        const val PER_RELAY_TOTAL_TIMEOUT_MS = 8_000L
     }
 
     init {
@@ -119,6 +127,7 @@ class RelayPool(
     private val incomingEvents = MutableSharedFlow<RelayEventMessage>(extraBufferCapacity = 2048)
     private val eoseFlow = MutableSharedFlow<Pair<String, String>>(extraBufferCapacity = 256)
     private val countFlow = MutableSharedFlow<Triple<String, String, Int>>(extraBufferCapacity = 256)
+    private val okFlow = MutableSharedFlow<Pair<String, RelayPublishResult>>(extraBufferCapacity = 256)
 
     fun setRelays(configs: List<RelayConfig>) {
         val targetUrls = configs.map { normalizeRelayUrl(it.url) }.toSet()
@@ -288,11 +297,13 @@ class RelayPool(
                 "OK" -> {
                     if (arr.size < 3) return
                     val eventId = arr.getOrNull(1)?.jsonPrimitive?.contentOrNull ?: return
-                    val waiter = publishWaiters[eventId] ?: return
-                    if (!waiter.pending.remove(relayUrl)) return
                     val accepted = arr.getOrNull(2)?.jsonPrimitive?.booleanOrNull ?: false
                     val message = arr.getOrNull(3)?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
-                    waiter.results[relayUrl] = RelayPublishResult(relayUrl, accepted, message)
+                    val result = RelayPublishResult(relayUrl, accepted, message)
+                    okFlow.tryEmit(eventId to result)
+                    val waiter = publishWaiters[eventId] ?: return
+                    if (!waiter.pending.remove(relayUrl)) return
+                    waiter.results[relayUrl] = result
                     waiter.signal.trySend(Unit)
                 }
             }
@@ -524,6 +535,144 @@ class RelayPool(
             return responses
         } finally {
             publishWaiters.remove(event.id, waiter)
+        }
+    }
+
+    /**
+     * Broadcasts [event] in parallel to every valid target relay with per-relay NIP-20 `OK` tracking
+     * (per OUTGOING_DELIVERY_SPEC §5):
+     * - Fast path: reuses an already-connected pooled socket (`5s` send timeout).
+     * - Fallback: if not pooled or non-rejection error, opens one dedicated socket (`5s` connect + `5s` send).
+     * - Never retries explicit relay rejections (`OK false`).
+     * - Enforces an `8s` hard per-relay ceiling → [RelayDeliveryState.Timeout].
+     */
+    suspend fun publishEventPerRelay(
+        event: NostrEvent,
+        targetRelays: List<String>,
+        onRelayResult: (String, RelayDeliveryState) -> Unit = { _, _ -> }
+    ): List<Pair<String, RelayDeliveryState>> {
+        val targets = targetRelays
+            .mapNotNull { OutboxRouter.normalizeRelayUrl(it, allowLocalWs = true) }
+            .distinct()
+        if (targets.isEmpty()) return emptyList()
+
+        val payload = buildJsonArray {
+            add(JsonPrimitive("EVENT"))
+            add(json.parseToJsonElement(json.encodeToString(event)))
+        }.toString()
+
+        return coroutineScope {
+            targets.map { url ->
+                async(Dispatchers.IO) {
+                    val outcome = withTimeoutOrNull(PER_RELAY_TOTAL_TIMEOUT_MS) {
+                        publishToSingleRelay(url, event.id, payload)
+                    } ?: RelayDeliveryState.Timeout
+                    onRelayResult(url, outcome)
+                    url to outcome
+                }
+            }.awaitAll()
+        }
+    }
+
+    private suspend fun publishToSingleRelay(
+        url: String,
+        eventId: String,
+        payload: String
+    ): RelayDeliveryState {
+        // Fast path: reuse an already-connected pooled WebSocket if available.
+        val pooled = sockets[url]
+        if (pooled != null && _relayStates.value[url] == RelayConnectionState.CONNECTED) {
+            val pooledResult = trySendOnPooledSocket(url, pooled, eventId, payload)
+            if (pooledResult is RelayDeliveryState.Confirmed || pooledResult is RelayDeliveryState.Rejected) {
+                return pooledResult
+            }
+        }
+        // Fallback: open a dedicated short-lived WebSocket once for non-rejection failures / unconnected relays.
+        return sendOnDedicatedSocket(url, eventId, payload)
+    }
+
+    private suspend fun trySendOnPooledSocket(
+        url: String,
+        ws: WebSocket,
+        eventId: String,
+        payload: String
+    ): RelayDeliveryState {
+        val deferred = CompletableDeferred<RelayDeliveryState>()
+        val collector = scope.launch {
+            okFlow.collect { (id, res) ->
+                if (id == eventId && res.relayUrl == url) {
+                    deferred.complete(
+                        if (res.accepted) RelayDeliveryState.Confirmed
+                        else RelayDeliveryState.Rejected(res.message ?: "rejected")
+                    )
+                }
+            }
+        }
+        return try {
+            if (!ws.send(payload)) {
+                RelayDeliveryState.Failed("socket closed")
+            } else {
+                withTimeoutOrNull(PER_RELAY_SEND_TIMEOUT_MS) { deferred.await() }
+                    ?: RelayDeliveryState.Timeout
+            }
+        } finally {
+            collector.cancel()
+        }
+    }
+
+    private suspend fun sendOnDedicatedSocket(
+        url: String,
+        eventId: String,
+        payload: String
+    ): RelayDeliveryState {
+        val opened = CompletableDeferred<Boolean>()
+        val result = CompletableDeferred<RelayDeliveryState>()
+        val request = runCatching { Request.Builder().url(url).build() }.getOrElse { err ->
+            return RelayDeliveryState.Failed(err.message ?: "invalid relay url")
+        }
+        val ws = okHttpClient.newWebSocket(request, object : WebSocketListener() {
+            override fun onOpen(webSocket: WebSocket, response: Response) {
+                opened.complete(true)
+                if (!webSocket.send(payload)) {
+                    result.complete(RelayDeliveryState.Failed("send failed"))
+                }
+            }
+
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                ignoringErrors {
+                    val arr = json.parseToJsonElement(text) as? JsonArray ?: return
+                    if (arr.getOrNull(0)?.jsonPrimitive?.contentOrNull != "OK") return
+                    if (arr.getOrNull(1)?.jsonPrimitive?.contentOrNull != eventId) return
+                    val accepted = arr.getOrNull(2)?.jsonPrimitive?.booleanOrNull ?: false
+                    val reason = arr.getOrNull(3)?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+                    result.complete(
+                        if (accepted) RelayDeliveryState.Confirmed
+                        else RelayDeliveryState.Rejected(reason ?: "rejected")
+                    )
+                }
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                val msg = t.message?.takeIf { it.isNotBlank() } ?: "connection failed"
+                opened.complete(false)
+                result.complete(RelayDeliveryState.Failed(msg))
+            }
+
+            override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                opened.complete(false)
+                result.complete(RelayDeliveryState.Failed(reason.ifBlank { "closed ($code)" }))
+            }
+        })
+        return try {
+            val connected = withTimeoutOrNull(PER_RELAY_CONNECT_TIMEOUT_MS) { opened.await() }
+            when (connected) {
+                null -> RelayDeliveryState.Timeout
+                false -> if (result.isCompleted) result.await() else RelayDeliveryState.Failed("connection failed")
+                true -> withTimeoutOrNull(PER_RELAY_SEND_TIMEOUT_MS) { result.await() }
+                    ?: RelayDeliveryState.Timeout
+            }
+        } finally {
+            ignoringErrors { ws.close(1000, "Done") }
         }
     }
 

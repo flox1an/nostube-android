@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import be.nostu.android.core.nostr.ChatImages
 import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.Nip71Parser
 import be.nostu.android.core.nostr.NostrEntity
@@ -210,6 +211,10 @@ fun CommentRowItem(
     trustDetails: Map<String, TrustScoreDetail> = emptyMap(),
     videosById: Map<String, VideoItem> = emptyMap(),
     videosByCoord: Map<String, VideoItem> = emptyMap(),
+    viewerPubkey: String? = null,
+    hostPubkey: String? = null,
+    followedPubkeys: Set<String> = emptySet(),
+    chatImages: ChatImages = ChatImages.TRUSTED,
     canComment: Boolean,
     onReply: (VideoComment) -> Unit,
     onProfileClick: (String) -> Unit,
@@ -265,17 +270,32 @@ fun CommentRowItem(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Spacer(Modifier.height(3.dp))
-            NostrRichText(
-                text = comment.content,
-                profiles = profiles,
-                videosById = videosById,
-                videosByCoord = videosByCoord,
-                onProfileClick = onProfileClick,
-                onContentEntityClick = onContentEntityClick,
-                onRequestProfile = onRequestProfile,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+            val commentText = remember(comment.content, chatImages) {
+                chatMessageText(comment.content, chatImages)
+            }
+            if (commentText.isNotBlank()) {
+                Spacer(Modifier.height(3.dp))
+                NostrRichText(
+                    text = commentText,
+                    profiles = profiles,
+                    videosById = videosById,
+                    videosByCoord = videosByCoord,
+                    onProfileClick = onProfileClick,
+                    onContentEntityClick = onContentEntityClick,
+                    onRequestProfile = onRequestProfile,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            ChatPictures(
+                content = comment.content,
+                authorPubkey = comment.pubkey,
+                viewerPubkey = viewerPubkey,
+                hostPubkey = hostPubkey,
+                followedPubkeys = followedPubkeys,
+                trustScore = trustDetails[comment.pubkey]?.score,
+                setting = chatImages,
+                modifier = Modifier.padding(top = 4.dp)
             )
             if (canComment) {
                 Spacer(Modifier.height(4.dp))
@@ -318,6 +338,10 @@ fun CommentsBottomSheet(
     trustDetails: Map<String, TrustScoreDetail> = emptyMap(),
     videosById: Map<String, VideoItem> = emptyMap(),
     videosByCoord: Map<String, VideoItem> = emptyMap(),
+    viewerPubkey: String? = null,
+    hostPubkey: String? = null,
+    followedPubkeys: Set<String> = emptySet(),
+    chatImages: ChatImages = ChatImages.TRUSTED,
     canComment: Boolean,
     onPostComment: (text: String, replyTo: VideoComment?) -> Unit,
     onProfileClick: (String) -> Unit,
@@ -392,6 +416,10 @@ fun CommentsBottomSheet(
                             trustDetails = trustDetails,
                             videosById = videosById,
                             videosByCoord = videosByCoord,
+                            viewerPubkey = viewerPubkey,
+                            hostPubkey = hostPubkey,
+                            followedPubkeys = followedPubkeys,
+                            chatImages = chatImages,
                             canComment = canComment,
                             onReply = { replyTarget = it },
                             onProfileClick = onProfileClick,

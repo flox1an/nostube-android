@@ -23,7 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +58,7 @@ fun MiniPlayerBar(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val playback by progressFlow.collectAsState()
+    val playback by progressFlow.collectAsStateWithLifecycle()
     val video = state.activeVideo ?: return
     val progress = if (playback.durationMs > 0L) {
         (playback.positionMs.toFloat() / playback.durationMs.toFloat()).coerceIn(0f, 1f)
@@ -78,19 +78,21 @@ fun MiniPlayerBar(
             .clickable(onClick = onExpand)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // 2dp Criterion vermilion projection progress track
+            // 2dp Criterion vermilion projection progress track (solid vermilion for live streams)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.5.dp)
-                    .background(MaterialTheme.colorScheme.outlineVariant)
+                    .background(if (video.isLive) ProjectionVermilion else MaterialTheme.colorScheme.outlineVariant)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress)
-                        .height(2.5.dp)
-                        .background(ProjectionVermilion)
-                )
+                if (!video.isLive) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(progress)
+                            .height(2.5.dp)
+                            .background(ProjectionVermilion)
+                    )
+                }
             }
 
             Row(
@@ -127,9 +129,13 @@ fun MiniPlayerBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    val liveBadgeText = stringResource(R.string.live_badge)
                     val subtitle = buildString {
                         append(creatorProfile?.bestName ?: "")
-                        if (playback.durationMs > 0L) {
+                        if (video.isLive) {
+                            if (isNotEmpty()) append(" · ")
+                            append("● $liveBadgeText")
+                        } else if (playback.durationMs > 0L) {
                             if (isNotEmpty()) append(" · ")
                             append(Nip71Parser.formatDuration(playback.positionMs / 1000))
                             append(" / ")

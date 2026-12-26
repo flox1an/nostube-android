@@ -580,7 +580,7 @@ fun HomeScreen(
                         ) { video ->
                             VideoFeedItem(
                                 video = video,
-                                profile = profiles[video.pubkey],
+                                profile = profiles[video.creatorPubkey],
                                 watchProgressFraction = watchProgressMap[video.id] ?: 0f,
                                 isGridItem = gridColumns > 1,
                                 blurNsfwPreview = blurNsfwPreview,

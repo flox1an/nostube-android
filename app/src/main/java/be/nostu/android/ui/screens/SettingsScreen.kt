@@ -61,7 +61,9 @@ import be.nostu.android.R
 import be.nostu.android.NosTubeApplication
 import be.nostu.android.core.nostr.AccountState
 import be.nostu.android.core.nostr.BlossomServerConfig
+import be.nostu.android.core.nostr.ChatImages
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
+import be.nostu.android.core.nostr.OutboxRouter
 import be.nostu.android.core.nostr.allowLocalhostMedia
 import be.nostu.android.core.nostr.Nip19
 import be.nostu.android.core.nostr.NsfwFilterMode
@@ -96,6 +98,10 @@ fun SettingsScreen(
     blossomProbe: suspend (String) -> Boolean = { false },
     /** Replaces the configured relays with the account's own kind 10002 list. */
     onRestoreRelays: suspend () -> Result<List<RelayConfig>> = { Result.failure(IllegalStateException("Not available")) },
+    /** Signed-in user's synced NIP-65 Inbox/Outbox list (kind 10002). */
+    ownNip65Relays: List<RelayConfig> = emptyList(),
+    /** Publishes updated NIP-65 Inbox/Outbox relays (`kind 10002`) to Nostr. */
+    onPublishNip65Relays: suspend (List<RelayConfig>) -> Result<List<RelayConfig>> = { Result.failure(IllegalStateException("Not available")) },
     /** Replaces the configured Blossom servers with the account's own kind 10063 list. */
     onRestoreBlossomServers: suspend () -> Result<List<BlossomServerConfig>> = { Result.failure(IllegalStateException("Not available")) },
 ) {
@@ -109,6 +115,11 @@ fun SettingsScreen(
         snapshotFlow { keyField.text.toString() }.collect { authError = null }
     }
     var newRelayUrl by remember { mutableStateOf("") }
+    var newNip65RelayUrl by remember { mutableStateOf("") }
+    var newPrivateRelayUrl by remember { mutableStateOf("") }
+    var nip65Draft by remember(ownNip65Relays) { mutableStateOf(ownNip65Relays) }
+    var nip65Publishing by remember { mutableStateOf(false) }
+    var nip65Note by remember { mutableStateOf<String?>(null) }
     var newBlossomUrl by remember { mutableStateOf("") }
     var nwcInput by remember(settings.nwcUri) { mutableStateOf(settings.nwcUri) }
     var cacheBytes by remember { mutableLongStateOf(MediaCacheProvider.cacheSizeBytes(context)) }
@@ -260,6 +271,28 @@ fun SettingsScreen(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.settings_chat_images), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.settings_chat_images_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ChatImages.entries.forEach { mode ->
+                        FilterChip(
+                            selected = settings.chatImages == mode,
+                            onClick = { scope.launch { preferences.setChatImages(mode) } },
+                            label = { Text(stringResource(when (mode) {
+                                ChatImages.TRUSTED -> R.string.settings_chat_images_trusted
+                                ChatImages.ALL -> R.string.settings_chat_images_all
+                                ChatImages.OFF -> R.string.settings_chat_images_off
+                            })) }
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.settings_content_safety), style = MaterialTheme.typography.titleSmall)
                 Text(
                     stringResource(R.string.settings_content_safety_description),
@@ -306,8 +339,15 @@ fun SettingsScreen(
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-            // 3. Relays
-            Text(stringResource(R.string.settings_relays_count, settings.relays.size), style = MaterialTheme.typography.titleMedium)
+            // 3a. Video Feed Relays (Custom Content Sources)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.settings_relays_count, settings.relays.size), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_video_relays_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             settings.relays.forEach { relay ->
                 val st = relayStates[relay.url] ?: RelayConnectionState.DISCONNECTED
                 val dotColor = when (st) {
@@ -403,6 +443,212 @@ fun SettingsScreen(
                     }
                 ) {
                     Text(stringResource(R.string.settings_relays_defaults))
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 3b. Personal NIP-65 Inbox & Outbox Relays (kind 10002)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.settings_nip65_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_nip65_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (!account.isLoggedIn) {
+                Text(
+                    stringResource(R.string.settings_nip65_signin),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                if (nip65Draft.isEmpty()) {
+                    Text(
+                        stringResource(R.string.settings_nip65_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    nip65Draft.forEachIndexed { idx, relay ->
+                        val st = relayStates[relay.url] ?: RelayConnectionState.DISCONNECTED
+                        val dotColor = when (st) {
+                            RelayConnectionState.CONNECTED -> RelayEmerald
+                            RelayConnectionState.CONNECTING -> RelayAmber
+                            RelayConnectionState.ERROR -> LiveCrimson
+                            RelayConnectionState.DISCONNECTED -> MaterialTheme.colorScheme.outline
+                        }
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(modifier = Modifier.size(9.dp).clip(CircleShape).background(dotColor))
+                                Spacer(Modifier.width(10.dp))
+                                Text(relay.url, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                                if (account.canSign) {
+                                    IconButton(
+                                        onClick = {
+                                            nip65Draft = nip65Draft.filterIndexed { i, _ -> i != idx }
+                                        },
+                                        modifier = Modifier.size(40.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.settings_remove_relay))
+                                    }
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.padding(start = 19.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                FilterChip(
+                                    selected = relay.read,
+                                    enabled = account.canSign,
+                                    onClick = {
+                                        val nextRead = !relay.read
+                                        if (nextRead || relay.write) {
+                                            nip65Draft = nip65Draft.mapIndexed { i, r ->
+                                                if (i == idx) r.copy(read = nextRead) else r
+                                            }
+                                        }
+                                    },
+                                    label = { Text(stringResource(R.string.settings_nip65_inbox)) }
+                                )
+                                FilterChip(
+                                    selected = relay.write,
+                                    enabled = account.canSign,
+                                    onClick = {
+                                        val nextWrite = !relay.write
+                                        if (nextWrite || relay.read) {
+                                            nip65Draft = nip65Draft.mapIndexed { i, r ->
+                                                if (i == idx) r.copy(write = nextWrite) else r
+                                            }
+                                        }
+                                    },
+                                    label = { Text(stringResource(R.string.settings_nip65_outbox)) }
+                                )
+                            }
+                        }
+                    }
+                }
+                if (account.canSign) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = newNip65RelayUrl,
+                            onValueChange = { newNip65RelayUrl = it },
+                            placeholder = { Text("wss://relay.damus.io") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(
+                            onClick = {
+                                val normalized = OutboxRouter.normalizeRelayUrl(newNip65RelayUrl, allowLocalWs = false)
+                                if (normalized != null && nip65Draft.none { it.url == normalized }) {
+                                    nip65Draft = nip65Draft + RelayConfig(
+                                        url = normalized,
+                                        name = normalized.substringAfter("://"),
+                                        read = true,
+                                        write = true
+                                    )
+                                    newNip65RelayUrl = ""
+                                }
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_relay))
+                        }
+                    }
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                nip65Publishing = true
+                                nip65Note = null
+                                onPublishNip65Relays(nip65Draft).fold(
+                                    onSuccess = { published ->
+                                        nip65Draft = published
+                                        nip65Note = context.getString(R.string.settings_nip65_published, published.size)
+                                    },
+                                    onFailure = { err ->
+                                        nip65Note = err.message ?: context.getString(R.string.settings_nip65_publish_failed)
+                                    }
+                                )
+                                nip65Publishing = false
+                            }
+                        },
+                        enabled = !nip65Publishing && nip65Draft.isNotEmpty() && nip65Draft != ownNip65Relays,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.settings_nip65_publish))
+                    }
+                }
+                nip65Note?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // 3c. Private Relays (Personal / Self-hosted / Local Citrine)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.settings_private_relays_title, settings.privateRelays.size), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.settings_private_relays_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            settings.privateRelays.forEach { url ->
+                val st = relayStates[url] ?: RelayConnectionState.DISCONNECTED
+                val dotColor = when (st) {
+                    RelayConnectionState.CONNECTED -> RelayEmerald
+                    RelayConnectionState.CONNECTING -> RelayAmber
+                    RelayConnectionState.ERROR -> LiveCrimson
+                    RelayConnectionState.DISCONNECTED -> MaterialTheme.colorScheme.outline
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(modifier = Modifier.size(9.dp).clip(CircleShape).background(dotColor))
+                    Spacer(Modifier.width(10.dp))
+                    Text(url, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    IconButton(
+                        onClick = {
+                            scope.launch {
+                                preferences.setPrivateRelays(settings.privateRelays.filterNot { it == url })
+                            }
+                        },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.settings_remove_private_relay))
+                    }
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = newPrivateRelayUrl,
+                    onValueChange = { newPrivateRelayUrl = it },
+                    placeholder = { Text(stringResource(R.string.settings_private_relays_placeholder)) },
+                    singleLine = true,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = {
+                        val normalized = OutboxRouter.normalizeRelayUrl(newPrivateRelayUrl, allowLocalWs = true)
+                        if (normalized != null) {
+                            scope.launch {
+                                preferences.setPrivateRelays((settings.privateRelays + normalized).distinct())
+                                newPrivateRelayUrl = ""
+                            }
+                        }
+                    },
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.settings_add_private_relay))
                 }
             }
 

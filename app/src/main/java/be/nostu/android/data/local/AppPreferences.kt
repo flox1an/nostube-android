@@ -1,6 +1,7 @@
 package be.nostu.android.data.local
 
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -8,6 +9,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import be.nostu.android.core.nostr.BlossomServerConfig
 import be.nostu.android.core.nostr.BrowseSource
+import be.nostu.android.core.nostr.ChatImages
 import be.nostu.android.core.nostr.ContentSafety
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
 import be.nostu.android.core.nostr.NsfwFilterMode
@@ -43,15 +45,18 @@ data class OwnUpload(
     val createdAt: Long = 0L
 )
 
+@Immutable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.DARK,
     val fontSizePreset: FontSizePreset = FontSizePreset.STANDARD,
     val relays: List<RelayConfig> = DefaultNosTubeConfig.DEFAULT_RELAYS,
+    val privateRelays: List<String> = emptyList(),
     val blossomServers: List<BlossomServerConfig> = DefaultNosTubeConfig.DEFAULT_BLOSSOM_SERVERS,
     val preferredQuality: String = "highest",
     val nsfwFilterMode: NsfwFilterMode = NsfwFilterMode.HIDE,
     val nsfwAgeConfirmed: Boolean = false,
     val nwcUri: String = "",
+    val chatImages: ChatImages = ChatImages.TRUSTED,
     val trustFilterEnabled: Boolean = true,
     val trustFilterWarningShown: Boolean = false,
     val groupPerDayEnabled: Boolean = true,
@@ -72,11 +77,13 @@ class AppPreferences(private val context: Context) {
         val THEME = stringPreferencesKey("theme_mode")
         val FONT_SIZE = stringPreferencesKey("font_size_preset")
         val RELAYS = stringPreferencesKey("relays_json")
+        val PRIVATE_RELAYS = stringPreferencesKey("private_relays_json")
         val BLOSSOM = stringPreferencesKey("blossom_json")
         val QUALITY = stringPreferencesKey("preferred_quality")
         val NSFW_MODE = stringPreferencesKey("nsfw_filter_mode")
         val NSFW_AGE_CONFIRMED = booleanPreferencesKey("nsfw_age_confirmed")
         val NWC_URI = stringPreferencesKey("nwc_uri")
+        val CHAT_IMAGES = stringPreferencesKey("chat_images")
         val TRUST_FILTER_ENABLED = booleanPreferencesKey("trust_filter_enabled")
         val TRUST_FILTER_WARNING_SHOWN = booleanPreferencesKey("trust_filter_warning_shown")
         val GROUP_PER_DAY_ENABLED = booleanPreferencesKey("group_per_day_enabled")
@@ -93,6 +100,9 @@ class AppPreferences(private val context: Context) {
         val relays = prefs[Keys.RELAYS]?.let {
             runCatching { json.decodeFromString<List<RelayConfig>>(it) }.getOrNull()
         } ?: DefaultNosTubeConfig.DEFAULT_RELAYS
+        val privateRelays = prefs[Keys.PRIVATE_RELAYS]?.let {
+            runCatching { json.decodeFromString<List<String>>(it) }.getOrNull()
+        } ?: emptyList()
         val blossom = prefs[Keys.BLOSSOM]?.let {
             runCatching { json.decodeFromString<List<BlossomServerConfig>>(it) }.getOrNull()
         } ?: DefaultNosTubeConfig.DEFAULT_BLOSSOM_SERVERS
@@ -107,12 +117,15 @@ class AppPreferences(private val context: Context) {
             themeMode = theme,
             fontSizePreset = fontSize,
             relays = relays,
+            privateRelays = privateRelays,
             blossomServers = blossom,
             preferredQuality = prefs[Keys.QUALITY] ?: "highest",
             nsfwFilterMode = prefs[Keys.NSFW_MODE]?.let { runCatching { NsfwFilterMode.valueOf(it) }.getOrNull() }
                 ?: NsfwFilterMode.HIDE,
             nsfwAgeConfirmed = prefs[Keys.NSFW_AGE_CONFIRMED] ?: false,
             nwcUri = prefs[Keys.NWC_URI] ?: "",
+            chatImages = prefs[Keys.CHAT_IMAGES]?.let { runCatching { ChatImages.valueOf(it) }.getOrNull() }
+                ?: ChatImages.TRUSTED,
             trustFilterEnabled = prefs[Keys.TRUST_FILTER_ENABLED] ?: true,
             trustFilterWarningShown = prefs[Keys.TRUST_FILTER_WARNING_SHOWN] ?: false,
             groupPerDayEnabled = prefs[Keys.GROUP_PER_DAY_ENABLED] ?: true,
@@ -134,6 +147,10 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[Keys.RELAYS] = json.encodeToString(relays) }
     }
 
+    suspend fun setPrivateRelays(relays: List<String>) {
+        context.dataStore.edit { it[Keys.PRIVATE_RELAYS] = json.encodeToString(relays.distinct()) }
+    }
+
     suspend fun setBlossomServers(servers: List<BlossomServerConfig>) {
         context.dataStore.edit { it[Keys.BLOSSOM] = json.encodeToString(servers) }
     }
@@ -151,6 +168,10 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setNwcUri(uri: String) {
         context.dataStore.edit { it[Keys.NWC_URI] = uri.trim() }
+    }
+
+    suspend fun setChatImages(mode: ChatImages) {
+        context.dataStore.edit { it[Keys.CHAT_IMAGES] = mode.name }
     }
 
     suspend fun setTrustFilterEnabled(enabled: Boolean, markWarningShown: Boolean = false) {

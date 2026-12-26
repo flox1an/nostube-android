@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -58,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -103,6 +105,10 @@ fun VideoPlayerSurface(
     onTogglePlayPause: () -> Unit,
     onSeekTo: (Long) -> Unit,
     onSeekBy: (Long) -> Unit,
+    onSeekToLiveEdge: () -> Unit = {
+        exoPlayer.seekToDefaultPosition()
+        if (!exoPlayer.isPlaying) exoPlayer.play()
+    },
     onMinimize: () -> Unit,
     onToggleFullscreen: () -> Unit,
     onEnterPip: () -> Unit,
@@ -417,8 +423,11 @@ fun VideoPlayerSurface(
                     IconButton(onClick = onEnterPip, modifier = Modifier.size(48.dp)) {
                         Icon(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.player_picture_in_picture), tint = ArchivalOffWhite)
                     }
-                    IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.Rounded.Tune, stringResource(R.string.player_quality_and_speed), tint = ArchivalOffWhite)
+                    val showSettingsButton = state.activeVideo?.isLive != true || state.activeVideo.variants.size > 1
+                    if (showSettingsButton) {
+                        IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
+                            Icon(Icons.Rounded.Tune, stringResource(R.string.player_quality_and_speed), tint = ArchivalOffWhite)
+                        }
                     }
                 }
 
@@ -459,40 +468,40 @@ fun VideoPlayerSurface(
                     }
                 }
 
-                // Bottom bar: Timecode + Scrubber + Fullscreen
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.BottomCenter)
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                ) {
+                // Bottom bar: LIVE jump pill + Fullscreen (live) OR Timecode + Scrubber + Fullscreen (VOD)
+                val isLive = state.activeVideo?.isLive == true
+                if (isLive) {
+                    val isBehindLiveEdge = progress.durationMs > 0L &&
+                        (progress.durationMs - progress.positionMs) > 12_000L
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .align(Alignment.BottomCenter)
+                            .padding(start = 12.dp, end = 4.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        val displayPos = if (isScrubbing) (scrubFraction * durationMs).toLong() else progress.positionMs
-                        Text(
-                            text = "${Nip71Parser.formatDuration(displayPos / 1000)} / ${Nip71Parser.formatDuration(progress.durationMs / 1000)}",
-                            style = MaterialTheme.typography.labelMedium.merge(TabularNumeralStyle),
-                            color = ArchivalOffWhite
-                        )
-                        if (activeChapter != null) {
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = "· ${activeChapter.title}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = ArchivalOffWhite.copy(alpha = 0.82f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false)
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(
+                                    if (isBehindLiveEdge) ObsidianGround.copy(alpha = 0.78f)
+                                    else ProjectionVermilion
+                                )
+                                .clickable(onClick = onSeekToLiveEdge)
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(if (isBehindLiveEdge) ArchivalOffWhite.copy(alpha = 0.6f) else Color.White)
                             )
-                        }
-                        if (state.playbackSpeed != 1.0f) {
-                            Spacer(Modifier.width(8.dp))
                             Text(
-                                text = "${state.playbackSpeed}x",
-                                style = MaterialTheme.typography.labelSmall.merge(TabularNumeralStyle),
-                                color = ProjectionVermilion
+                                text = stringResource(R.string.live_badge),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.White
                             )
                         }
                         Spacer(Modifier.weight(1f))
@@ -504,54 +513,100 @@ fun VideoPlayerSurface(
                             )
                         }
                     }
-
-                    // Scrubber with Timeline Zap dots
-                    Box(
+                } else {
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(30.dp),
-                        contentAlignment = Alignment.Center
+                            .align(Alignment.BottomCenter)
+                            .padding(horizontal = 12.dp, vertical = 4.dp)
                     ) {
-                        val durSec = (durationMs / 1000f).coerceAtLeast(1f)
-                        if (timelineZaps.isNotEmpty()) {
-                            Canvas(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 10.dp)
-                                    .height(16.dp)
-                            ) {
-                                val cy = size.height / 2f
-                                timelineZaps.forEach { zap ->
-                                    val ts = zap.timestampSeconds ?: return@forEach
-                                    val x = (ts / durSec).coerceIn(0f, 1f) * size.width
-                                    drawCircle(
-                                        color = LightningGold,
-                                        radius = 3.5.dp.toPx(),
-                                        center = Offset(x, cy)
-                                    )
-                                }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            val displayPos = if (isScrubbing) (scrubFraction * durationMs).toLong() else progress.positionMs
+                            Text(
+                                text = "${Nip71Parser.formatDuration(displayPos / 1000)} / ${Nip71Parser.formatDuration(progress.durationMs / 1000)}",
+                                style = MaterialTheme.typography.labelMedium.merge(TabularNumeralStyle),
+                                color = ArchivalOffWhite
+                            )
+                            if (activeChapter != null) {
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = "· ${activeChapter.title}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ArchivalOffWhite.copy(alpha = 0.82f),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                            }
+                            if (state.playbackSpeed != 1.0f) {
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = "${state.playbackSpeed}x",
+                                    style = MaterialTheme.typography.labelSmall.merge(TabularNumeralStyle),
+                                    color = ProjectionVermilion
+                                )
+                            }
+                            Spacer(Modifier.weight(1f))
+                            IconButton(onClick = onToggleFullscreen, modifier = Modifier.size(48.dp)) {
+                                Icon(
+                                    imageVector = if (state.isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                                    contentDescription = stringResource(R.string.player_toggle_fullscreen),
+                                    tint = ArchivalOffWhite
+                                )
                             }
                         }
 
-                        NostubeSlider(
-                            value = currentFraction,
-                            onValueChange = { frac ->
-                                isScrubbing = true
-                                scrubFraction = frac
-                            },
-                            onValueChangeFinished = {
-                                onSeekTo((scrubFraction * durationMs).toLong())
-                                isScrubbing = false
-                            },
-                            colors = SliderDefaults.colors(
-                                thumbColor = ProjectionVermilion,
-                                activeTrackColor = ProjectionVermilion,
-                                inactiveTrackColor = Color.White.copy(alpha = 0.28f)
-                            ),
+                        // Scrubber with Timeline Zap dots
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(28.dp)
-                        )
+                                .height(30.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val durSec = (durationMs / 1000f).coerceAtLeast(1f)
+                            if (timelineZaps.isNotEmpty()) {
+                                Canvas(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp)
+                                        .height(16.dp)
+                                ) {
+                                    val cy = size.height / 2f
+                                    timelineZaps.forEach { zap ->
+                                        val ts = zap.timestampSeconds ?: return@forEach
+                                        val x = (ts / durSec).coerceIn(0f, 1f) * size.width
+                                        drawCircle(
+                                            color = LightningGold,
+                                            radius = 3.5.dp.toPx(),
+                                            center = Offset(x, cy)
+                                        )
+                                    }
+                                }
+                            }
+
+                            NostubeSlider(
+                                value = currentFraction,
+                                onValueChange = { frac ->
+                                    isScrubbing = true
+                                    scrubFraction = frac
+                                },
+                                onValueChangeFinished = {
+                                    onSeekTo((scrubFraction * durationMs).toLong())
+                                    isScrubbing = false
+                                },
+                                colors = SliderDefaults.colors(
+                                    thumbColor = ProjectionVermilion,
+                                    activeTrackColor = ProjectionVermilion,
+                                    inactiveTrackColor = Color.White.copy(alpha = 0.28f)
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(28.dp)
+                            )
+                        }
                     }
                 }
             }

@@ -1,9 +1,11 @@
 package be.nostu.android.player
 import be.nostu.android.R
 
+import android.content.ComponentName
 import android.content.Context
 import android.net.Uri
 import androidx.annotation.OptIn
+import androidx.compose.runtime.Immutable
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -17,6 +19,9 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.ListenableFuture
 import be.nostu.android.core.nostr.BlossomServerConfig
 import be.nostu.android.core.nostr.DefaultNosTubeConfig
 import be.nostu.android.core.nostr.VideoItem
@@ -39,11 +44,13 @@ import java.io.File
  * surfaces that show it recompose with it — the app root reads [PlayerUiState] and would otherwise
  * recompose twice a second for the whole time something plays.
  */
+@Immutable
 data class PlaybackProgress(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L
 )
 
+@Immutable
 data class PlayerUiState(
     val activeVideo: VideoItem? = null,
     val isExpanded: Boolean = false,
@@ -85,7 +92,18 @@ class VideoPlayerManager(
 
     private var urlLadder: List<String> = emptyList()
     private var currentLadderIndex: Int = 0
+    private var liveRetryCount: Int = 0
+    private var liveRetryJob: Job? = null
     private var progressJob: Job? = null
+    private var mediaControllerFuture: ListenableFuture<MediaController>? = null
+
+    /** Ensures [PlaybackService] is attached so Media3 exposes lock-screen/notification controls and background audio. */
+    private fun ensurePlaybackServiceConnected() {
+        if (mediaControllerFuture != null) return
+        val appContext = context.applicationContext
+        val token = SessionToken(appContext, ComponentName(appContext, PlaybackService::class.java))
+        mediaControllerFuture = MediaController.Builder(appContext, token).buildAsync()
+    }
 
     @Volatile
     private var activeBlossomLadder: PlaybackUrlLadder? = null
@@ -113,6 +131,14 @@ class VideoPlayerManager(
                     }
                 }
             }
+        )
+    }
+
+    /** Direct uncached OkHttp MediaSourceFactory for live HLS streams so playlists are never served stale from SimpleCache. */
+    private val liveMediaSourceFactory by lazy {
+        DefaultMediaSourceFactory(
+            OkHttpDataSource.Factory(MediaCacheProvider.okHttpClient)
+                .setUserAgent("NosTube-Android/0.1 (Media3)")
         )
     }
 
@@ -149,6 +175,9 @@ class VideoPlayerManager(
 
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         _uiState.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING) }
+                        if (playbackState == Player.STATE_READY) {
+                            liveRetryCount = 0
+                        }
                         _progress.update { it.copy(durationMs = player.duration.coerceAtLeast(0L)) }
                     }
 
@@ -170,6 +199,40 @@ class VideoPlayerManager(
             if (existing?.id == video.id) {
                 _uiState.update { it.copy(isExpanded = expand) }
                 if (!exoPlayer.isPlaying) exoPlayer.play()
+                return@launch
+            }
+
+            if (video.isLive) {
+                liveRetryJob?.cancel()
+                liveRetryCount = 0
+                val urls = video.allPlaybackUrls
+                if (urls.isEmpty()) {
+                    _uiState.update {
+                        it.copy(
+                            activeVideo = video,
+                            isExpanded = expand,
+                            errorMessage = context.getString(R.string.player_no_media_url)
+                        )
+                    }
+                    return@launch
+                }
+                activeBlossomLadder = null
+                urlLadder = urls
+                currentLadderIndex = 0
+                _uiState.update {
+                    it.copy(
+                        activeVideo = video,
+                        isExpanded = expand,
+                        isFullscreen = false,
+                        firstFrameRendered = false,
+                        selectedVariantIndex = 0,
+                        activeUrlHost = Uri.parse(urls[0]).host,
+                        failoverNotice = null,
+                        errorMessage = null,
+                        isPlayingOfflineFile = false
+                    )
+                }
+                prepareUrl(urls[0], video, 0L)
                 return@launch
             }
 
@@ -242,6 +305,7 @@ class VideoPlayerManager(
     }
 
     private fun prepareUrl(url: String, video: VideoItem, startPositionMs: Long) {
+        ensurePlaybackServiceConnected()
         val subtitleConfigs = video.subtitles.map { sub ->
             MediaItem.SubtitleConfiguration.Builder(Uri.parse(sub.url))
                 .setMimeType(MimeTypes.TEXT_VTT)
@@ -261,6 +325,13 @@ class VideoPlayerManager(
             )
             .build()
 
+        if (video.isLive) {
+            exoPlayer.setMediaSource(liveMediaSourceFactory.createMediaSource(mediaItem))
+            exoPlayer.prepare()
+            exoPlayer.playWhenReady = true
+            return
+        }
+
         exoPlayer.setMediaItem(mediaItem)
         if (startPositionMs > 2_000L) {
             exoPlayer.seekTo(startPositionMs)
@@ -271,6 +342,35 @@ class VideoPlayerManager(
 
     private fun attemptBlossomFailover(error: PlaybackException) {
         val video = _uiState.value.activeVideo ?: return
+        if (video.isLive) {
+            val nextIndex = currentLadderIndex + 1
+            if (nextIndex < urlLadder.size) {
+                currentLadderIndex = nextIndex
+                val nextUrl = urlLadder[nextIndex]
+                prepareUrl(nextUrl, video, 0L)
+                return
+            }
+            if (liveRetryCount < 2) {
+                liveRetryCount++
+                val retryUrl = urlLadder.firstOrNull() ?: return
+                liveRetryJob?.cancel()
+                liveRetryJob = scope.launch {
+                    delay(1_500L)
+                    if (_uiState.value.activeVideo?.id == video.id) {
+                        currentLadderIndex = 0
+                        _uiState.update { it.copy(errorMessage = null) }
+                        prepareUrl(retryUrl, video, 0L)
+                    }
+                }
+                return
+            }
+            _uiState.update {
+                it.copy(
+                    errorMessage = context.getString(R.string.player_all_mirrors_failed, error.errorCodeName)
+                )
+            }
+            return
+        }
         val nextIndex = currentLadderIndex + 1
         if (nextIndex < urlLadder.size) {
             currentLadderIndex = nextIndex
@@ -296,9 +396,12 @@ class VideoPlayerManager(
 
     fun retry() {
         val video = _uiState.value.activeVideo ?: return
+        liveRetryJob?.cancel()
+        liveRetryCount = 0
         currentLadderIndex = 0
         _uiState.update { it.copy(errorMessage = null, failoverNotice = null) }
-        urlLadder.firstOrNull()?.let { prepareUrl(it, video, exoPlayer.currentPosition.coerceAtLeast(0L)) }
+        val resumePos = if (video.isLive) 0L else exoPlayer.currentPosition.coerceAtLeast(0L)
+        urlLadder.firstOrNull()?.let { prepareUrl(it, video, resumePos) }
     }
 
     fun selectVariant(index: Int) {
@@ -334,8 +437,20 @@ class VideoPlayerManager(
     }
 
     fun seekBy(deltaMs: Long) {
-        val target = (exoPlayer.currentPosition + deltaMs).coerceIn(0L, exoPlayer.duration.coerceAtLeast(0L))
+        val isLive = _uiState.value.activeVideo?.isLive == true
+        val dur = exoPlayer.duration
+        if (isLive && (dur <= 0L || (deltaMs > 0L && exoPlayer.currentPosition + deltaMs >= dur))) {
+            seekToLiveEdge()
+            return
+        }
+        val target = (exoPlayer.currentPosition + deltaMs).coerceIn(0L, dur.coerceAtLeast(0L))
         seekTo(target)
+    }
+
+    fun seekToLiveEdge() {
+        if (!playerInitialized) return
+        exoPlayer.seekToDefaultPosition()
+        if (!exoPlayer.isPlaying) exoPlayer.play()
     }
 
     fun setPlaybackSpeed(speed: Float) {
@@ -365,6 +480,8 @@ class VideoPlayerManager(
     }
 
     fun dismissPlayer() {
+        liveRetryJob?.cancel()
+        liveRetryCount = 0
         if (playerInitialized) {
             exoPlayer.stop()
             exoPlayer.clearMediaItems()
@@ -385,7 +502,7 @@ class VideoPlayerManager(
                     val dur = exoPlayer.duration.coerceAtLeast(0L)
                     _progress.update { it.copy(positionMs = pos, durationMs = dur) }
                     tickCount++
-                    if (tickCount % 10 == 0 && dur > 0L) {
+                    if (!video.isLive && tickCount % 10 == 0 && dur > 0L) {
                         videoRepository.saveWatchProgress(video.id, pos, dur)
                     }
                 }
@@ -394,7 +511,10 @@ class VideoPlayerManager(
     }
 
     fun release() {
+        liveRetryJob?.cancel()
         progressJob?.cancel()
+        mediaControllerFuture?.let { MediaController.releaseFuture(it) }
+        mediaControllerFuture = null
         if (playerInitialized) {
             exoPlayer.release()
         }

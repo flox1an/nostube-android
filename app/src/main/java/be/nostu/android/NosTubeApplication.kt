@@ -1,7 +1,10 @@
 package be.nostu.android
 
 import android.app.Application
+import android.os.Build
 import be.nostu.android.core.nostr.BlossomClient
+import be.nostu.android.core.nostr.LiveChatManager
+import be.nostu.android.core.nostr.OutgoingDeliveryManager
 import be.nostu.android.core.nostr.RelayPool
 import be.nostu.android.core.nostr.SearchClient
 import be.nostu.android.core.nostr.SignerManager
@@ -19,6 +22,8 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
+import coil3.gif.AnimatedImageDecoder
+import coil3.gif.GifDecoder
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
@@ -48,6 +53,10 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
     lateinit var blossomClient: BlossomClient
         private set
     lateinit var zapManager: ZapManager
+        private set
+    lateinit var deliveryManager: OutgoingDeliveryManager
+        private set
+    lateinit var liveChatManager: LiveChatManager
         private set
     lateinit var searchClient: SearchClient
         private set
@@ -91,6 +100,8 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         return ImageLoader.Builder(context)
             .components {
                 add(OkHttpNetworkFetcherFactory(callFactory = { imageHttpClient }))
+                if (Build.VERSION.SDK_INT >= 28) add(AnimatedImageDecoder.Factory())
+                else add(GifDecoder.Factory())
             }
             .memoryCache {
                 MemoryCache.Builder()
@@ -127,9 +138,11 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         signerManager = SignerManager(this)
         blossomClient = BlossomClient()
         zapManager = ZapManager()
+        deliveryManager = OutgoingDeliveryManager(relayPool, signerManager, appScope)
+        liveChatManager = LiveChatManager(relayPool, signerManager, deliveryManager = deliveryManager)
         searchClient = SearchClient()
         trustScoreManager = TrustScoreManager(this, database.trustScoreDao())
-        videoRepository = VideoRepository(database, relayPool, signerManager, preferences)
+        videoRepository = VideoRepository(database, relayPool, signerManager, preferences, deliveryManager)
         offlineDownloadManager = OfflineDownloadManager(this, database.downloadDao())
         playerManager = VideoPlayerManager(this, videoRepository, offlineDownloadManager)
 
@@ -150,6 +163,14 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
         }
         appScope.launch {
             preferences.settings
+                .map { it.privateRelays }
+                .distinctUntilChanged()
+                .collect { privateRelays ->
+                    videoRepository.updatePrivateRelays(privateRelays)
+                }
+        }
+        appScope.launch {
+            preferences.settings
                 .map { it.blossomServers }
                 .distinctUntilChanged()
                 .collect { servers ->
@@ -163,6 +184,7 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
                 .distinctUntilChanged()
                 .collect { pubkey ->
                     if (pubkey != null) {
+                        videoRepository.syncOwnRelayList(pubkey)
                         videoRepository.syncSubscriptionsFromRelays(pubkey)
                         videoRepository.syncMuteListFromRelays(pubkey)
                         videoRepository.syncRelaySetsFromRelays(pubkey)
@@ -170,6 +192,7 @@ class NosTubeApplication : Application(), SingletonImageLoader.Factory {
                         videoRepository.syncOwnZapsFromRelays(pubkey)
                         videoRepository.enqueueProfileFetch(pubkey, force = true)
                     } else {
+                        videoRepository.clearOwnRelayList()
                         videoRepository.clearSubscriptions()
                         videoRepository.clearMuteList()
                         videoRepository.clearRelaySets()

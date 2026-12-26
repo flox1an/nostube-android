@@ -5,6 +5,7 @@ import androidx.compose.ui.res.pluralStringResource
 import be.nostu.android.R
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Sensors
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -44,7 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import be.nostu.android.core.nostr.MixedFeedLayout
@@ -104,11 +107,15 @@ fun ChannelScreen(
 
     val allChannelVideos by remember(pubkey) {
         repository.observeVideosByAuthor(pubkey)
-    }.collectAsState(initial = emptyList())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
     val extras by remember(pubkey) {
         repository.observeChannelExtras(pubkey)
-    }.collectAsState(initial = ChannelExtras())
+    }.collectAsStateWithLifecycle(initialValue = ChannelExtras())
+
+    val liveStream by remember(pubkey) {
+        repository.observeChannelLiveStream(pubkey)
+    }.collectAsStateWithLifecycle(initialValue = null)
 
     val profile = profiles[pubkey]
     val longVideos = remember(allChannelVideos) { allChannelVideos.filter { !it.isShort } }
@@ -301,6 +308,14 @@ fun ChannelScreen(
                     }
                 }
 
+                liveStream?.let { activeLive ->
+                    ChannelLiveBanner(
+                        stream = activeLive,
+                        onClick = { onVideoClick(activeLive) },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                    )
+                }
+
                 // Dynamic tabs: only render if there is at least one non-empty tab
                 if (availableTabs.isNotEmpty()) {
                     val selectedIndex = availableTabs.indexOfFirst { it.first == activeTab }.coerceAtLeast(0)
@@ -345,7 +360,7 @@ fun ChannelScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                    } else {
+                    } else if (liveStream == null) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -655,6 +670,93 @@ private fun ShortGridTile(
                     .clip(RoundedCornerShape(4.dp))
                     .background(Color.Black.copy(alpha = 0.65f))
                     .padding(horizontal = 5.dp, vertical = 2.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ChannelLiveBanner(
+    stream: VideoItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ProjectionVermilion.copy(alpha = 0.12f))
+            .border(1.dp, ProjectionVermilion.copy(alpha = 0.5f), shape)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .width(128.dp)
+                .aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF0B0B10)),
+            contentAlignment = Alignment.Center
+        ) {
+            var thumbFailed by remember(stream.thumbnailUrl) { mutableStateOf(false) }
+            if (!stream.thumbnailUrl.isNullOrBlank() && !thumbFailed) {
+                AsyncImage(
+                    model = stream.thumbnailUrl,
+                    contentDescription = stream.title,
+                    contentScale = ContentScale.Crop,
+                    onError = { thumbFailed = true },
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Rounded.Sensors,
+                    contentDescription = null,
+                    tint = ProjectionVermilion.copy(alpha = 0.65f),
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(ProjectionVermilion)
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = "● ${stringResource(R.string.live_badge)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White
+                    )
+                }
+                stream.liveViewers?.takeIf { it > 0 }?.let { viewers ->
+                    Text(
+                        text = stringResource(R.string.live_watching, viewers),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Text(
+                text = stream.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

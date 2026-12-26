@@ -3,6 +3,7 @@ package be.nostu.android.ui.screens
 import androidx.compose.ui.res.stringResource
 import be.nostu.android.R
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,6 +70,7 @@ private const val FRESH_POST_WINDOW_SEC = 48L * 3600L // 48 hours
 fun SubscriptionsScreen(
     isLoggedIn: Boolean,
     subscribedPubkeys: List<String>,
+    liveStreams: List<VideoItem> = emptyList(),
     repository: VideoRepository,
     profiles: Map<String, ProfileMetadata>,
     gridColumns: Int = 1,
@@ -87,7 +89,15 @@ fun SubscriptionsScreen(
 ) {
     val rawSubVideos by remember(subscribedPubkeys) {
         repository.observeVideosByAuthors(subscribedPubkeys)
-    }.collectAsState(initial = emptyList())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+
+    val subscribedSet = remember(subscribedPubkeys) { subscribedPubkeys.toSet() }
+    val subLiveStreams = remember(liveStreams, subscribedSet) {
+        liveStreams.filter { it.creatorPubkey in subscribedSet }
+    }
+    val liveByHost = remember(subLiveStreams) {
+        subLiveStreams.associateBy { it.creatorPubkey }
+    }
 
     var selectedCreatorPubkey by remember { mutableStateOf<String?>(null) }
 
@@ -104,15 +114,18 @@ fun SubscriptionsScreen(
     }
 
     // Stories-style avatar strip:
-    // Sorted by newest post first; hides creators inactive for >30 days (with graceful fallback)
-    val nowSec = remember(rawSubVideos.size) { System.currentTimeMillis() / 1000L }
-    val activeCreators = remember(subscribedPubkeys, latestPostByAuthor, nowSec) {
+    // Currently live creators first, then sorted by newest post (hiding creators inactive >30 days unless live)
+    val nowSec = remember(rawSubVideos.size, subLiveStreams.size) { System.currentTimeMillis() / 1000L }
+    val activeCreators = remember(subscribedPubkeys, latestPostByAuthor, liveByHost, nowSec) {
         val cutoff = nowSec - ACTIVE_CREATOR_WINDOW_SEC
-        val recent = subscribedPubkeys
-            .filter { (latestPostByAuthor[it] ?: 0L) >= cutoff }
-            .sortedByDescending { latestPostByAuthor[it] ?: 0L }
+        val recentOrLive = subscribedPubkeys
+            .filter { it in liveByHost || (latestPostByAuthor[it] ?: 0L) >= cutoff }
+            .sortedWith(
+                compareByDescending<String> { it in liveByHost }
+                    .thenByDescending { latestPostByAuthor[it] ?: 0L }
+            )
         when {
-            recent.isNotEmpty() -> recent
+            recentOrLive.isNotEmpty() -> recentOrLive
             latestPostByAuthor.isNotEmpty() -> subscribedPubkeys
                 .filter { latestPostByAuthor.containsKey(it) }
                 .sortedByDescending { latestPostByAuthor[it] ?: 0L }
@@ -131,7 +144,7 @@ fun SubscriptionsScreen(
         } else {
             kotlinx.coroutines.flow.flowOf(emptyList())
         }
-    }.collectAsState(initial = emptyList())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
     LaunchedEffect(effectiveSelectedCreator) {
         if (effectiveSelectedCreator != null) {
@@ -142,17 +155,20 @@ fun SubscriptionsScreen(
     val creatorLoading by remember(effectiveSelectedCreator) {
         if (effectiveSelectedCreator != null) repository.observeAuthorLoading(effectiveSelectedCreator)
         else kotlinx.coroutines.flow.MutableStateFlow(false)
-    }.collectAsState()
+    }.collectAsStateWithLifecycle()
 
-    val subVideos = remember(rawSubVideos, selectedCreatorVideos, groupPerDayEnabled, effectiveSelectedCreator) {
+    val subVideos = remember(rawSubVideos, subLiveStreams, selectedCreatorVideos, groupPerDayEnabled, effectiveSelectedCreator) {
         if (effectiveSelectedCreator != null) {
             // Merge cached subscription hits immediately with the full per-author stream as it arrives
             val byId = LinkedHashMap<String, VideoItem>()
+            subLiveStreams.forEach { if (it.creatorPubkey == effectiveSelectedCreator) byId[it.id] = it }
             selectedCreatorVideos.forEach { byId[it.id] = it }
             rawSubVideos.forEach { if (it.pubkey == effectiveSelectedCreator) byId.putIfAbsent(it.id, it) }
-            byId.values.sortedByDescending { it.publishedAt }
+            byId.values.sortedWith(
+                compareByDescending<VideoItem> { it.isLive }.thenByDescending { it.publishedAt }
+            )
         } else {
-            FeedFilterPipeline.applyDailyGrouping(rawSubVideos, groupPerDayEnabled)
+            FeedFilterPipeline.applyDailyGrouping(subLiveStreams + rawSubVideos, groupPerDayEnabled)
         }
     }
 
@@ -245,6 +261,7 @@ fun SubscriptionsScreen(
                     val profile = profiles[pk]
                     val displayName = profile?.bestName ?: Nip19.shortNpub(pk)
                     val isSelected = effectiveSelectedCreator == pk
+                    val isLive = pk in liveByHost
                     val isFresh = (latestPostByAuthor[pk] ?: 0L) >= freshCutoff
                     val dimmed = effectiveSelectedCreator != null && !isSelected
 
@@ -258,6 +275,11 @@ fun SubscriptionsScreen(
                             }
                     ) {
                         val ringModifier = when {
+                            isLive -> Modifier
+                                .size(58.dp)
+                                .clip(CircleShape)
+                                .border(2.5.dp, ProjectionVermilion, CircleShape)
+                                .padding(3.dp)
                             isSelected -> Modifier
                                 .size(58.dp)
                                 .clip(CircleShape)
@@ -278,12 +300,25 @@ fun SubscriptionsScreen(
                                 .size(58.dp)
                                 .padding(3.dp)
                         }
-                        Box(modifier = ringModifier, contentAlignment = Alignment.Center) {
-                            CreatorAvatar(
-                                pictureUrl = profile?.picture,
-                                name = displayName,
-                                size = 52.dp
-                            )
+                        Box(contentAlignment = Alignment.BottomCenter) {
+                            Box(modifier = ringModifier, contentAlignment = Alignment.Center) {
+                                CreatorAvatar(
+                                    pictureUrl = profile?.picture,
+                                    name = displayName,
+                                    size = 52.dp
+                                )
+                            }
+                            if (isLive) {
+                                Text(
+                                    text = stringResource(R.string.live_badge),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = Color.White,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(ProjectionVermilion)
+                                        .padding(horizontal = 5.dp, vertical = 1.dp)
+                                )
+                            }
                         }
                         Spacer(Modifier.height(4.dp))
                         Text(
