@@ -1,5 +1,6 @@
 package be.nostu.android.core.nostr
 
+import be.nostu.android.util.ignoringErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -108,7 +109,7 @@ class OutgoingDeliveryManager(
 
         val op = tracker.get(key)
         if (sessionGen.get() == gen && op != null && op.isConfirmed()) {
-            runCatching { onConfirmed(signed) }
+            ignoringErrors { onConfirmed(signed) }
             Result.success(signed)
         } else {
             if (sessionGen.get() == gen) {
@@ -121,6 +122,18 @@ class OutgoingDeliveryManager(
             }
             Result.failure(IllegalStateException(reason))
         }
+    }
+
+    /** Same as [dispatch] when the caller does not need the signed event back; throws on failure. */
+    suspend fun dispatchOrThrow(
+        key: String,
+        action: CommunityAction,
+        unsignedEvent: UnsignedNostrEvent,
+        targetRelays: List<String>,
+        onConfirmed: suspend (NostrEvent) -> Unit = {}
+    ) {
+        val failure = dispatch(key, action, unsignedEvent, targetRelays, onConfirmed).exceptionOrNull()
+        if (failure != null) throw failure
     }
 
     /**
@@ -144,7 +157,7 @@ class OutgoingDeliveryManager(
             val op = tracker.get(key)
             if (op != null && op.eventId == signedEvent.id && op.isConfirmed()) {
                 unfinished.take(key, signedEvent.id)?.let { finish ->
-                    runCatching { finish(signedEvent) }
+                    ignoringErrors { finish(signedEvent) }
                 }
             }
         }

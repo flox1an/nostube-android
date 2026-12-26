@@ -2336,13 +2336,13 @@ class VideoRepository(
         ensureOwnRelayListSynced(pubkey)
         val deleteTargets = outboxPublishRelays()
         val sent = if (deliveryManager != null) {
-            deliveryManager.dispatch(
+            deliveryManager.dispatchOrThrow(
                 key = "delete:${video.kind}:$pubkey:$dTag",
                 action = CommunityAction.DELETION,
                 unsignedEvent = unsigned,
                 targetRelays = deleteTargets,
                 onConfirmed = { db.videoDao().deleteById(video.id) }
-            ).getOrThrow()
+            )
             1
         } else {
             val signed = signerManager.signEvent(unsigned) ?: error("Signing the deletion request failed")
@@ -2632,13 +2632,13 @@ class VideoRepository(
             }
         }
         if (deliveryManager != null) {
-            deliveryManager.dispatch(
+            deliveryManager.dispatchOrThrow(
                 key = "mute:$userPubkey",
                 action = CommunityAction.MUTE_LIST,
                 unsignedEvent = unsigned,
                 targetRelays = targets,
                 onConfirmed = applyMuteConfirmed
-            ).getOrThrow()
+            )
         } else {
             val signed = signerManager.signEvent(unsigned) ?: error("Signing mute list failed")
             applyMuteConfirmed(signed)
@@ -2919,13 +2919,13 @@ class VideoRepository(
             db.profileDao().upsert(parseProfileEvent(signed) ?: error("Published profile metadata is invalid"))
         }
         if (deliveryManager != null) {
-            deliveryManager.dispatch(
+            deliveryManager.dispatchOrThrow(
                 key = "profile:$pubkey",
                 action = CommunityAction.PROFILE,
                 unsignedEvent = unsigned,
                 targetRelays = targets,
                 onConfirmed = persistProfile
-            ).getOrThrow()
+            )
         } else {
             val signed = signerManager.signEvent(unsigned) ?: error("Signing profile failed")
             relayPool.connectEphemeralRelays(targets)

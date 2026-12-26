@@ -119,12 +119,12 @@ class LiveChatManager(
                     .map { relayPool.normalizeRelayUrl(it) }
                     .distinct()
                 if (deliveryManager != null) {
-                    deliveryManager.dispatch(
+                    deliveryManager.dispatchOrThrow(
                         key = "chat:$streamAddress",
                         action = CommunityAction.LIVE_CHAT,
                         unsignedEvent = unsigned,
                         targetRelays = targets
-                    ).getOrThrow()
+                    )
                 } else {
                     val signed = signerManager.signEvent(unsigned) ?: error("Could not sign chat message")
                     if (streamRelays.isNotEmpty()) {
